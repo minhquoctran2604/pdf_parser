@@ -1,0 +1,18 @@
+# Core (both engines + Qwen2-VL captioning)
+pillow>=10.0
+
+# Marker engine (engine="marker", default) + Qwen2-VL captioning
+# Needs a GPU for good speed; the tests do not load these models.
+marker-pdf>=1.0.0
+torch>=2.1
+transformers>=4.45
+accelerate>=0.30
+
+# OpenDataLoader engine (engine="opendataloader")
+# Needs Python 3.11+ and Java 11+ on PATH. Verified API: opendataloader-pdf 2.7.0.
+opendataloader-pdf>=2.7.0
+# Hybrid mode (docling-fast backend server) is an extra:
+#   pip install "opendataloader-pdf[hybrid]"
+
+# Tests
+pytest>=8.0
