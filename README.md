@@ -61,6 +61,8 @@ One PDF:
 
 ```bash
 python pdf_parser/TranVanMinhQuoc/PDFParser/HasTextLayer/test.py file.pdf marker
+# OpenDataLoader without Qwen/torch/GPU:
+python pdf_parser/TranVanMinhQuoc/PDFParser/HasTextLayer/test.py file.pdf opendataloader --no-captions
 ```
 
 ## Run the OpenDataLoader engine (fast, deterministic, local, no GPU)
@@ -82,7 +84,15 @@ Engine selection order: `engine=` argument, then `config={"engine": ...}`, then 
 OpenDataLoader options can go in `config={"opendataloader": {...}}` (same names as the
 `OpenDataLoaderConverter` constructor: `hybrid`, `hybrid_mode`, `hybrid_url`,
 `hybrid_timeout`, `hybrid_chunk_size`, `hybrid_fallback`, `use_struct_tree`,
+`table_method` (default `"cluster"`), `reading_order`, `markdown_page_separator`
+(default `"\n\n<!-- PAGE %page-number% -->\n\n"`, pass `None` to omit), `markdown_with_html`,
+`include_header_footer` (default `False`), `include_links`, `keep_line_breaks`, `pages`,
 `image_output`, `image_format`, `timeout`, `threads`, `output_dir`).
+
+Qwen captioning is skipped when `caption_images=False` (`--no-captions`) or when
+`torch`/`transformers`/CUDA are not available; OpenDataLoader therefore runs
+without torch, transformers, Qwen weights or a GPU. The CLI also accepts
+`--table-method default|cluster` (default `cluster`).
 
 ### Hybrid AI mode (optional)
 
@@ -99,6 +109,11 @@ python -m pdf_parser.TranVanMinhQuoc.PDFParser.HasTextLayer \
 
 Python with `config={"opendataloader": {"hybrid": "docling-fast", "hybrid_mode": "auto"}}`.
 Without the server, hybrid mode fails with a clear error (fallback is off by default).
+
+For a 14-page two-column paper on a 4 GB RAM CPU machine, `hybrid_mode="full"` with
+`hybrid_chunk_size="2"` worked (39 s warm server). A large single chunk was killed by
+the memory limit. `--enrich-formula` (CodeFormulaV2) also exceeded 4 GB RAM on a
+formula-heavy page; use it on a machine with at least 8 GB RAM.
 
 ## OpenDataLoader API verified (opendataloader-pdf 2.7.0, released 2026-12-17)
 
@@ -132,12 +147,27 @@ Parameters used by `OpenDataLoaderConverter`:
 - `image_output="external"` (default) saves images as files and references them in the
   markdown; `"off"` disables them. **Image extraction is supported.**
 - `image_format="png"` or `"jpeg"`.
+- `table_method="cluster"` (default; `"default"` is border-based and missed the
+  booktabs table in the test paper), `reading_order`, `markdown_page_separator`,
+  `markdown_with_html`, `include_header_footer` (default `False`),
+  `include_links`, `keep_line_breaks`, `pages`.
 - `hybrid="docling-fast"`, `hybrid_mode="auto"|"full"`, `hybrid_url`,
   `hybrid_timeout`, `hybrid_chunk_size`, `hybrid_fallback`.
 - `quiet=True`, `use_struct_tree`, `threads`, `timeout` (seconds, wrapper limit).
 
 ## Optimizations added
 
+- OpenDataLoader defaults: `table_method="cluster"`, page markers in markdown
+  (`<!-- PAGE N -->`), page count from JSON, and heading/figure metadata.
+- Markdown post-processing for OpenDataLoader (`postprocess_markdown=True`):
+  remove empty tables made from chart labels, turn one-column code tables with
+  `<br>` into fenced code blocks, fix a missed numbered subsection heading at the
+  end of a paragraph, normalize heading levels (title `#`, sections `##`,
+  subsections `###`), demote the arXiv stamp and caption-like headings, and remove
+  the list bullet from figure/table/algorithm captions.
+- Captioning can be disabled with `caption_images=False` (`--no-captions`).
+  Qwen captioning is also skipped automatically when torch, transformers or a
+  CUDA GPU is missing, so OpenDataLoader needs no torch/Qwen/GPU.
 - `shorten_logo_caption` shortens only captions that really mention a logo; it no
   longer truncates every caption longer than 100 characters.
 - `clean_garbage_text` removes only lines mostly made of garbage characters
@@ -155,20 +185,52 @@ Parameters used by `OpenDataLoaderConverter`:
   `processed_by`, `page_count` (if obtainable, else `None`), `image_count`,
   `caption_model`.
 
+## Test results on arXiv 2408.02509v1 (14 pages, two-column, tables, formulas, figures)
+
+Environment: Python 3.12, opendataloader-pdf 2.7.0, Temurin JRE 17.0.21.1,
+4 GB RAM, 2 CPU cores, no GPU. Qwen captioning disabled.
+
+| Output | Runtime | Pages | Headings (correct levels) | Table 1 | Figures | Math blocks | Empty tables |
+|---|---|---|---|---|---|---|---|
+| Engine default (before) | 4.4 s | 14 | 19 (levels wrong, 5.4 missing) | missing (flat text) | 0 | 0 | 12 |
+| Local + fixes | 4.1-4.7 s (pipeline 6.7 s) | 14 | 19 (title #, sections ##, 5.4 found) | 17 rows x 2 cols (local limit) | 0 | 0 | 0 |
+| Hybrid docling-fast + fixes | 38.9 s (warm server) | 14 | 19 (correct) | 17 rows x 5 cols (all 85 cells) | 10 PNG | 4 (plain text, no LaTeX) | 0 |
+
+- Two-column reading order is correct in both local and hybrid output; word recall
+  against the PDF text is 0.985 (local) and 0.982 (hybrid) on average.
+- The PDF has no raster images; its figures are vector drawings. Local Java mode
+  extracts 0 images. Hybrid docling-fast renders figures 2-11 as 10 PNG images
+  and writes `![](imageFileN.png)` references. Figure 1 is a code listing.
+- Local mode limitation: Table 1 is detected with 17 rows but only 2 columns
+  (the last 4 columns are merged into one cell). Hybrid gets all 5 columns.
+- Formula limitation: local mode writes equations as broken plain text. Hybrid
+  without `--enrich-formula` writes 4 `$$` blocks but still plain text (no LaTeX).
+  `--enrich-formula` was killed by the 4 GB memory limit during page 3.
+- Headers, footers and page numbers are not in the output (default
+  `include_header_footer=False`). No U+FFFD garbage characters were found.
+- Figure labels inside charts remain as extra text next to the extracted images.
+
 ## Tests
 
 ```bash
 python3 -m pytest tests -q
 ```
 
-The tests use Pillow and mocks only. They do not start a JVM, load Qwen2-VL or
-download model weights.
+58 tests pass. The tests use Pillow and mocks only. They do not start a JVM, load
+Qwen2-VL or download model weights. Run them from the repo root; `conftest.py`
+adds the parent folder too, so the tests work when the repo is extracted as
+`pdf_parser/`.
 
 ## Limitations
 
 - OpenDataLoader needs Java 11+ and `opendataloader-pdf` installed. Missing Java or
   missing package raises `OpenDataLoaderUnavailableError` with install steps.
-- Hybrid mode needs a running `opendataloader-pdf-hybrid` server (extra install).
+- Hybrid mode needs a running `opendataloader-pdf-hybrid` server (extra install)
+  and enough RAM. Use `hybrid_chunk_size=2` on a 4 GB machine.
+- Local mode can merge table columns (Table 1: 2 instead of 5) and does not write
+  LaTeX formulas. Use hybrid docling-fast for complex tables; formula LaTeX needs
+  `--enrich-formula` (about 8 GB RAM or more).
+- Local mode extracts only raster images; vector figures need hybrid mode.
 - `image_output="embedded"` (Base64) is not handled; use `"external"` or `"off"`.
 - OpenDataLoader names outputs after the PDF stem, so two PDFs with the same file
   name cannot be in one batch (a clear `ValueError` is raised).

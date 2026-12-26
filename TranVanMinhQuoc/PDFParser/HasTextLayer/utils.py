@@ -186,3 +186,112 @@ def resize_image_to_pixel_limit(image, max_pixels: int = 1024 * 1024):
             new_height -= 1
     resample = getattr(getattr(PILImage, "Resampling", PILImage), "LANCZOS")
     return image.resize((new_width, new_height), resample)
+
+
+# ------------------------------------------------- OpenDataLoader markdown cleanup
+# An empty markdown table written by OpenDataLoader for chart labels:
+#     | |
+#     |---|
+_EMPTY_MD_TABLE_RE = re.compile(
+    r"(?m)^[ \t]*\|[ \t|:*-]*\|[ \t]*\n(?:[ \t]*\|[ \t|:*-]*\|[ \t]*\n?)+"
+)
+# A one-column table whose cell contains HTML <br> tags (code blocks).
+_ONE_COL_MD_TABLE_RE = re.compile(
+    r"(?m)^[ \t]*\|([^|\n]*)\|[ \t]*\n[ \t]*\|[ \t]*:?-{3,}:?[ \t]*\|[ \t]*$"
+)
+# A numbered subsection heading left at the end of a paragraph, e.g.
+#     "... setup in [15]. 5.4. Case Studies"
+_INLINE_SUBSECTION_RE = re.compile(
+    r"(?m)^(?P<body>[^\n#|>][^\n]{40,}?[.!?。”\"])\s+"
+    r"(?P<num>\d+\.\d+(?:\.\d+)*\.)\s+(?P<title>[A-Z][^.\n]{1,70})$"
+)
+_CAPTION_BULLET_RE = re.compile(
+    r"^(\s*)- (Figure \d+:|FIGURE \d+:|Table \d+:|TABLE \d+:|Algorithm \d+:)"
+)
+
+
+def _guess_code_language(code: str) -> str:
+    if "package " in code or ":=" in code:
+        return "go"
+    if re.search(r"\bdef \w+\(|\bimport \w+", code):
+        return "python"
+    if "char *" in code or "printf(" in code or "#include" in code:
+        return "c"
+    return ""
+
+
+def _code_table_to_fence(markdown: str) -> str:
+    """Turn single-column tables that hold code with <br> into fenced blocks."""
+
+    def _repl(match: re.Match) -> str:
+        cell = match.group(1)
+        if "<br" not in cell.lower():
+            return match.group(0)
+        code = re.sub(r"<br\s*/?>", "\n", cell, flags=re.IGNORECASE)
+        code = code.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+        code = code.replace("&quot;", '"').replace("&#39;", "'")
+        code_lines = [line.strip() for line in code.splitlines()]
+        code = "\n".join(line for line in code_lines if line)
+        if not code:
+            return ""
+        return f"```{_guess_code_language(code)}\n{code}\n```"
+
+    return _ONE_COL_MD_TABLE_RE.sub(_repl, markdown)
+
+
+def _normalize_headings(markdown: str) -> str:
+    """Make heading levels follow section numbers and demote arXiv metadata.
+
+    Title -> #, "1. Introduction" -> ##, "3.1. ..." -> ###, "3.1.1. ..." -> ####.
+    Unnumbered headings after the title (for example "References") -> ##.
+    The arXiv margin stamp is not a heading and becomes plain text.
+    """
+    out = []
+    seen_heading = False
+    for line in markdown.splitlines():
+        line = _CAPTION_BULLET_RE.sub(r"\1\2", line)
+        match = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        if not match:
+            out.append(line)
+            continue
+        text = match.group(2).strip()
+        if re.match(r"^arXiv:\S+", text) or re.match(
+            r"^(Algorithm \d+:|Figure \d+:|FIGURE \d+:|Table \d+:|TABLE \d+:|Listing \d+:)", text
+        ):
+            out.append(text)
+            continue
+        numbered = re.match(r"^(\d+(?:\.\d+)*)\.?\s+\S", text)
+        if numbered:
+            level = min(6, 2 + numbered.group(1).count("."))
+        else:
+            level = 1 if not seen_heading else 2
+        seen_heading = True
+        out.append("#" * level + " " + text)
+    return "\n".join(out)
+
+
+def postprocess_opendataloader_markdown(markdown: str) -> str:
+    """Clean up OpenDataLoader markdown without removing real content.
+
+    * Remove empty tables that the engine writes for chart labels.
+    * Convert one-column code tables with <br> tags to fenced code blocks.
+    * Move a numbered subsection heading that sits at the end of a paragraph
+      to its own heading line (e.g. "5.4. Case Studies").
+    * Normalize heading levels: title #, sections ##, subsections ###.
+    * Demote the arXiv stamp from a heading to plain text.
+    * Remove the list bullet in front of figure/table/algorithm captions.
+    """
+    if not markdown:
+        return markdown
+    trailing_newline = "\n" if markdown.endswith("\n") else ""
+    text = _code_table_to_fence(markdown)
+    text = _EMPTY_MD_TABLE_RE.sub("", text)
+    text = _INLINE_SUBSECTION_RE.sub(
+        lambda m: f"{m.group('body')}\n\n### {m.group('num')} {m.group('title')}",
+        text,
+    )
+    text = _normalize_headings(text)
+    # Tidy whitespace that the removals can leave behind.
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")
+    return text + trailing_newline

@@ -51,6 +51,20 @@ Options used by this adapter:
     hybrid_url / hybrid_timeout / hybrid_chunk_size / hybrid_fallback
     use_struct_tree, threads, timeout (seconds, wrapper limit)
     image_dir     str              Optional custom image folder (external only).
+    table_method  str              "cluster" by default. On the test paper
+                                   (arXiv 2408.02509v1) the engine default
+                                   "default" (border-based) did not detect the
+                                   booktabs table 1, while "cluster" did.
+    reading_order str              "xycut" (engine default). Set "off" to disable.
+    markdown_page_separator str    Page markers in the markdown. This adapter
+                                   defaults to "\n\n<!-- PAGE %page-number% -->\n\n"
+                                   so every block can be traced to its page.
+                                   Pass None to omit the option, "" to disable.
+    markdown_with_html bool        HTML <table> in markdown (default False).
+    include_header_footer bool     Include running headers/footers (default False).
+    include_links bool             Keep URI links (default False).
+    keep_line_breaks bool          Preserve original line breaks (default False).
+    pages         str              Page range for partial runs, e.g. "6" or "1-3".
 
 Image extraction IS supported by the API (`image_output="external"`). This
 adapter reads the saved image files into PIL images and the parser captions
@@ -76,6 +90,8 @@ DEFAULT_ENGINE_NAME = "opendataloader"
 PACKAGE_NAME = "opendataloader-pdf"
 MIN_JAVA_MAJOR = 11
 MIN_PACKAGE_VERSION = "2.7.0"
+DEFAULT_TABLE_METHOD = "cluster"
+DEFAULT_PAGE_SEPARATOR = "\n\n<!-- PAGE %page-number% -->\n\n"
 JAVA_INSTALL_HINT = (
     "Install a JDK 11+ (for example from https://adoptium.net/) and make sure "
     "`java -version` works in a new terminal."
@@ -138,6 +154,14 @@ class OpenDataLoaderConverter:
         hybrid_chunk_size: Optional[str] = None,
         hybrid_fallback: bool = False,
         use_struct_tree: bool = False,
+        table_method: Optional[str] = DEFAULT_TABLE_METHOD,
+        reading_order: Optional[str] = None,
+        markdown_page_separator: Optional[str] = DEFAULT_PAGE_SEPARATOR,
+        markdown_with_html: bool = False,
+        include_header_footer: bool = False,
+        include_links: bool = False,
+        keep_line_breaks: bool = False,
+        pages: Optional[str] = None,
         image_output: str = "external",
         image_format: str = "png",
         image_dir: Optional[str] = None,
@@ -147,6 +171,18 @@ class OpenDataLoaderConverter:
         convert_func: Optional[Callable[..., Any]] = None,
         require_java: bool = True,
     ) -> None:
+        if table_method is not None:
+            table_method = str(table_method).strip().lower()
+            if table_method not in ("default", "cluster"):
+                raise ValueError(
+                    f"table_method must be 'default', 'cluster' or None (got {table_method!r})."
+                )
+        if reading_order is not None:
+            reading_order = str(reading_order).strip().lower()
+            if reading_order not in ("off", "xycut"):
+                raise ValueError(
+                    f"reading_order must be 'off', 'xycut' or None (got {reading_order!r})."
+                )
         image_output = (image_output or "external").lower()
         if image_output not in ("external", "off"):
             raise ValueError(
@@ -165,6 +201,14 @@ class OpenDataLoaderConverter:
         self.hybrid_chunk_size = hybrid_chunk_size
         self.hybrid_fallback = bool(hybrid_fallback)
         self.use_struct_tree = bool(use_struct_tree)
+        self.table_method = table_method
+        self.reading_order = reading_order
+        self.markdown_page_separator = markdown_page_separator
+        self.markdown_with_html = bool(markdown_with_html)
+        self.include_header_footer = bool(include_header_footer)
+        self.include_links = bool(include_links)
+        self.keep_line_breaks = bool(keep_line_breaks)
+        self.pages = str(pages) if pages else None
         self.image_output = image_output
         self.image_format = image_format
         self.image_dir = str(image_dir) if image_dir else None
@@ -274,6 +318,22 @@ class OpenDataLoaderConverter:
             kwargs["image_dir"] = self.image_dir
         if self.use_struct_tree:
             kwargs["use_struct_tree"] = True
+        if self.table_method:
+            kwargs["table_method"] = self.table_method
+        if self.reading_order:
+            kwargs["reading_order"] = self.reading_order
+        if self.markdown_page_separator is not None:
+            kwargs["markdown_page_separator"] = self.markdown_page_separator
+        if self.markdown_with_html:
+            kwargs["markdown_with_html"] = True
+        if self.include_header_footer:
+            kwargs["include_header_footer"] = True
+        if self.include_links:
+            kwargs["include_links"] = True
+        if self.keep_line_breaks:
+            kwargs["keep_line_breaks"] = True
+        if self.pages:
+            kwargs["pages"] = self.pages
         if self.timeout is not None:
             kwargs["timeout"] = self.timeout
         if self.threads:
@@ -294,8 +354,10 @@ class OpenDataLoaderConverter:
                 kwargs["hybrid_fallback"] = True
 
         logger.info(
-            "OpenDataLoader: one convert() call for %d PDF(s) -> %s (hybrid=%s, image_output=%s)",
-            len(paths), out_dir, kwargs.get("hybrid", "off"), self.image_output,
+            "OpenDataLoader: one convert() call for %d PDF(s) -> %s "
+            "(hybrid=%s, table_method=%s, image_output=%s)",
+            len(paths), out_dir, kwargs.get("hybrid", "off"),
+            self.table_method, self.image_output,
         )
         try:
             try:

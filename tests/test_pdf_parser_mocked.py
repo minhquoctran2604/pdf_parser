@@ -15,6 +15,7 @@ from pdf_parser.TranVanMinhQuoc.PDFParser.Shared import (
     OpenDataLoaderConverter,
     OpenDataLoaderError,
     OpenDataLoaderUnavailableError,
+    QwenCaptioner,
 )
 from pdf_parser.TranVanMinhQuoc.PDFParser.Shared.OpenDataLoaderConverter import parse_java_major
 
@@ -557,3 +558,160 @@ def test_parse_java_major():
     assert parse_java_major('openjdk version "11.0.2"') == 11
     assert parse_java_major('java version "1.8.0_392"') == 8
     assert parse_java_major("not a version") is None
+
+
+# ------------------------------------------- OpenDataLoader options and cleanup
+def test_opendataloader_converter_default_options(tmp_path):
+    pdf = tmp_path / "doc.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    calls = []
+    converter = OpenDataLoaderConverter(
+        convert_func=make_odl_fake_convert(calls), require_java=False
+    )
+    converter.convert(str(pdf))
+    kwargs = calls[0]
+    assert kwargs["table_method"] == "cluster"
+    assert "PAGE %page-number%" in kwargs["markdown_page_separator"]
+    assert "use_struct_tree" not in kwargs
+    assert "include_header_footer" not in kwargs
+    assert "markdown_with_html" not in kwargs
+    assert "pages" not in kwargs
+
+
+def test_opendataloader_converter_passes_extra_options(tmp_path):
+    pdf = tmp_path / "doc.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    calls = []
+    converter = OpenDataLoaderConverter(
+        convert_func=make_odl_fake_convert(calls),
+        require_java=False,
+        table_method="default",
+        reading_order="xycut",
+        markdown_page_separator="<!-- P -->",
+        markdown_with_html=True,
+        include_header_footer=True,
+        include_links=True,
+        keep_line_breaks=True,
+        pages="6",
+    )
+    converter.convert(str(pdf))
+    kwargs = calls[0]
+    assert kwargs["table_method"] == "default"
+    assert kwargs["reading_order"] == "xycut"
+    assert kwargs["markdown_page_separator"] == "<!-- P -->"
+    assert kwargs["markdown_with_html"] is True
+    assert kwargs["include_header_footer"] is True
+    assert kwargs["include_links"] is True
+    assert kwargs["keep_line_breaks"] is True
+    assert kwargs["pages"] == "6"
+
+
+def test_opendataloader_converter_rejects_bad_table_method():
+    with pytest.raises(ValueError, match="table_method"):
+        OpenDataLoaderConverter(table_method="magic")
+    with pytest.raises(ValueError, match="reading_order"):
+        OpenDataLoaderConverter(reading_order="magic")
+
+
+def test_opendataloader_converter_none_page_separator_omits_option(tmp_path):
+    pdf = tmp_path / "doc.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    calls = []
+    converter = OpenDataLoaderConverter(
+        convert_func=make_odl_fake_convert(calls),
+        require_java=False,
+        markdown_page_separator=None,
+        table_method=None,
+    )
+    converter.convert(str(pdf))
+    assert "markdown_page_separator" not in calls[0]
+    assert "table_method" not in calls[0]
+
+
+def test_parser_postprocesses_opendataloader_markdown():
+    raw = (
+        "## Title\n\n"
+        "| |\n"
+        "|---|\n\n"
+        "| A | B |\n"
+        "|---|---|\n"
+        "| 1 | 2 |\n"
+    )
+    fake_odl = FakeODL({"a.pdf": ExtractionResult(markdown=raw, images={}, page_count=1)})
+    parser = PDFParser(
+        qwen_captioner=RecordingCaptioner(),
+        opendataloader_converter=fake_odl,
+        engine="opendataloader",
+    )
+    doc = parser.parse("a.pdf")
+    assert doc.enriched_markdown.startswith("# Title\n")
+    assert "| |" not in doc.enriched_markdown
+    assert "| A | B |" in doc.enriched_markdown
+    assert doc.raw_markdown == raw
+
+    fake_odl2 = FakeODL({"a.pdf": ExtractionResult(markdown=raw, images={}, page_count=1)})
+    parser2 = PDFParser(
+        qwen_captioner=RecordingCaptioner(),
+        opendataloader_converter=fake_odl2,
+        engine="opendataloader",
+        postprocess_markdown=False,
+    )
+    doc2 = parser2.parse("a.pdf")
+    assert doc2.enriched_markdown == raw
+
+
+def test_caption_images_false_skips_captioner_and_keeps_image():
+    img = Image.new("RGB", (80, 60), (1, 2, 3))
+    fake_odl = FakeODL(
+        {
+            "a.pdf": ExtractionResult(
+                markdown="![](imageFile1.png)\n",
+                images={"imageFile1.png": img},
+                page_count=1,
+            )
+        }
+    )
+    captioner = RecordingCaptioner()
+    parser = PDFParser(
+        qwen_captioner=captioner,
+        opendataloader_converter=fake_odl,
+        engine="opendataloader",
+        caption_images=False,
+    )
+    doc = parser.parse("a.pdf")
+    assert captioner.calls == []
+    assert "![](imageFile1.png)" in doc.enriched_markdown
+    assert doc.metadata["processed_by"] == "opendataloader"
+    assert doc.metadata["caption_model"] is None
+    assert doc.metadata["image_count"] == 1
+
+
+def test_qwen_captioning_skipped_when_unavailable_without_torch(monkeypatch, caplog):
+    img = Image.new("RGB", (80, 60), (1, 2, 3))
+    fake_odl = FakeODL(
+        {
+            "a.pdf": ExtractionResult(
+                markdown="![](imageFile1.png)\n",
+                images={"imageFile1.png": img},
+                page_count=1,
+            )
+        }
+    )
+    monkeypatch.setattr(QwenCaptioner, "is_available", staticmethod(lambda: False))
+    parser = PDFParser(
+        opendataloader_converter=fake_odl,
+        engine="opendataloader",
+    )
+    with caplog.at_level("WARNING"):
+        doc = parser.parse("a.pdf")
+    assert "Captioning skipped" in caplog.text
+    assert "![](imageFile1.png)" in doc.enriched_markdown
+    assert "Mô tả ảnh AI" not in doc.enriched_markdown
+    assert doc.metadata["image_count"] == 1
+
+
+def test_qwen_is_available_false_when_modules_missing(monkeypatch):
+    import importlib.util
+
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
+    assert QwenCaptioner.is_available() is False

@@ -147,3 +147,59 @@ def test_collapse_repeated_words_and_clean_caption():
     assert utils.collapse_repeated_words("abc abc abc abc", max_repeat=2) == "abc abc"
     cleaned = utils.clean_caption("  Một   bức ảnh\n\nđẹp  ")
     assert cleaned == "Một bức ảnh đẹp"
+
+
+# ----------------------------------------- OpenDataLoader markdown postprocess
+def test_postprocess_removes_empty_tables_and_keeps_real_table():
+    md = (
+        "| CWE | Language |\n"
+        "|---|---|\n"
+        "| 020 | Python |\n\n"
+        "| |\n"
+        "|---|\n\n"
+        "| |\n"
+        "|---|\n"
+    )
+    out = utils.postprocess_opendataloader_markdown(md)
+    assert "| CWE | Language |" in out
+    assert "| 020 | Python |" in out
+    assert "| |" not in out
+    assert out.endswith("\n")
+
+
+def test_postprocess_keeps_simple_text_unchanged():
+    assert utils.postprocess_opendataloader_markdown("Nội dung\n") == "Nội dung\n"
+    assert utils.postprocess_opendataloader_markdown("") == ""
+
+
+def test_postprocess_converts_one_column_code_table_to_fence():
+    md = "|@app.route('/x') def f():<br>    # &lt;tag&gt;<br>    return 1|\n|---|\n"
+    out = utils.postprocess_opendataloader_markdown(md)
+    assert "```python\n@app.route('/x') def f():\n# <tag>\nreturn 1\n```" in out
+    assert "&lt;" not in out
+
+
+def test_postprocess_normalizes_headings_and_captions():
+    md = (
+        "## Practical Attacks against Black-box Code Completion Engines\n\n"
+        "# arXiv:2408.02509v1 [cs.CR] 5 Aug 2024\n\n"
+        "### 1. Introduction\n\n"
+        "#### 3.1. Attacker’s Goal\n\n"
+        "# Algorithm 1: Attack string optimization.\n\n"
+        "## References\n\n"
+        "- Figure 1: Example figure caption.\n\n"
+        "We evaluate our attack at a temperature of 0.4 in all other experiments setup in [15]. 5.4. Case Studies\n\n"
+        "Body text.\n"
+    )
+    out = utils.postprocess_opendataloader_markdown(md)
+    assert out.startswith("# Practical Attacks against Black-box Code Completion Engines\n")
+    assert "\narXiv:2408.02509v1 [cs.CR] 5 Aug 2024\n" in out
+    assert "# arXiv" not in out
+    assert "\n## 1. Introduction\n" in out
+    assert "\n### 3.1. Attacker’s Goal\n" in out
+    assert "\n## References\n" in out
+    assert "\nAlgorithm 1: Attack string optimization.\n" in out
+    assert "# Algorithm" not in out
+    assert "Figure 1: Example figure caption." in out
+    assert "- Figure 1:" not in out
+    assert "\n### 5.4. Case Studies\n\nBody text." in out

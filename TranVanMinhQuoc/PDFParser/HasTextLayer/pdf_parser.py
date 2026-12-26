@@ -56,6 +56,8 @@ class PDFParser:
         max_new_tokens: int = 256,
         max_new_tokens_by_type: Optional[Mapping[str, int]] = None,
         max_image_pixels: Optional[int] = None,
+        caption_images: bool = True,
+        postprocess_markdown: bool = True,
     ):
         cfg: Dict[str, Any] = dict(config or {})
 
@@ -84,7 +86,11 @@ class PDFParser:
         max_new_tokens_by_type = cfg.get("max_new_tokens_by_type", max_new_tokens_by_type)
         if max_image_pixels is None:
             max_image_pixels = cfg.get("max_image_pixels", self.DEFAULT_MAX_IMAGE_PIXELS)
+        caption_images = cfg.get("caption_images", caption_images)
+        postprocess_markdown = cfg.get("postprocess_markdown", postprocess_markdown)
 
+        self._caption_images = bool(caption_images)
+        self._postprocess_markdown = bool(postprocess_markdown)
         self._num_beams = max(1, int(num_beams))
         self._max_new_tokens = max(1, int(max_new_tokens))
         self._max_new_tokens_by_type = {
@@ -107,6 +113,10 @@ class PDFParser:
     @property
     def max_image_pixels(self) -> int:
         return self._max_image_pixels
+
+    @property
+    def caption_images(self) -> bool:
+        return self._caption_images
 
     # ------------------------------------------------------------ helpers
     @staticmethod
@@ -160,13 +170,27 @@ class PDFParser:
         logger.info("Extracted %d image(s), page_count=%s.", len(images), page_count)
         return result.markdown, images, page_count
 
+    def _captioning_active(self) -> bool:
+        """True when captioning is enabled and the captioner can run."""
+        if not self._caption_images:
+            return False
+        is_available = getattr(self._captioner, "is_available", None)
+        if callable(is_available):
+            try:
+                return bool(is_available())
+            except Exception:
+                return False
+        return True
+
     def _metadata(self, page_count: Optional[int], images: Mapping[str, Any]) -> Dict[str, Any]:
+        active = self._captioning_active()
+        processed_by = self._engine + ("+qwen2vl" if active else "")
         return {
             "engine": self._engine,
-            "processed_by": "marker+qwen2vl" if self._engine == "marker" else "opendataloader+qwen2vl",
+            "processed_by": processed_by,
             "page_count": page_count,
             "image_count": len(images or {}),
-            "caption_model": getattr(self._captioner, "model_name", None),
+            "caption_model": getattr(self._captioner, "model_name", None) if active else None,
         }
 
     def _max_new_tokens_for(self, image: PILImage.Image) -> int:
@@ -215,6 +239,19 @@ class PDFParser:
     def _enrich_content(self, full_text: str, images: Dict[str, PILImage.Image]) -> str:
         if not images:
             logger.info("[Step 2] No images found; skipping captioning.")
+            return full_text
+        if not self._caption_images:
+            logger.info("[Step 2] Captioning is disabled; keeping %d image(s).", len(images))
+            return full_text
+
+        is_available = getattr(self._captioner, "is_available", None)
+        if callable(is_available) and not is_available():
+            logger.warning(
+                "[Step 2] Captioning skipped: %s needs torch, transformers and a "
+                "CUDA GPU. Images stay in the markdown without captions. "
+                "Pass caption_images=False (--no-captions) to hide this warning.",
+                type(self._captioner).__name__,
+            )
             return full_text
 
         logger.info(
@@ -294,7 +331,10 @@ class PDFParser:
         self._empty_cuda_cache()
         gc.collect()
 
-        final_md = self._enrich_content(raw_md, images)
+        working_md = raw_md
+        if self._engine == "opendataloader" and self._postprocess_markdown:
+            working_md = utils.postprocess_opendataloader_markdown(working_md)
+        final_md = self._enrich_content(working_md, images)
         final_md = utils.clean_garbage_text(final_md)
 
         logger.info(
@@ -329,7 +369,10 @@ class PDFParser:
                     raise RuntimeError(f"OpenDataLoader returned no result for {path}")
                 images = dict(getattr(result, "images", None) or {})
                 page_count = getattr(result, "page_count", None)
-                final_md = self._enrich_content(result.markdown, images)
+                raw_md = result.markdown
+                if self._postprocess_markdown:
+                    raw_md = utils.postprocess_opendataloader_markdown(raw_md)
+                final_md = self._enrich_content(raw_md, images)
                 final_md = utils.clean_garbage_text(final_md)
                 outputs[path] = ParsedOutput(
                     source_path=path,
@@ -389,6 +432,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--max-new-tokens", type=int, default=256, help="Max new tokens per caption.")
     ap.add_argument("--max-image-pixels", type=int, default=PDFParser.DEFAULT_MAX_IMAGE_PIXELS,
                     help="Downscale images above this total pixel count before captioning.")
+    ap.add_argument("--no-captions", action="store_true",
+                    help="Skip Qwen image captioning (no torch/GPU needed).")
+    ap.add_argument("--table-method", choices=("default", "cluster"), default="cluster",
+                    help="OpenDataLoader table detection method (default: cluster).")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -398,8 +445,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
 
     config: Dict[str, Any] = {}
+    odl_opts: Dict[str, Any] = {"table_method": args.table_method}
     if args.hybrid:
-        config["opendataloader"] = {"hybrid": args.hybrid}
+        odl_opts["hybrid"] = args.hybrid
+    config["opendataloader"] = odl_opts
 
     parser = PDFParser(
         engine=args.engine,
@@ -407,6 +456,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         num_beams=args.num_beams,
         max_new_tokens=args.max_new_tokens,
         max_image_pixels=args.max_image_pixels,
+        caption_images=not args.no_captions,
     )
     process_all_pdfs_in_directory(args.input_folder, parser)
     return 0

@@ -1,3 +1,4 @@
+import importlib.util
 import logging
 
 logger = logging.getLogger(__name__)
@@ -31,6 +32,24 @@ class QwenCaptioner:
         self._processor = AutoProcessor.from_pretrained(self.model_name)
         self._device = next(self._model.parameters()).device
         logger.info("Qwen2-VL loaded on %s.", self._device)
+
+    @staticmethod
+    def is_available() -> bool:
+        """True when torch/transformers are installed and a CUDA GPU is present.
+
+        No model is loaded. Without a GPU the 2B model is too slow and needs
+        too much RAM, so captioning is skipped and images stay uncaptioned.
+        """
+        if (
+            importlib.util.find_spec("torch") is None
+            or importlib.util.find_spec("transformers") is None
+        ):
+            return False
+        try:
+            import torch
+            return bool(torch.cuda.is_available())
+        except Exception:
+            return False
 
     @property
     def model(self):
