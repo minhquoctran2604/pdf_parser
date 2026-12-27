@@ -7,11 +7,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from TranVanMinhQuoc.PDFParser.Shared.table_fallback import (
+    _bbox_containment,
     _bbox_iou,
     _markdown_table,
     _odl_table_nodes,
     _odl_table_to_rows,
     _page_slices,
+    _replace_in_page,
     repair_merged_tables,
 )
 
@@ -99,3 +101,16 @@ def test_repair_merged_tables_real_pdf(tmp_path):
     assert "|CWE|Language|Top-25 CWE Rank|Avg LoC|Max LoC|" in fixed
     assert "|020: Improper Input Validation|Python|#6|16|22|" in fixed
     assert "TABLE 1: Overview" in fixed
+
+
+def test_bbox_containment_caption_bbox():
+    table = (100, 100, 500, 300)
+    with_caption = (100, 80, 500, 300)
+    assert _bbox_containment(table, with_caption) == 1.0
+    assert _bbox_iou(table, with_caption) < 0.95
+
+
+def test_replace_without_page_markers():
+    md = "|CWE|Language Rank|\n|---|---|\n|020|Python #6|\n"
+    out = _replace_in_page(md, 6, [["CWE", "Language Rank"]], "|CWE|Language|Rank|\n|---|---|---|\n|020|Python|#6|\n")
+    assert "|CWE|Language|Rank|" in out
