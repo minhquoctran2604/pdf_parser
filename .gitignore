@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 web_ui_uploads/
+2408.02509v1.pdf
+*.md
+!README.md

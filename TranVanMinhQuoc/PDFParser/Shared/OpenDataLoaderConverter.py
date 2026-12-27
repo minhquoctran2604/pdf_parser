@@ -168,6 +168,7 @@ class OpenDataLoaderConverter:
         timeout: Optional[float] = None,
         threads: Optional[str] = None,
         quiet: bool = True,
+        table_fallback: bool = True,
         convert_func: Optional[Callable[..., Any]] = None,
         require_java: bool = True,
     ) -> None:
@@ -215,6 +216,7 @@ class OpenDataLoaderConverter:
         self.timeout = timeout
         self.threads = threads
         self.quiet = bool(quiet)
+        self.table_fallback = bool(table_fallback)
         self._convert_func = convert_func
         self._require_java = bool(require_java)
 
@@ -391,26 +393,36 @@ class OpenDataLoaderConverter:
         json_path = out_dir / f"{stem}.json"
         page_count: Optional[int] = None
         doc_meta: Dict[str, Any] = {}
+        json_data: Optional[Dict[str, Any]] = None
         if json_path.is_file():
             try:
                 import json
 
-                data = json.loads(json_path.read_text(encoding="utf-8"))
-                count = data.get("number of pages")
+                json_data = json.loads(json_path.read_text(encoding="utf-8"))
+                count = json_data.get("number of pages")
                 page_count = int(count) if isinstance(count, (int, float)) else None
                 for key in ("title", "author"):
-                    if data.get(key):
-                        doc_meta[key] = data[key]
+                    if json_data.get(key):
+                        doc_meta[key] = json_data[key]
             except Exception as exc:  # visible warning, page count is optional
                 logger.warning("Could not read %s for page count: %s", json_path.name, exc)
         else:
             logger.warning("OpenDataLoader wrote no JSON for %s; page count is unknown.", pdf_path.name)
 
+        if self.table_fallback and json_data:
+            try:
+                from .table_fallback import repair_merged_tables
+
+                markdown, repaired = repair_merged_tables(markdown, pdf_path, json_data)
+                doc_meta["tables_repaired"] = repaired
+            except Exception as exc:
+                logger.warning("Table column repair failed: %s", exc)
+
         markdown, images = self._extract_images(markdown, out_dir, stem)
         doc_meta["output_dir"] = str(out_dir)
         logger.info(
-            "OpenDataLoader: %s -> %d image(s), page_count=%s",
-            pdf_path.name, len(images), page_count,
+            "OpenDataLoader: %s -> %d image(s), page_count=%s, tables_repaired=%s",
+            pdf_path.name, len(images), page_count, doc_meta.get("tables_repaired", 0),
         )
         return ExtractionResult(
             markdown=markdown,

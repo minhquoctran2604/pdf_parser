@@ -436,6 +436,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="Skip Qwen image captioning (no torch/GPU needed).")
     ap.add_argument("--table-method", choices=("default", "cluster"), default="cluster",
                     help="OpenDataLoader table detection method (default: cluster).")
+    ap.add_argument("--no-table-fallback", action="store_true",
+                    help="Disable PyMuPDF column repair for merged OpenDataLoader tables.")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -445,7 +447,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
 
     config: Dict[str, Any] = {}
-    odl_opts: Dict[str, Any] = {"table_method": args.table_method}
+    odl_opts: Dict[str, Any] = {
+        "table_method": args.table_method,
+        "table_fallback": not args.no_table_fallback,
+    }
     if args.hybrid:
         odl_opts["hybrid"] = args.hybrid
     config["opendataloader"] = odl_opts

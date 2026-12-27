@@ -84,7 +84,8 @@ Engine selection order: `engine=` argument, then `config={"engine": ...}`, then 
 OpenDataLoader options can go in `config={"opendataloader": {...}}` (same names as the
 `OpenDataLoaderConverter` constructor: `hybrid`, `hybrid_mode`, `hybrid_url`,
 `hybrid_timeout`, `hybrid_chunk_size`, `hybrid_fallback`, `use_struct_tree`,
-`table_method` (default `"cluster"`), `reading_order`, `markdown_page_separator`
+`table_method` (default `"cluster"`), `table_fallback` (default `True`),
+`reading_order`, `markdown_page_separator`
 (default `"\n\n<!-- PAGE %page-number% -->\n\n"`, pass `None` to omit), `markdown_with_html`,
 `include_header_footer` (default `False`), `include_links`, `keep_line_breaks`, `pages`,
 `image_output`, `image_format`, `timeout`, `threads`, `output_dir`).
@@ -92,7 +93,20 @@ OpenDataLoader options can go in `config={"opendataloader": {...}}` (same names 
 Qwen captioning is skipped when `caption_images=False` (`--no-captions`) or when
 `torch`/`transformers`/CUDA are not available; OpenDataLoader therefore runs
 without torch, transformers, Qwen weights or a GPU. The CLI also accepts
-`--table-method default|cluster` (default `cluster`).
+`--table-method default|cluster` (default `cluster`) and `--no-table-fallback`.
+
+### Table column repair (PyMuPDF fallback, on by default)
+
+OpenDataLoader's local `cluster` mode detects booktabs LaTeX tables (no vertical
+rules) with the right rows and bounding box, but can merge several right-hand
+columns into one cell (e.g. Table 1 in arXiv 2408.02509v1: 17 rows x 2 columns
+instead of 17 x 5). When PyMuPDF is installed, `table_fallback.py` matches each
+ODL table node from the JSON by bounding box (IoU >= 0.8) against
+`pymupdf.Page.find_tables()` and replaces only that markdown table when PyMuPDF
+finds strictly more columns with a compatible row count. It needs no hybrid
+server or model, adds ~0.05 s per PDF, and leaves all other markdown untouched.
+Disable with `table_fallback=False` or `--no-table-fallback`; if `pymupdf` is
+missing the original output is kept unchanged.
 
 ### Hybrid AI mode (optional)
 
@@ -194,6 +208,7 @@ Environment: Python 3.12, opendataloader-pdf 2.7.0, Temurin JRE 17.0.21.1,
 |---|---|---|---|---|---|---|---|
 | Engine default (before) | 4.4 s | 14 | 19 (levels wrong, 5.4 missing) | missing (flat text) | 0 | 0 | 12 |
 | Local + fixes | 4.1-4.7 s (pipeline 6.7 s) | 14 | 19 (title #, sections ##, 5.4 found) | 17 rows x 2 cols (local limit) | 0 | 0 | 0 |
+| Local + fixes + PyMuPDF table fallback | ~6 s | 14 | 19 (correct) | 17 rows x 5 cols (all 85 cells) | 0 | 0 | 0 |
 | Hybrid docling-fast + fixes | 38.9 s (warm server) | 14 | 19 (correct) | 17 rows x 5 cols (all 85 cells) | 10 PNG | 4 (plain text, no LaTeX) | 0 |
 
 - Two-column reading order is correct in both local and hybrid output; word recall
@@ -202,7 +217,8 @@ Environment: Python 3.12, opendataloader-pdf 2.7.0, Temurin JRE 17.0.21.1,
   extracts 0 images. Hybrid docling-fast renders figures 2-11 as 10 PNG images
   and writes `![](imageFileN.png)` references. Figure 1 is a code listing.
 - Local mode limitation: Table 1 is detected with 17 rows but only 2 columns
-  (the last 4 columns are merged into one cell). Hybrid gets all 5 columns.
+  (the last 4 columns are merged into one cell). The PyMuPDF fallback (or hybrid
+  mode) repairs it to 17 rows x 5 columns.
 - Formula limitation: local mode writes equations as broken plain text. Hybrid
   without `--enrich-formula` writes 4 `$$` blocks but still plain text (no LaTeX).
   `--enrich-formula` was killed by the 4 GB memory limit during page 3.
@@ -216,8 +232,8 @@ Environment: Python 3.12, opendataloader-pdf 2.7.0, Temurin JRE 17.0.21.1,
 python3 -m pytest tests -q
 ```
 
-58 tests pass. The tests use Pillow and mocks only. They do not start a JVM, load
-Qwen2-VL or download model weights. Run them from the repo root; `conftest.py`
+63 tests pass. The tests use Pillow, PyMuPDF and mocks only. They do not start a
+JVM, load Qwen2-VL or download model weights. Run them from the repo root; `conftest.py`
 adds the parent folder too, so the tests work when the repo is extracted as
 `pdf_parser/`.
 
@@ -227,8 +243,9 @@ adds the parent folder too, so the tests work when the repo is extracted as
   missing package raises `OpenDataLoaderUnavailableError` with install steps.
 - Hybrid mode needs a running `opendataloader-pdf-hybrid` server (extra install)
   and enough RAM. Use `hybrid_chunk_size=2` on a 4 GB machine.
-- Local mode can merge table columns (Table 1: 2 instead of 5) and does not write
-  LaTeX formulas. Use hybrid docling-fast for complex tables; formula LaTeX needs
+- Local mode can merge table columns (PyMuPDF `table_fallback=True` repairs most
+  of these automatically) and does not write LaTeX formulas. Use hybrid
+  docling-fast for complex tables that the fallback cannot fix; formula LaTeX needs
   `--enrich-formula` (about 8 GB RAM or more).
 - Local mode extracts only raster images; vector figures need hybrid mode.
 - `image_output="embedded"` (Base64) is not handled; use `"external"` or `"off"`.
