@@ -425,6 +425,13 @@ class OpenDataLoaderConverter:
             except Exception as exc:
                 logger.warning("Table column repair failed: %s", exc)
 
+        try:
+            from .inline_emphasis import restore_inline_emphasis
+
+            markdown = restore_inline_emphasis(markdown, str(pdf_path))
+        except Exception as exc:
+            logger.warning("Inline emphasis restore failed: %s", exc)
+
         markdown, images = self._extract_images(markdown, out_dir, stem)
         doc_meta["output_dir"] = str(out_dir)
         logger.info(

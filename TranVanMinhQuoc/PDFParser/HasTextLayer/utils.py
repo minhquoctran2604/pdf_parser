@@ -270,7 +270,10 @@ def _normalize_headings(markdown: str) -> str:
             out.append(text)
             continue
         numbered = re.match(r"^(\d+(?:\.\d+)*)\.?\s+\S", text)
-        if numbered:
+        vn_level = _vn_keyword_heading_level(text)
+        if vn_level is not None:
+            level = vn_level
+        elif numbered:
             level = min(6, 2 + numbered.group(1).count("."))
         else:
             level = 1 if not seen_heading else 2
@@ -305,13 +308,37 @@ def _norm_for_match(text: str) -> str:
 
 _DOC_HYPHEN_COMPOUNDS = set()
 
+# Vietnamese syllable test used to undo line-end hyphenation. A soft hyphen
+# inside one syllable (do-\nanh -> doanh) is removed; a hyphen between two
+# complete Vietnamese syllables (công-\nnghiệp) becomes a space; foreign words
+# (In-\nternet) are joined without the hyphen.
+_VN_VOWELS = (
+    "aàáảãạăằắẳẵặâầấẩẫậ"
+    "eèéẻẽẹêềếểễệ"
+    "iìíỉĩị"
+    "oòóỏõọôồốổỗộơờớởỡợ"
+    "uùúủũụưừứửữự"
+    "yỳýỷỹỵ"
+)
+_VN_ONSET_RE = r"(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdđghklmnpqrstvx])?"
+_VN_CODA_RE = r"(?:ch|ng|nh|[cmnpt])?"
+_VN_SYLLABLE_RE = re.compile(rf"^{_VN_ONSET_RE}[{_VN_VOWELS}]{{1,3}}{_VN_CODA_RE}$")
+# Positional Vietnamese letters accepted in lettered list markers (a) ... đ)).
+_VN_LETTER = "a-zà-ỹ"
+
+
+def _is_vietnamese_syllable(word: str) -> bool:
+    w = (word or "").strip().lower()
+    return bool(w) and _VN_SYLLABLE_RE.match(w) is not None
+
 
 def _join_wrapped_lines(lines) -> str:
     """Join PDF line breaks inside one paragraph and undo line-end hyphenation.
 
     A line-end hyphen is kept only when the joined compound word also occurs
     as a hyphenated word elsewhere in the same document (for example
-    "black-box"); otherwise it is treated as a soft hyphen and removed.
+    "black-box"). A hyphen between two Vietnamese syllables is handled with
+    the syllable rule above. Otherwise it is treated as a soft hyphen.
     """
     out = ""
     for raw in lines or []:
@@ -321,13 +348,19 @@ def _join_wrapped_lines(lines) -> str:
         if not out:
             out = line
         elif out.endswith("-") and len(out) > 1 and out[-2].isalnum():
-            prev_match = re.search(r"([A-Za-z]+)-$", out)
-            next_match = re.match(r"[A-Za-z]+", line)
-            compound = ""
-            if prev_match and next_match:
-                compound = f"{prev_match.group(1)}-{next_match.group(0)}".lower()
+            prev_match = re.search(r"([^\W\d_]+)-$", out, re.UNICODE)
+            next_match = re.match(r"([^\W\d_]+)", line, re.UNICODE)
+            prev_word = prev_match.group(1) if prev_match else ""
+            next_word = next_match.group(1) if next_match else ""
+            compound = f"{prev_word}-{next_word}".lower() if prev_word and next_word else ""
             if compound and compound in _DOC_HYPHEN_COMPOUNDS:
                 out += line
+            elif (_is_vietnamese_syllable(prev_word)
+                  and _is_vietnamese_syllable(next_word)):
+                if _is_vietnamese_syllable(prev_word + next_word):
+                    out = out[:-1] + line
+                else:
+                    out = out[:-1] + " " + line
             else:
                 out = out[:-1] + line
         else:
@@ -398,12 +431,12 @@ def _json_marker(content):
             "kind": "numbered", "number": int(m.group(1)),
             "rest": (m.group(2) or "").strip(),
         }
-    m = re.match(r"^([a-z]|[ivxlcdm]+)\.(?:\s+(.*))?$", first, re.S)
+    m = re.match(rf"^([{_VN_LETTER}]|[ivxlcdm]+)\.(?:\s+(.*))?$", first, re.S)
     if m:
         rest = (m.group(2) or "").strip()
         if rest == "" or rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"'([":
             return {"kind": "other", "number": None, "rest": rest}
-    m = re.match(r"^([a-z]|[ivxlcdm]+)\)(?:\s+(.*))?$", first, re.S)
+    m = re.match(rf"^([{_VN_LETTER}]|[ivxlcdm]+)\)(?:\s+(.*))?$", first, re.S)
     if m:
         rest = (m.group(2) or "").strip()
         if rest == "" or rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"'([":
@@ -439,7 +472,7 @@ def _pseudo_marker(content):
         return {"kind": "numbered", "number": int(first[:-1]), "rest": ""}
     if re.fullmatch(r"\(\d+\)", first):
         return {"kind": "numbered", "number": int(first[1:-1]), "rest": ""}
-    if re.fullmatch(r"(?:[a-z]|[ivxlcdm]+)[.)]", first):
+    if re.fullmatch(rf"(?:[{_VN_LETTER}]|[ivxlcdm]+)[.)]", first):
         return {"kind": "other", "number": None, "rest": ""}
     m = re.match(r"^(\d+)[.)]\s+(.+)$", first, re.S)
     if m:
@@ -447,7 +480,7 @@ def _pseudo_marker(content):
     m = re.match(r"^\((\d+)\)\s+(.+)$", first, re.S)
     if m:
         return {"kind": "numbered", "number": int(m.group(1)), "rest": m.group(2).strip()}
-    m = re.match(r"^([a-z]|[ivxlcdm]+)[.)]\s+(.+)$", first, re.S)
+    m = re.match(rf"^([{_VN_LETTER}]|[ivxlcdm]+)[.)]\s+(.+)$", first, re.S)
     if m:
         rest = m.group(2).strip()
         if rest[:1].isupper() or rest[:1].isdigit() or rest[:1] in "\"'([":
@@ -579,7 +612,7 @@ def _build_marker_prefix(first: str) -> str:
         return "o"
     for pat in (
         r"^-\s+", r"^\*\s+", r"^\+\s+", r"^\d+[.)]\s*", r"^\(\d+\)\s*",
-        r"^[a-z][.)]\s*", r"^[ivxlcdm]+\.\s*",
+        rf"^[{_VN_LETTER}][.)]\s*", r"^[ivxlcdm]+\.\s*",
     ):
         m = re.match(pat, first)
         if m:
@@ -636,6 +669,18 @@ def _merge_item_body(entry, text: str) -> None:
         entry["paras"][0] = (entry["paras"][0] + " " + text).strip()
     else:
         entry["paras"].append(text)
+
+
+def _append_continuation(entry, text: str) -> None:
+    """Append a child paragraph; merge it when it continues the last sentence."""
+    text = (text or "").strip()
+    if not text:
+        return
+    paras = entry.setdefault("paras", [])
+    if paras and paras[-1] and paras[-1][-1] not in _SENTENCE_END_CHARS:
+        paras[-1] = paras[-1] + " " + text
+    else:
+        paras.append(text)
 
 
 def _render_entry_lines(entry, out_lines) -> None:
@@ -803,7 +848,30 @@ def _build_list_node_group(page, nodes, idx, node, consumed, x_level):
                     continue
                 ktype = kid.get("type")
                 if ktype == "list":
-                    entry["children"].extend(walk(kid.get("list items") or [], level + 1))
+                    sub_items = [x for x in (kid.get("list items") or [])
+                                 if isinstance(x, dict)]
+                    if sub_items and any(_json_marker(x.get("content")) is None
+                                         for x in sub_items):
+                        # A markerless nested list is a wrapped continuation
+                        # of the parent item, not a real sublist. Collect it
+                        # with the other child paragraphs so vertical order is
+                        # kept when the text is appended.
+                        for sub in sub_items:
+                            for subkid in sub.get("kids") or []:
+                                if (isinstance(subkid, dict)
+                                        and subkid.get("type") == "paragraph"):
+                                    sc = (subkid.get("content") or "").strip()
+                                    sx, stop, sr, sbottom = _node_bbox(subkid)
+                                    group["para_frags"].append(sc)
+                                    kid_text_paras.append({"content": sc, "top": stop,
+                                                           "bottom": sbottom})
+                            sc = (sub.get("content") or "").strip()
+                            sx, stop, sr, sbottom = _node_bbox(sub)
+                            group["para_frags"].append(sc)
+                            kid_text_paras.append({"content": sc, "top": stop,
+                                                   "bottom": sbottom})
+                    else:
+                        entry["children"].extend(walk(sub_items, level + 1))
                 elif ktype == "table":
                     table_md, table_cells = _json_table_to_markdown(kid)
                     if table_md:
@@ -848,10 +916,11 @@ def _build_list_node_group(page, nodes, idx, node, consumed, x_level):
                             entry["children"].append(child)
                             m["used"] = True
             elif kid_text_paras:
+                kid_text_paras.sort(key=lambda p: -p["top"])
                 for tp in kid_text_paras:
                     txt = _join_wrapped_lines(tp["content"].splitlines())
                     if txt:
-                        entry["paras"].append(txt)
+                        _append_continuation(entry, txt)
         return out_entries
 
     group["entries"] = walk(items, base_level)
@@ -866,7 +935,9 @@ def _build_list_node_group(page, nodes, idx, node, consumed, x_level):
         if not content:
             continue
         px0, ptop, pright, pbottom = _node_bbox(jn)
-        if not (lx0 + 4.0 <= px0 <= lx0 + 45.0):
+        # Continuation paragraphs may hang left of the marker (common in
+        # justified Vietnamese legal text) or sit slightly to its right.
+        if not (lx0 - 60.0 <= px0 <= lx0 + 45.0):
             continue
         overlaps = not (ptop < lbottom - 3.0 or pbottom > ltop + 3.0)
         below_near = (ptop <= ltop + 3.0 and ptop >= lbottom - 30.0)
@@ -890,7 +961,7 @@ def _build_list_node_group(page, nodes, idx, node, consumed, x_level):
         for jidx, jn, content in body_paras:
             px0, ptop, pright, pbottom = _node_bbox(jn)
             covered = [s for s in slots
-                       if (s["x0"] + 4.0 < px0 <= s["x0"] + 14.0)
+                       if (s["x0"] - 60.0 <= px0 <= s["x0"] + 14.0)
                        and (pbottom - 2.0) <= s["top"] <= (ptop + 3.5)]
             if not covered:
                 continue
@@ -1353,6 +1424,269 @@ def _rejoin_soft_wrapped_paragraphs(markdown: str) -> str:
     return "".join(out)
 
 
+# ------------------------------------------------- Vietnamese structure cleanup
+_LIGATURE_MAP = str.maketrans({
+    "\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi",
+    "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st",
+})
+_VN_KEYWORD_RE = re.compile(r"^(Phần|Chương|Mục|Điều)\s+(?:[IVXLCDM]+|\d+)\b", re.IGNORECASE)
+_VN_KEYWORD_LEVELS = {"phần": 2, "chương": 2, "mục": 3, "điều": 4}
+
+
+def _vn_keyword_heading_level(text: str):
+    """Heading level for Vietnamese administrative headings (Chương/Mục/Điều)."""
+    m = _VN_KEYWORD_RE.match((text or "").strip())
+    if not m:
+        return None
+    return _VN_KEYWORD_LEVELS.get(m.group(1).lower())
+
+
+def _normalize_ligatures_and_unicode(text: str) -> str:
+    """Expand presentation ligatures and compose Vietnamese to NFC."""
+    text = (text or "").translate(_LIGATURE_MAP)
+    return unicodedata.normalize("NFC", text)
+
+
+def _hf_key(line: str) -> str:
+    s = unicodedata.normalize("NFC", (line or "").strip()).lower()
+    s = re.sub(r"\s+", " ", s)
+    return re.sub(r"\d+", "#", s)
+
+
+def _hf_candidate(line: str) -> bool:
+    s = (line or "").strip()
+    if not s or len(s) > 140:
+        return False
+    if s.startswith(("<!--", "```", "|", "#", "![")):
+        return False
+    if _MD_LIST_LINE_RE.match(s):
+        return False
+    return True
+
+
+def _strip_repeated_headers_footers(markdown: str) -> str:
+    """Remove repeated header/footer lines at page tops and bottoms.
+
+    A line is removed only when its digit-masked text repeats on at least 60%
+    of pages (minimum 2 pages) and occurs in the first or last two non-empty
+    lines of those pages. Page numbers such as "Trang 3 / 7" mask to one key.
+    """
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+    page_idxs = []
+    page_lines = {}
+    candidates = {}
+    for pi, part in enumerate(parts):
+        if not part or _PAGE_MARKER_FULL_RE.match(part.strip()):
+            continue
+        lines = part.split("\n")
+        nonempty = [i for i, ln in enumerate(lines) if ln.strip()]
+        if not nonempty:
+            continue
+        page_idxs.append(pi)
+        page_lines[pi] = lines
+        band = set(nonempty[:2] + nonempty[-2:])
+        found = set()
+        for li in band:
+            line = lines[li]
+            if _hf_candidate(line):
+                found.add(_hf_key(line))
+        candidates[pi] = (band, found)
+    n_pages = len(page_idxs)
+    if n_pages < 2:
+        return markdown
+    counts = {}
+    for pi in page_idxs:
+        for key in candidates[pi][1]:
+            counts[key] = counts.get(key, 0) + 1
+    threshold = max(2, int(0.6 * n_pages + 0.999))
+    repeated = {k for k, c in counts.items() if c >= threshold and k}
+    if not repeated:
+        return markdown
+    for pi in page_idxs:
+        lines = page_lines[pi]
+        band, _ = candidates[pi]
+        kept = []
+        for li, line in enumerate(lines):
+            if li in band and _hf_candidate(line) and _hf_key(line) in repeated:
+                continue
+            kept.append(line)
+        parts[pi] = "\n".join(kept)
+    return "".join(parts)
+
+
+def _can_join_continuation(kind: str, cur_raw: str, nxt_kind: str, nxt_raw: str) -> bool:
+    if kind != "para" or nxt_kind != "para":
+        return False
+    a, b = (cur_raw or "").strip(), (nxt_raw or "").strip()
+    if len(a) < 20 or not b:
+        return False
+    if a.startswith(("<!--", "```", "|", "#", "![", "- ", "* ")):
+        return False
+    if b.startswith(("<!--", "```", "|", "#", "![", "- ", "* ")):
+        return False
+    last = a[-1]
+    if last in ".!?:;…":
+        return False
+    if last in "”’)]":
+        inner = a[:-1].rstrip()
+        if inner and inner[-1] in ".!?:;…":
+            return False
+    first = b[:1]
+    return bool(first) and first.islower()
+
+
+def _rejoin_continuation_paragraphs(markdown: str) -> str:
+    """Join a paragraph that continues across a page break or column break.
+
+    The rule uses only text shape: the previous paragraph has no sentence end
+    and the next starts with a lowercase letter. Only the page marker between
+    the joined halves is removed; all other page markers stay.
+    """
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+    tokens = []
+    for part in parts:
+        if part and _PAGE_MARKER_FULL_RE.match(part.strip()):
+            tokens.append(("page", part.strip()))
+            continue
+        for blk in _split_md_blocks(part or ""):
+            if blk["raw"].strip():
+                tokens.append(("block", blk["kind"], blk["raw"].strip("\n")))
+    out = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok[0] != "block":
+            out.append(tok)
+            i += 1
+            continue
+        kind, cur_raw = tok[1], tok[2]
+        j = i + 1
+        while True:
+            k = j
+            while k < len(tokens) and tokens[k][0] == "page":
+                k += 1
+            if k >= len(tokens) or tokens[k][0] != "block":
+                break
+            nxt_kind, nxt_raw = tokens[k][1], tokens[k][2]
+            if _can_join_continuation(kind, cur_raw, nxt_kind, nxt_raw):
+                cur_raw = cur_raw.strip() + " " + nxt_raw.strip()
+                kind = "para"
+                j = k + 1
+            else:
+                break
+        out.append(("block", kind, cur_raw))
+        i = j
+    rendered = []
+    for tok in out:
+        if tok[0] == "page":
+            rendered.append(tok[1])
+        elif tok[2].strip():
+            rendered.append(tok[2])
+    text = "\n\n".join(rendered)
+    if (markdown or "").endswith("\n"):
+        text += "\n"
+    return text
+
+
+def _normalize_vietnamese_punctuation(markdown: str) -> str:
+    """Normalize spaces around punctuation, curly quotes and em dashes."""
+    out = []
+    in_fence = False
+    for line in (markdown or "").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if (in_fence or not stripped or stripped.startswith("|")
+                or stripped.startswith("<!--")):
+            out.append(line)
+            continue
+        new = line
+        new = re.sub(r"[ \t]*—[ \t]*", " — ", new)
+        new = re.sub(r"([““‘])\s+", r"\1", new)
+        new = re.sub(r"\s+([”’])", r"\1", new)
+        new = re.sub(r"[ \t]+([,.;:!?])", r"\1", new)
+        new = re.sub(r"([,;:!?])(?=[^\s\d/\\)\]}\[\(])", r"\1 ", new)
+        new = re.sub(r"(?<=[a-zà-ỹ])\.(?=[A-ZÀ-Ỹ](?![A-ZÀ-Ỹ]))", ". ", new)
+        lead = re.match(r"^[ \t]*", new).group(0)
+        body = re.sub(r"[ \t]{2,}", " ", new[len(lead):]).rstrip()
+        out.append(lead + body)
+    return "\n".join(out)
+
+
+def _split_keyword_heading_body(text: str):
+    """Split "Điều 3. Giải thích từ ngữ Trong Thông tư..." into title and body.
+
+    The split point is the first capitalized word after a lowercase word, and
+    only when the remainder is a real sentence (25+ chars and punctuation or
+    more than five words). A short proper name in a title is not split.
+    """
+    m = _VN_KEYWORD_RE.match((text or "").strip())
+    if not m:
+        return None
+    prefix = text[:m.end()].strip()
+    after = text[m.end():]
+    if after[:1] in ".:":
+        prefix += after[0]
+        after = after[1:]
+    rest = after.strip()
+    words = rest.split()
+    if len(words) < 4:
+        return None
+    title_words = []
+    for idx, word in enumerate(words):
+        if idx > 0 and word[:1].isupper() and words[idx - 1][-1:].islower():
+            suffix = " ".join(words[idx:])
+            if len(suffix) >= 25 and (any(c in suffix for c in ",;:") or len(words[idx:]) > 5):
+                title = " ".join(words[:idx])
+                if title:
+                    return f"{prefix} {title}", suffix
+        title_words.append(word)
+    return None
+
+
+def _promote_vietnamese_headings(markdown: str) -> str:
+    """Turn standalone Vietnamese heading lines (paragraph nodes) into headings."""
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+    out_blocks = []
+    for part in parts:
+        if not part or not part.strip():
+            continue
+        if _PAGE_MARKER_FULL_RE.match(part.strip()):
+            out_blocks.append(part.strip())
+            continue
+        blocks = _split_md_blocks(part)
+        rendered = []
+        for blk in blocks:
+            raw = blk["raw"]
+            if blk["kind"] == "para":
+                lines = [l.strip() for l in blk["lines"] if l.strip()]
+                text = " ".join(lines)
+                level = _vn_keyword_heading_level(text)
+                if level is None and 1 <= len(lines) <= 2:
+                    m = re.match(r"^(\d+(?:\.\d+)+)\.?\s+\S", text)
+                    if m and len(text) <= 120:
+                        level = min(6, 2 + m.group(1).count("."))
+                if level is not None and len(text) <= 140:
+                    split = _split_keyword_heading_body(text)
+                    if split:
+                        head, body = split
+                        rendered.append("#" * level + " " + head)
+                        rendered.append(body)
+                    else:
+                        raw = "#" * level + " " + text
+                        rendered.append(raw)
+                    continue
+            rendered.append(raw)
+        if rendered:
+            out_blocks.append("\n\n".join(rendered))
+    text = "\n\n".join(out_blocks)
+    if (markdown or "").endswith("\n"):
+        text += "\n"
+    return text
+
+
 def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
     """Clean up OpenDataLoader markdown without removing real content.
 
@@ -1360,9 +1694,17 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
       markers (bullets to "- ", numbers keep their value), infer nesting from
       the JSON x-indent and list-item tree, rejoin item bodies that the engine
       split into paragraphs, keep code blocks and definition-style lists.
-    * Join soft line breaks in normal paragraphs (keep_line_breaks=True).
+    * Compose Vietnamese to NFC and expand presentation ligatures.
+    * Remove repeated headers/footers and page numbers by repetition and line
+      position.
+    * Join soft line breaks in normal paragraphs (keep_line_breaks=True), undo
+      line-end hyphenation (Vietnamese syllable rule) and rejoin paragraphs
+      split across pages or columns.
+    * Normalize spaces around punctuation, curly quotes and em dashes.
     * Remove empty tables that the engine writes for chart labels.
     * Convert one-column code tables with <br> tags to fenced code blocks.
+    * Promote standalone Vietnamese headings (Chương/Mục/Điều/1.1.1) and set
+      their levels (Chương ##, Mục ###, Điều ####).
     * Move a numbered subsection heading that sits at the end of a paragraph
       to its own heading line (e.g. "5.4. Case Studies").
     * Normalize heading levels: title #, sections ##, subsections ###.
@@ -1376,11 +1718,16 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
         m.group(0).lower() for m in re.finditer(r"[A-Za-z]+-[A-Za-z]+", markdown)
     }
     trailing_newline = "\n" if markdown.endswith("\n") else ""
-    text = _code_table_to_fence(markdown)
+    text = _normalize_ligatures_and_unicode(markdown)
+    text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
     if json_data is not None:
         text = _repair_opendataloader_lists(text, json_data)
+    text = _strip_repeated_headers_footers(text)
     text = _rejoin_soft_wrapped_paragraphs(text)
+    text = _rejoin_continuation_paragraphs(text)
+    text = _normalize_vietnamese_punctuation(text)
+    text = _promote_vietnamese_headings(text)
     text = _INLINE_SUBSECTION_RE.sub(
         lambda m: f"{m.group('body')}\n\n### {m.group('num')} {m.group('title')}",
         text,
