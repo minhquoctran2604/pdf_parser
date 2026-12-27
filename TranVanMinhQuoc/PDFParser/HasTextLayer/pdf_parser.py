@@ -162,13 +162,16 @@ class PDFParser:
         logger.info("Extracted %d image(s), page_count=%s.", len(images), page_count)
         return markdown, images, page_count
 
-    def _extract_opendataloader(self, pdf_path: str) -> Tuple[str, Dict[str, PILImage.Image], Optional[int]]:
+    def _extract_opendataloader(
+        self, pdf_path: str
+    ) -> Tuple[str, Dict[str, PILImage.Image], Optional[int], Dict[str, Any]]:
         logger.info("[Step 1] Extracting structure with OpenDataLoader: %s", Path(pdf_path).name)
         result = self._odl.convert(pdf_path)
         images = dict(getattr(result, "images", None) or {})
         page_count = getattr(result, "page_count", None)
+        json_data = getattr(result, "json_data", None) or {}
         logger.info("Extracted %d image(s), page_count=%s.", len(images), page_count)
-        return result.markdown, images, page_count
+        return result.markdown, images, page_count, json_data
 
     def _captioning_active(self) -> bool:
         """True when captioning is enabled and the captioner can run."""
@@ -323,17 +326,18 @@ class PDFParser:
         self._empty_cuda_cache()
         gc.collect()
 
+        json_data: Dict[str, Any] = {}
         if self._engine == "marker":
             raw_md, images, page_count = self._extract_marker(pdf_path)
         else:
-            raw_md, images, page_count = self._extract_opendataloader(pdf_path)
+            raw_md, images, page_count, json_data = self._extract_opendataloader(pdf_path)
 
         self._empty_cuda_cache()
         gc.collect()
 
         working_md = raw_md
         if self._engine == "opendataloader" and self._postprocess_markdown:
-            working_md = utils.postprocess_opendataloader_markdown(working_md)
+            working_md = utils.postprocess_opendataloader_markdown(working_md, json_data=json_data)
         final_md = self._enrich_content(working_md, images)
         final_md = utils.clean_garbage_text(final_md)
 
@@ -371,7 +375,9 @@ class PDFParser:
                 page_count = getattr(result, "page_count", None)
                 raw_md = result.markdown
                 if self._postprocess_markdown:
-                    raw_md = utils.postprocess_opendataloader_markdown(raw_md)
+                    raw_md = utils.postprocess_opendataloader_markdown(
+                        raw_md, json_data=getattr(result, "json_data", None)
+                    )
                 final_md = self._enrich_content(raw_md, images)
                 final_md = utils.clean_garbage_text(final_md)
                 outputs[path] = ParsedOutput(

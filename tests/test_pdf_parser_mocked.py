@@ -715,3 +715,81 @@ def test_qwen_is_available_false_when_modules_missing(monkeypatch):
 
     monkeypatch.setattr(importlib.util, "find_spec", lambda name: None)
     assert QwenCaptioner.is_available() is False
+
+
+# ------------------------------------------------------ OpenDataLoader lists
+def test_opendataloader_converter_enables_keep_line_breaks_by_default(tmp_path):
+    pdf = tmp_path / "doc.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    calls = []
+    converter = OpenDataLoaderConverter(
+        convert_func=make_odl_fake_convert(calls), require_java=False
+    )
+    converter.convert(str(pdf))
+    assert calls[0].get("keep_line_breaks") is True
+
+
+def test_opendataloader_converter_returns_full_json_data(tmp_path):
+    pdf = tmp_path / "doc.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    calls = []
+    converter = OpenDataLoaderConverter(
+        convert_func=make_odl_fake_convert(calls), require_java=False
+    )
+    result = converter.convert(str(pdf))
+    assert result.page_count == 5
+    assert result.json_data == {"number of pages": 5, "kids": []}
+
+
+LIST_REPAIR_MD = "<!-- PAGE 1 -->\n\n- 1.\n- 2.\n\nFirst item body.\nSecond item body.\n"
+LIST_REPAIR_JSON = {"number of pages": 1, "kids": [
+    {"type": "list", "page number": 1, "numbering style": "ordered",
+     "bounding box": [76.2, 220.0, 84.0, 260.0],
+     "list items": [
+         {"type": "list item", "content": "1.",
+          "bounding box": [76.2, 246.0, 84.0, 260.0]},
+         {"type": "list item", "content": "2.",
+          "bounding box": [76.2, 232.0, 84.0, 246.0]},
+     ]},
+    {"type": "paragraph", "content": "First item body.\nSecond item body.",
+     "font": "NotoSerif-Regular", "bounding box": [85.9, 218.0, 500.0, 260.0],
+     "page number": 1},
+]}
+
+
+def test_parser_passes_json_data_to_list_repair():
+    fake_odl = FakeODL({"a.pdf": ExtractionResult(
+        markdown=LIST_REPAIR_MD, images={}, page_count=1, json_data=LIST_REPAIR_JSON)})
+    parser = PDFParser(
+        qwen_captioner=RecordingCaptioner(),
+        opendataloader_converter=fake_odl,
+        engine="opendataloader",
+    )
+    doc = parser.parse("a.pdf")
+    assert "1. First item body." in doc.enriched_markdown
+    assert "2. Second item body." in doc.enriched_markdown
+    assert doc.raw_markdown == LIST_REPAIR_MD
+
+    # Without JSON the marker-only list cannot be repaired.
+    fake_odl2 = FakeODL({"a.pdf": ExtractionResult(
+        markdown=LIST_REPAIR_MD, images={}, page_count=1)})
+    parser2 = PDFParser(
+        qwen_captioner=RecordingCaptioner(),
+        opendataloader_converter=fake_odl2,
+        engine="opendataloader",
+    )
+    doc2 = parser2.parse("a.pdf")
+    assert "1. First item body." not in doc2.enriched_markdown
+
+
+def test_parse_many_passes_json_data_to_list_repair():
+    fake_odl = FakeODL({"a.pdf": ExtractionResult(
+        markdown=LIST_REPAIR_MD, images={}, page_count=1, json_data=LIST_REPAIR_JSON)})
+    parser = PDFParser(
+        qwen_captioner=RecordingCaptioner(),
+        opendataloader_converter=fake_odl,
+        engine="opendataloader",
+    )
+    docs = parser.parse_many(["a.pdf"])
+    assert "1. First item body." in docs["a.pdf"].enriched_markdown
+    assert "2. Second item body." in docs["a.pdf"].enriched_markdown

@@ -63,7 +63,10 @@ Options used by this adapter:
     markdown_with_html bool        HTML <table> in markdown (default False).
     include_header_footer bool     Include running headers/footers (default False).
     include_links bool             Keep URI links (default False).
-    keep_line_breaks bool          Preserve original line breaks (default False).
+    keep_line_breaks bool          Preserve original line breaks. Default True
+                                   in this adapter: list repair needs the
+                                   original line breaks to split merged item
+                                   bodies and to keep code blocks.
     pages         str              Page range for partial runs, e.g. "6" or "1-3".
 
 Image extraction IS supported by the API (`image_output="external"`). This
@@ -121,6 +124,9 @@ class ExtractionResult:
     images: Dict[str, PILImage.Image] = field(default_factory=dict)
     page_count: Optional[int] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
+    # Full parsed JSON document (types, list items, x-indent via bounding
+    # boxes). Used by the markdown postprocessor to repair lists.
+    json_data: Dict[str, Any] = field(default_factory=dict)
 
 
 def parse_java_major(version_output: str) -> Optional[int]:
@@ -160,7 +166,7 @@ class OpenDataLoaderConverter:
         markdown_with_html: bool = False,
         include_header_footer: bool = False,
         include_links: bool = False,
-        keep_line_breaks: bool = False,
+        keep_line_breaks: bool = True,
         pages: Optional[str] = None,
         image_output: str = "external",
         image_format: str = "png",
@@ -398,11 +404,12 @@ class OpenDataLoaderConverter:
             try:
                 import json
 
-                json_data = json.loads(json_path.read_text(encoding="utf-8"))
-                count = json_data.get("number of pages")
+                data = json.loads(json_path.read_text(encoding="utf-8"))
+                json_data = data if isinstance(data, dict) else None
+                count = data.get("number of pages") if isinstance(data, dict) else None
                 page_count = int(count) if isinstance(count, (int, float)) else None
                 for key in ("title", "author"):
-                    if json_data.get(key):
+                    if json_data and json_data.get(key):
                         doc_meta[key] = json_data[key]
             except Exception as exc:  # visible warning, page count is optional
                 logger.warning("Could not read %s for page count: %s", json_path.name, exc)
@@ -429,6 +436,7 @@ class OpenDataLoaderConverter:
             images=images,
             page_count=page_count,
             metadata=doc_meta,
+            json_data=json_data or {},
         )
 
     def _candidate_paths(self, ref: str, out_dir: Path, stem: str) -> List[Path]:

@@ -225,8 +225,9 @@ def _code_table_to_fence(markdown: str) -> str:
 
     def _repl(match: re.Match) -> str:
         cell = match.group(1)
-        if "<br" not in cell.lower():
+        if "<br" not in cell.lower() and "&lt;br" not in cell.lower():
             return match.group(0)
+        cell = re.sub(r"&lt;br\s*/?&gt;", "<br>", cell, flags=re.IGNORECASE)
         code = re.sub(r"<br\s*/?>", "\n", cell, flags=re.IGNORECASE)
         code = code.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
         code = code.replace("&quot;", '"').replace("&#39;", "'")
@@ -248,7 +249,15 @@ def _normalize_headings(markdown: str) -> str:
     """
     out = []
     seen_heading = False
+    in_fence = False
     for line in markdown.splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence:
+            out.append(line)
+            continue
         line = _CAPTION_BULLET_RE.sub(r"\1\2", line)
         match = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
         if not match:
@@ -270,9 +279,1088 @@ def _normalize_headings(markdown: str) -> str:
     return "\n".join(out)
 
 
-def postprocess_opendataloader_markdown(markdown: str) -> str:
+# ------------------------------------------------- OpenDataLoader list repair
+# The engine JSON has real "list"/"list item" nodes with bounding boxes, but
+# the markdown output flattens every marker to "- ", drops nesting on some
+# items, and writes list item bodies as separate paragraphs. These helpers use
+# the JSON boxes (x = indent, y = order) to rebuild a clean, nested markdown
+# list. Rules are local and deterministic; no model or API is used.
+_PAGE_MARKER_SPLIT_RE = re.compile(r"(<!--\s*PAGE\s+\d+\s*-->)")
+_PAGE_MARKER_FULL_RE = re.compile(r"^<!--\s*PAGE\s+(\d+)\s*-->$")
+_MD_LIST_LINE_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+")
+_MD_LIST_CONTENT_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+(.*)$")
+_EMBEDDED_MARKER_SPLIT_RE = re.compile(
+    r"(?<=[.:;!?])\s+(?=(?:\d+\.|[a-zA-Z]\.|[ivxlcdm]+\.)\s+[A-Z])"
+)
+_SENTENCE_END_CHARS = ".!?:;。！？：；"
+_MONO_FONT_TOKENS = ("mono", "courier", "code")
+# Prefix on a rebuilt list block inside the pipeline; removed before output.
+_REBUILT_LIST_SENTINEL = "\x00"
+
+
+def _norm_for_match(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text or "")
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+_DOC_HYPHEN_COMPOUNDS = set()
+
+
+def _join_wrapped_lines(lines) -> str:
+    """Join PDF line breaks inside one paragraph and undo line-end hyphenation.
+
+    A line-end hyphen is kept only when the joined compound word also occurs
+    as a hyphenated word elsewhere in the same document (for example
+    "black-box"); otherwise it is treated as a soft hyphen and removed.
+    """
+    out = ""
+    for raw in lines or []:
+        line = (raw or "").strip()
+        if not line:
+            continue
+        if not out:
+            out = line
+        elif out.endswith("-") and len(out) > 1 and out[-2].isalnum():
+            prev_match = re.search(r"([A-Za-z]+)-$", out)
+            next_match = re.match(r"[A-Za-z]+", line)
+            compound = ""
+            if prev_match and next_match:
+                compound = f"{prev_match.group(1)}-{next_match.group(0)}".lower()
+            if compound and compound in _DOC_HYPHEN_COMPOUNDS:
+                out += line
+            else:
+                out = out[:-1] + line
+        else:
+            out += " " + line
+    return out
+
+
+def _join_text_into_paragraphs(text: str):
+    """Split JSON text into paragraphs; a sentence end + Capital starts a new one."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    paras, cur = [], []
+    for line in lines:
+        if (
+            cur
+            and cur[-1]
+            and cur[-1][-1] in _SENTENCE_END_CHARS
+            and (line[0].isupper() or line[0].isdigit())
+        ):
+            paras.append(_join_wrapped_lines(cur))
+            cur = []
+        cur.append(line)
+    if cur:
+        paras.append(_join_wrapped_lines(cur))
+    return paras
+
+
+_CHECKBOX_CHARS = "☐☑☒"
+_BULLET_GLYPHS = "•◦▪▫■□–—"
+_MARKER_CHARS = _CHECKBOX_CHARS + _BULLET_GLYPHS
+
+
+def _json_marker(content):
+    """Parse a list marker from a JSON content string. None if no marker."""
+    if not content:
+        return None
+    lines = str(content).strip().splitlines()
+    if not lines:
+        return None
+    first = lines[0].strip()
+    if not first:
+        return None
+    if first[0] in _CHECKBOX_CHARS:
+        rest = first[1:]
+        if rest[:1].isspace():
+            rest = rest.lstrip()
+        return {
+            "kind": "checkbox", "checked": first[0] in "☑☒",
+            "number": None, "rest": rest.strip(),
+        }
+    m = re.match(r"^([•◦▪▫■□–—])\s*(.*)$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": m.group(2).strip()}
+    m = re.match(r"^[-*+]\s+(.*)$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": m.group(1).strip()}
+    m = re.match(r"^o\s+([A-Z0-9\"'(\[].*)$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": m.group(1).strip()}
+    m = re.match(r"^(\d+)[.)](?:\s+(.*))?$", first, re.S)
+    if m:
+        return {
+            "kind": "numbered", "number": int(m.group(1)),
+            "rest": (m.group(2) or "").strip(),
+        }
+    m = re.match(r"^\((\d+)\)(?:\s+(.*))?$", first, re.S)
+    if m:
+        return {
+            "kind": "numbered", "number": int(m.group(1)),
+            "rest": (m.group(2) or "").strip(),
+        }
+    m = re.match(r"^([a-z]|[ivxlcdm]+)\.(?:\s+(.*))?$", first, re.S)
+    if m:
+        rest = (m.group(2) or "").strip()
+        if rest == "" or rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"'([":
+            return {"kind": "other", "number": None, "rest": rest}
+    m = re.match(r"^([a-z]|[ivxlcdm]+)\)(?:\s+(.*))?$", first, re.S)
+    if m:
+        rest = (m.group(2) or "").strip()
+        if rest == "" or rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"'([":
+            return {"kind": "other", "number": None, "rest": rest}
+    return None
+
+
+def _pseudo_marker(content):
+    """Marker for a paragraph node that is really a list marker (pure or bullet+text)."""
+    if not content:
+        return None
+    first = str(content).strip().splitlines()[0].strip()
+    if not first:
+        return None
+    if first[0] in _CHECKBOX_CHARS:
+        rest = first[1:]
+        if rest[:1].isspace():
+            rest = rest.lstrip()
+        return {
+            "kind": "checkbox", "checked": first[0] in "☑☒",
+            "number": None, "rest": rest.strip(),
+        }
+    m = re.match(r"^([•◦▪▫■□–—])(?:\s+(.*))?$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": (m.group(2) or "").strip()}
+    m = re.match(r"^-\s+(.*)$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": m.group(1).strip()}
+    m = re.match(r"^o\s+([A-Z0-9\"'(\[].*)$", first, re.S)
+    if m:
+        return {"kind": "bullet", "number": None, "rest": m.group(1).strip()}
+    if re.fullmatch(r"\d+[.)]", first):
+        return {"kind": "numbered", "number": int(first[:-1]), "rest": ""}
+    if re.fullmatch(r"\(\d+\)", first):
+        return {"kind": "numbered", "number": int(first[1:-1]), "rest": ""}
+    if re.fullmatch(r"(?:[a-z]|[ivxlcdm]+)[.)]", first):
+        return {"kind": "other", "number": None, "rest": ""}
+    m = re.match(r"^(\d+)[.)]\s+(.+)$", first, re.S)
+    if m:
+        return {"kind": "numbered", "number": int(m.group(1)), "rest": m.group(2).strip()}
+    m = re.match(r"^\((\d+)\)\s+(.+)$", first, re.S)
+    if m:
+        return {"kind": "numbered", "number": int(m.group(1)), "rest": m.group(2).strip()}
+    m = re.match(r"^([a-z]|[ivxlcdm]+)[.)]\s+(.+)$", first, re.S)
+    if m:
+        rest = m.group(2).strip()
+        if rest[:1].isupper() or rest[:1].isdigit() or rest[:1] in "\"'([":
+            return {"kind": "other", "number": None, "rest": rest}
+    return None
+
+
+def _node_bbox(node):
+    """Return (x0, top, x1, bottom) from an engine JSON bounding box."""
+    b = node.get("bounding box") if isinstance(node, dict) else None
+    if not isinstance(b, (list, tuple)) or len(b) < 4:
+        return (0.0, 0.0, 0.0, 0.0)
+    try:
+        x0, y0, x1, y1 = [float(v) for v in b[:4]]
+    except (TypeError, ValueError):
+        return (0.0, 0.0, 0.0, 0.0)
+    return (x0, max(y0, y1), x1, min(y0, y1))
+
+
+def _is_mono_font(font: str) -> bool:
+    f = str(font or "").lower()
+    return any(tok in f for tok in _MONO_FONT_TOKENS)
+
+
+def _looks_like_term(text: str) -> bool:
+    """Short Title Case label, e.g. "Cache Key" (definition-list term)."""
+    t = (text or "").strip()
+    if not t or len(t) > 60:
+        return False
+    if t[-1] in _SENTENCE_END_CHARS:
+        return False
+    if t[0] in _MARKER_CHARS or re.match(r"^(?:[-*+]|\d+[.)]|\(\d+\)|[a-zA-Z][.)]|o\s)\s", t):
+        return False
+    words = t.split()
+    if not (1 <= len(words) <= 5):
+        return False
+    alpha = [w for w in words if any(ch.isalpha() for ch in w)]
+    if not alpha or not t[0].isupper():
+        return False
+    capped = sum(1 for w in alpha if w[0].isupper())
+    return capped >= max(1, len(alpha) - 1)
+
+
+def _make_x_level(xs):
+    """Map a marker x coordinate to a 1-based nesting level (x clusters)."""
+    clusters = []
+    for x in sorted({round(float(v), 1) for v in xs if v is not None}):
+        if clusters and x - clusters[-1][-1] <= 6.0:
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+    reps = [c[0] for c in clusters]
+
+    def level(x):
+        if x is None or not reps:
+            return 1
+        best = min(range(len(reps)), key=lambda i: abs(reps[i] - float(x)))
+        return best + 1 if abs(reps[best] - float(x)) <= 8.0 else 1
+
+    return level
+
+
+def _allocate_lines(lines, targets, para_top, para_bottom):
+    """Split paragraph lines across markers using their vertical extents."""
+    n = len(targets or [])
+    if n == 0:
+        return []
+    lines = list(lines or [])
+    if n == 1:
+        return [lines]
+    L = len(lines)
+    if L == 0:
+        return [[] for _ in range(n)]
+    line_h = (para_top - para_bottom) / max(L, 1) or 1.0
+    extents = []
+    for k, t in enumerate(targets):
+        nxt = targets[k + 1]["top"] if k + 1 < n else para_bottom
+        extents.append(max(t["top"] - nxt, 1.0))
+    counts = [max(1, int(round(e / line_h))) for e in extents]
+    while sum(counts) > L:
+        i = max(range(n), key=lambda i: counts[i])
+        if counts[i] <= 1:
+            break
+        counts[i] -= 1
+    while sum(counts) < L:
+        i = max(range(n), key=lambda i: extents[i] / line_h - counts[i])
+        counts[i] += 1
+    out, pos = [], 0
+    for c in counts:
+        out.append(lines[pos:pos + c])
+        pos += c
+    return out
+
+
+def _make_entry(level, kind, number, paras, code=None, checked=False):
+    return {
+        "level": level, "kind": kind, "number": number, "checked": bool(checked),
+        "paras": list(paras or []), "code": list(code or []),
+        "tables": [], "children": [], "raw_contents": [],
+    }
+
+
+def _build_entry_from_text(text, level):
+    parsed = _json_marker(text)
+    if parsed is None:
+        return None
+    content = str(text or "")
+    lines = content.splitlines()
+    first = lines[0].strip() if lines else ""
+    marker = _build_marker_prefix(first)
+    rest_first = first[len(marker):].strip() if marker else first
+    full = rest_first + ("\n" + "\n".join(lines[1:]) if len(lines) > 1 else "")
+    entry = _make_entry(level, parsed["kind"], parsed["number"],
+                        _join_text_into_paragraphs(full),
+                        checked=parsed.get("checked", False))
+    entry["raw_contents"].append(content)
+    _split_embedded_into_children(entry)
+    return entry
+
+
+def _build_marker_prefix(first: str) -> str:
+    """Return the exact marker prefix at the start of a line ("" if none)."""
+    first = (first or "").strip()
+    if not first:
+        return ""
+    if first[0] in _MARKER_CHARS:
+        return first[0]
+    if first[0] == "o" and re.match(r"^o\s+[A-Z0-9\"'(\[]", first):
+        return "o"
+    for pat in (
+        r"^-\s+", r"^\*\s+", r"^\+\s+", r"^\d+[.)]\s*", r"^\(\d+\)\s*",
+        r"^[a-z][.)]\s*", r"^[ivxlcdm]+\.\s*",
+    ):
+        m = re.match(pat, first)
+        if m:
+            return m.group(0)
+    return ""
+
+
+def _split_marker_chunks(content: str):
+    """Split one JSON item text into chunks; each chunk starts with a marker."""
+    lines = [ln for ln in str(content or "").splitlines() if ln.strip()]
+    chunks = []
+    for line in lines:
+        if chunks:
+            stripped = line.strip()
+            pm = _json_marker(stripped)
+            if pm and (pm["kind"] == "checkbox" or pm["rest"] or stripped[:1] in _MARKER_CHARS):
+                chunks.append([line])
+            else:
+                chunks[-1].append(line)
+        else:
+            chunks.append([line])
+    return ["\n".join(c) for c in chunks]
+
+
+def _split_embedded_into_children(entry):
+    """Split "parent text. a. nested item" inside one JSON item into children."""
+    paras = entry.get("paras") or []
+    if not paras:
+        return
+    text = paras[0]
+    parts, last = [], 0
+    for m in _EMBEDDED_MARKER_SPLIT_RE.finditer(text):
+        if m.start() < 12:
+            continue
+        parts.append(text[last:m.start()].strip())
+        last = m.start()
+    if last == 0:
+        return
+    parts.append(text[last:].strip())
+    children = []
+    for chunk in parts[1:]:
+        child = _build_entry_from_text(chunk, entry["level"] + 1)
+        if child is None:
+            return
+        children.append(child)
+    entry["paras"] = [parts[0]] + paras[1:]
+    entry["children"] = children + entry["children"]
+
+
+def _merge_item_body(entry, text: str) -> None:
+    if not text:
+        return
+    if entry["paras"]:
+        entry["paras"][0] = (entry["paras"][0] + " " + text).strip()
+    else:
+        entry["paras"].append(text)
+
+
+def _render_entry_lines(entry, out_lines) -> None:
+    level = max(1, int(entry.get("level") or 1))
+    indent = "    " * (level - 1)
+    if entry.get("kind") == "checkbox":
+        marker = "- [x] " if entry.get("checked") else "- [ ] "
+    elif entry.get("kind") == "numbered" and entry.get("number") is not None:
+        marker = f"{entry['number']}. "
+    else:
+        marker = "- "
+    paras = entry.get("paras") or [""]
+    out_lines.append(indent + marker + (paras[0] or ""))
+    cont_indent = "    " * level
+    for para in paras[1:]:
+        out_lines.append("")
+        out_lines.append(cont_indent + para)
+    for code in entry.get("code") or []:
+        out_lines.append("")
+        out_lines.append(cont_indent + "```")
+        for line in str(code).splitlines():
+            out_lines.append(cont_indent + line)
+        out_lines.append(cont_indent + "```")
+    for table_md in entry.get("tables") or []:
+        out_lines.append("")
+        for line in table_md.splitlines():
+            out_lines.append(cont_indent + line)
+        out_lines.append("")
+    children = entry.get("children") or []
+    if children and (len(paras) > 1 or entry.get("code") or entry.get("tables")):
+        out_lines.append("")
+    for child in children:
+        _render_entry_lines(child, out_lines)
+
+
+def _render_entries(entries) -> str:
+    lines = []
+    for entry in entries:
+        _render_entry_lines(entry, lines)
+    return "\n".join(lines)
+
+
+def _table_cell_text(node) -> str:
+    parts = []
+
+    def collect(cur):
+        if isinstance(cur, dict):
+            content = cur.get("content")
+            if isinstance(content, str) and content.strip():
+                parts.append(re.sub(r"\s+", " ", content).strip())
+            for kid in cur.get("kids") or []:
+                collect(kid)
+        elif isinstance(cur, list):
+            for kid in cur:
+                collect(kid)
+
+    collect(node)
+    return " ".join(parts).strip()
+
+
+def _json_table_to_markdown(table_node):
+    """Render a JSON table node as a GitHub markdown table; return (md, cells)."""
+    rows = table_node.get("rows") or []
+    grid = []
+    cells = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        texts = []
+        for cell in row.get("cells") or []:
+            text = _table_cell_text(cell).replace("|", "\\|")
+            texts.append(text)
+            if text:
+                cells.append(text)
+        if texts:
+            grid.append(texts)
+    if not grid:
+        return "", []
+    width = max(len(r) for r in grid)
+    grid = [r + [""] * (width - len(r)) for r in grid]
+    lines = ["| " + " | ".join(grid[0]) + " |",
+             "|" + "|".join(["---"] * width) + "|"]
+    for row in grid[1:]:
+        lines.append("| " + " | ".join(row) + " |")
+    return "\n".join(lines), cells
+
+
+def _collect_marker_xs(node, xs):
+    if not isinstance(node, dict):
+        return
+    ntype = node.get("type")
+    if ntype == "list":
+        items = node.get("list items") or []
+        if not items or any(_json_marker(it.get("content")) is None for it in items
+                            if isinstance(it, dict)):
+            return
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            xs.append(_node_bbox(item)[0])
+            for kid in item.get("kids") or []:
+                if not isinstance(kid, dict):
+                    continue
+                if kid.get("type") == "list":
+                    _collect_marker_xs(kid, xs)
+                elif kid.get("type") == "paragraph":
+                    kc = (kid.get("content") or "").strip()
+                    if kc and _pseudo_marker(kc):
+                        xs.append(_node_bbox(kid)[0])
+    elif ntype == "paragraph":
+        content = (node.get("content") or "").strip()
+        if content and _pseudo_marker(content):
+            xs.append(_node_bbox(node)[0])
+
+
+def _build_list_node_group(page, nodes, idx, node, consumed, x_level):
+    items = node.get("list items") or []
+    if not items or any(_json_marker(it.get("content")) is None for it in items):
+        return None
+    lx0, ltop, lright, lbottom = _node_bbox(node)
+    base_level = x_level(lx0)
+    group = {
+        "page": page, "anchor": idx, "list_frags": [], "para_frags": [],
+        "table_frags": [], "entries": [],
+    }
+    slots = []
+
+    def walk(items_list, level):
+        out_entries = []
+        for it in items_list:
+            if not isinstance(it, dict):
+                continue
+            content = it.get("content") or ""
+            chunks = _split_marker_chunks(content)
+            parsed_chunks = [_json_marker(c) for c in chunks]
+            top_entries = []
+            parent = None
+            first_kind = parsed_chunks[0]["kind"] if parsed_chunks and parsed_chunks[0] else None
+            for ci, (chunk, pmark) in enumerate(zip(chunks, parsed_chunks)):
+                # A later marker of a different kind embedded in the same item
+                # text (e.g. "2. ...\na. ...") is a sublist of that item.
+                is_child = (ci > 0 and parent is not None and pmark is not None
+                            and first_kind is not None and pmark["kind"] != first_kind)
+                built_entry = _build_entry_from_text(chunk, level + 1 if is_child else level)
+                if built_entry is None:
+                    continue
+                if ci == 0:
+                    parent = built_entry
+                    top_entries.append(built_entry)
+                elif is_child:
+                    parent["children"].append(built_entry)
+                else:
+                    top_entries.append(built_entry)
+                    parent = built_entry
+            if not top_entries:
+                continue
+            entry = top_entries[-1]
+            out_entries.extend(top_entries)
+            group["list_frags"].append(content)
+            slots.append({"entry": entry, "top": _node_bbox(it)[1],
+                          "x0": _node_bbox(it)[0]})
+            sub_markers, kid_text_paras = [], []
+            for kid in it.get("kids") or []:
+                if not isinstance(kid, dict):
+                    continue
+                ktype = kid.get("type")
+                if ktype == "list":
+                    entry["children"].extend(walk(kid.get("list items") or [], level + 1))
+                elif ktype == "table":
+                    table_md, table_cells = _json_table_to_markdown(kid)
+                    if table_md:
+                        entry["tables"].append(table_md)
+                        group["table_frags"].append(table_cells)
+                elif ktype == "paragraph":
+                    kcontent = (kid.get("content") or "").strip()
+                    if not kcontent:
+                        continue
+                    group["para_frags"].append(kcontent)
+                    klines = [l.strip() for l in kcontent.splitlines() if l.strip()]
+                    kx0, ktop, kr, kbottom = _node_bbox(kid)
+                    if klines and all(re.fullmatch(r"[•◦]", l) for l in klines):
+                        n = len(klines)
+                        step = max((ktop - kbottom) / n, 6.0) if n > 1 else 0.0
+                        for i2 in range(n):
+                            sub_markers.append({"top": ktop - i2 * step, "x0": kx0})
+                    elif _is_mono_font(kid.get("font")):
+                        entry["code"].append(kcontent)
+                    elif _pseudo_marker(kcontent):
+                        child = _build_entry_from_text(kcontent, level + 1)
+                        if child:
+                            entry["children"].append(child)
+                    else:
+                        kid_text_paras.append({"content": kcontent, "top": ktop,
+                                               "bottom": kbottom})
+            if sub_markers:
+                sub_markers.sort(key=lambda m: -m["top"])
+                if kid_text_paras:
+                    kid_text_paras.sort(key=lambda p: -p["top"])
+                    for tp in kid_text_paras:
+                        lines = [l.strip() for l in tp["content"].splitlines() if l.strip()]
+                        covered = [m for m in sub_markers
+                                   if (tp["bottom"] - 2.0) <= m["top"] <= (tp["top"] + 3.5)]
+                        if not covered:
+                            continue
+                        alloc = _allocate_lines(lines, covered, tp["top"], tp["bottom"])
+                        for m, chunk in zip(covered, alloc):
+                            txt = _join_wrapped_lines(chunk)
+                            child = _make_entry(level + 1, "bullet", None,
+                                                [txt] if txt else [])
+                            entry["children"].append(child)
+                            m["used"] = True
+            elif kid_text_paras:
+                for tp in kid_text_paras:
+                    txt = _join_wrapped_lines(tp["content"].splitlines())
+                    if txt:
+                        entry["paras"].append(txt)
+        return out_entries
+
+    group["entries"] = walk(items, base_level)
+    if not group["entries"]:
+        return None
+
+    body_paras = []
+    for jidx, jn in nodes:
+        if jidx == idx or jidx in consumed or jn.get("type") != "paragraph":
+            continue
+        content = (jn.get("content") or "").strip()
+        if not content:
+            continue
+        px0, ptop, pright, pbottom = _node_bbox(jn)
+        if not (lx0 + 4.0 <= px0 <= lx0 + 45.0):
+            continue
+        overlaps = not (ptop < lbottom - 3.0 or pbottom > ltop + 3.0)
+        below_near = (ptop <= ltop + 3.0 and ptop >= lbottom - 30.0)
+        if not (overlaps or below_near):
+            continue
+        pm = _pseudo_marker(content)
+        if pm:
+            lvl = x_level(px0)
+            entry = _build_entry_from_text(content, lvl)
+            if entry is None:
+                continue
+            group["entries"].append(entry)
+            group["para_frags"].append(content)
+            consumed.add(jidx)
+        elif overlaps and ptop <= ltop + 3.0 and not _is_mono_font(jn.get("font")):
+            body_paras.append((jidx, jn, content))
+
+    if body_paras:
+        body_paras.sort(key=lambda t: -_node_bbox(t[1])[1])
+        slots.sort(key=lambda s: -s["top"])
+        for jidx, jn, content in body_paras:
+            px0, ptop, pright, pbottom = _node_bbox(jn)
+            covered = [s for s in slots
+                       if (s["x0"] + 4.0 < px0 <= s["x0"] + 14.0)
+                       and (pbottom - 2.0) <= s["top"] <= (ptop + 3.5)]
+            if not covered:
+                continue
+            lines = [l.strip() for l in content.splitlines() if l.strip()]
+            alloc = _allocate_lines(lines, covered, ptop, pbottom)
+            for slot, chunk in zip(covered, alloc):
+                txt = _join_wrapped_lines(chunk)
+                if txt:
+                    _merge_item_body(slot["entry"], txt)
+            group["para_frags"].append(content)
+            consumed.add(jidx)
+
+    # An indented paragraph directly below the list continues the last item.
+    list_entries = [s["entry"] for s in sorted(slots, key=lambda s: -s["top"])]
+    if list_entries:
+        for jidx, jn in nodes:
+            if jidx == idx or jidx in consumed or jn.get("type") != "paragraph":
+                continue
+            content = (jn.get("content") or "").strip()
+            if not content or _pseudo_marker(content) or _is_mono_font(jn.get("font")):
+                continue
+            px0, ptop, pright, pbottom = _node_bbox(jn)
+            if not (lbottom - 16.0 <= ptop < lbottom - 1.0):
+                continue
+            if not (lx0 + 6.0 <= px0 <= lx0 + 34.0):
+                continue
+            txt = _join_wrapped_lines(content.splitlines())
+            if not txt:
+                continue
+            list_entries[-1]["paras"].append(txt)
+            group["para_frags"].append(content)
+            consumed.add(jidx)
+    return group
+
+
+def _build_pseudo_groups(page, nodes, consumed, x_level):
+    """Recover lists whose markers the engine emitted as paragraph nodes."""
+    groups = []
+    # Checklist paragraphs ("☐ task", "☑ task") are complete items by themselves.
+    check_groups = []
+    for idx, node in nodes:
+        if idx in consumed or node.get("type") != "paragraph":
+            continue
+        content = (node.get("content") or "").strip()
+        first = content.splitlines()[0].strip() if content else ""
+        pm = _json_marker(first)
+        if not content or not pm or pm["kind"] != "checkbox":
+            continue
+        x0, top, x1, bottom = _node_bbox(node)
+        chunks = _split_marker_chunks(content) or [content]
+        entries = [e for e in (_build_entry_from_text(c, x_level(x0)) for c in chunks) if e]
+        if not entries:
+            continue
+        if (check_groups and top <= check_groups[-1]["_bottom"] + 2.0
+                and abs(x0 - check_groups[-1]["_x0"]) <= 6.0):
+            g = check_groups[-1]
+            g["entries"].extend(entries)
+            g["para_frags"].append(content)
+            g["_bottom"] = bottom
+        else:
+            check_groups.append({
+                "page": page, "anchor": idx, "list_frags": [],
+                "para_frags": [content], "entries": list(entries),
+                "_bottom": bottom, "_x0": x0,
+            })
+        consumed.add(idx)
+    for g in check_groups:
+        g.pop("_bottom", None)
+        g.pop("_x0", None)
+    groups.extend(check_groups)
+    marker_paras = []
+    for idx, node in nodes:
+        if idx in consumed or node.get("type") != "paragraph":
+            continue
+        content = (node.get("content") or "").strip()
+        if not content:
+            continue
+        pm = _pseudo_marker(content)
+        if pm:
+            x0, top, x1, bottom = _node_bbox(node)
+            marker_paras.append({"idx": idx, "content": content, "pm": pm,
+                                 "x0": x0, "top": top, "bottom": bottom,
+                                 "used": False})
+    for body_idx, body_node in nodes:
+        if body_idx in consumed or body_node.get("type") != "paragraph":
+            continue
+        bcontent = (body_node.get("content") or "").strip()
+        if not bcontent or _pseudo_marker(bcontent):
+            continue
+        bx0, btop, br, bbottom = _node_bbox(body_node)
+        is_code = _is_mono_font(body_node.get("font"))
+        plain_cands = []
+        for mp in marker_paras:
+            if mp["used"] or mp["idx"] in consumed:
+                continue
+            if not (mp["x0"] + 4.0 <= bx0 <= mp["x0"] + 24.0):
+                continue
+            if is_code:
+                if mp["pm"]["rest"] and btop <= mp["top"] and mp["top"] - btop <= 45.0:
+                    plain_cands.append(mp)
+            elif (bbottom - 3.0) <= mp["top"] <= (btop + 3.5):
+                plain_cands.append(mp)
+        cands = []
+        if is_code:
+            cands = plain_cands
+        elif plain_cands:
+            # the body paragraph must start at the row of its first marker
+            if min(abs(m["top"] - btop) for m in plain_cands) <= 4.5:
+                cands = plain_cands
+        else:
+            # a pure marker on its own line directly above the body paragraph
+            for mp in marker_paras:
+                if mp["used"] or mp["idx"] in consumed or mp["pm"]["rest"]:
+                    continue
+                if mp["x0"] + 4.0 <= bx0 <= mp["x0"] + 24.0 and abs(btop - mp["bottom"]) <= 4.5:
+                    cands = [mp]
+                    break
+        if not cands:
+            continue
+        cands.sort(key=lambda m: -m["top"])
+        base_x = cands[0]["x0"]
+        cands = [m for m in cands if abs(m["x0"] - base_x) <= 6.0]
+        entries = [_build_entry_from_text(m["content"], x_level(m["x0"])) for m in cands]
+        if any(e is None for e in entries):
+            continue
+        group = {"page": page, "anchor": min(m["idx"] for m in cands),
+                 "list_frags": [], "para_frags": [], "entries": entries}
+        for m in cands:
+            group["para_frags"].append(m["content"])
+            m["used"] = True
+            consumed.add(m["idx"])
+        group["para_frags"].append(bcontent)
+        consumed.add(body_idx)
+        if is_code and len(entries) == 1:
+            entries[0]["code"].append(bcontent)
+        else:
+            lines = [l.strip() for l in bcontent.splitlines() if l.strip()]
+            targets = [{"top": m["top"]} for m in cands]
+            alloc = _allocate_lines(lines, targets, btop, bbottom)
+            for entry, chunk in zip(entries, alloc):
+                txt = _join_wrapped_lines(chunk)
+                if not txt:
+                    continue
+                if len(entries) == 1 and not entry["paras"][0]:
+                    # pure marker on its own line directly above the body
+                    entry["paras"][0] = txt
+                else:
+                    _merge_item_body(entry, txt)
+        groups.append(group)
+    return groups
+
+
+def _build_definition_groups(page, nodes, consumed, x_level):
+    """Recover definition-style lists: bold term + indented description."""
+    groups = []
+    for pos, (idx, node) in enumerate(nodes):
+        if idx in consumed or node.get("type") != "paragraph":
+            continue
+        content = (node.get("content") or "").strip()
+        if "bold" not in str(node.get("font") or "").lower():
+            continue
+        if not _looks_like_term(content):
+            continue
+        chain = []
+        for j in range(pos + 1, len(nodes)):
+            jidx, jn = nodes[j]
+            if jidx in consumed or jn.get("type") != "paragraph":
+                if jn.get("type") != "paragraph":
+                    break
+                continue
+            c = (jn.get("content") or "").strip()
+            if not c or _pseudo_marker(c) or _json_marker(c):
+                break
+            chain.append((jidx, jn, c))
+            if len(chain) >= 8:
+                break
+        if not chain:
+            continue
+        tx0 = _node_bbox(node)[0]
+        fx0 = _node_bbox(chain[0][1])[0]
+        first_lines = [l.strip() for l in chain[0][2].splitlines() if l.strip()]
+        indented = fx0 >= tx0 + 8.0
+        inner_term = (
+            len(first_lines) >= 2
+            and first_lines[-1][-1] not in _SENTENCE_END_CHARS
+            and _looks_like_term(first_lines[-1])
+            and first_lines[-2][-1] in _SENTENCE_END_CHARS
+        )
+        if not (indented or inner_term):
+            continue
+        defs = []
+        cur_term, cur_desc = content, []
+        used_nodes = [(idx, content)]
+        for cidx, cn, cc in chain:
+            used_nodes.append((cidx, cc))
+            for line in [l.strip() for l in cc.splitlines() if l.strip()]:
+                if cur_desc and _looks_like_term(line) and line[-1] not in _SENTENCE_END_CHARS:
+                    defs.append((cur_term, cur_desc))
+                    cur_term, cur_desc = line, []
+                else:
+                    cur_desc.append(line)
+        defs.append((cur_term, cur_desc))
+        if len(defs) < 2:
+            # a single bold lead-in + indented paragraph is not a definition list
+            continue
+        term_level = x_level(tx0)
+        entries = []
+        for term, dlines in defs:
+            desc = _join_wrapped_lines(dlines).strip()
+            child = _make_entry(term_level + 1, "bullet", None, [desc] if desc else [])
+            entry = _make_entry(term_level, "bullet", None, [f"**{term}**"])
+            entry["children"].append(child)
+            entries.append(entry)
+        group = {"page": page, "anchor": idx, "list_frags": [],
+                 "para_frags": [u[1] for u in used_nodes], "entries": entries}
+        for cidx, _ in used_nodes:
+            consumed.add(cidx)
+        groups.append(group)
+    return groups
+
+
+def _collect_repair_groups(doc):
+    """Return {page: [group, ...]} rebuilt from the OpenDataLoader JSON."""
+    result = {}
+    if not isinstance(doc, dict) or not isinstance(doc.get("kids"), list):
+        return result
+    by_page = {}
+    for idx, node in enumerate(doc["kids"]):
+        if not isinstance(node, dict):
+            continue
+        try:
+            page = int(node.get("page number", 1))
+        except (TypeError, ValueError):
+            page = 1
+        by_page.setdefault(page, []).append((idx, node))
+    for page, nodes in by_page.items():
+        consumed = set()
+        xs = []
+        for _, node in nodes:
+            _collect_marker_xs(node, xs)
+        x_level = _make_x_level(xs)
+        groups = []
+        for idx, node in nodes:
+            if node.get("type") == "list":
+                group = _build_list_node_group(page, nodes, idx, node, consumed, x_level)
+                if group:
+                    groups.append(group)
+        groups.extend(_build_pseudo_groups(page, nodes, consumed, x_level))
+        groups.extend(_build_definition_groups(page, nodes, consumed, x_level))
+        groups.sort(key=lambda g: g["anchor"])
+        if groups:
+            result[page] = groups
+    return result
+
+
+def _split_md_blocks(text):
+    blocks, cur = [], []
+    for line in text.split("\n"):
+        if line.strip() == "":
+            if cur:
+                blocks.append(cur)
+                cur = []
+        else:
+            cur.append(line)
+    if cur:
+        blocks.append(cur)
+    out = []
+    for lines in blocks:
+        raw = "\n".join(lines)
+        first = next((l.strip() for l in lines if l.strip()), "")
+        if first.startswith(_REBUILT_LIST_SENTINEL):
+            kind = "protected"
+        elif first.startswith("```"):
+            kind = "code"
+        elif first.startswith("|"):
+            kind = "table"
+        elif re.match(r"^#{1,6}\s", first):
+            kind = "heading"
+        elif _MD_LIST_LINE_RE.match(lines[0]):
+            kind = "list"
+        elif lines[0][:1] in (" ", "\t"):
+            kind = "indented"
+        else:
+            kind = "para"
+        list_contents = []
+        for line in lines:
+            m = _MD_LIST_CONTENT_RE.match(line)
+            if m:
+                list_contents.append(_norm_for_match(m.group(1)))
+        out.append({"lines": lines, "raw": raw, "kind": kind,
+                    "norm": _norm_for_match(raw), "list_contents": list_contents})
+    return out
+
+
+def _block_matches_para(block, frag):
+    frag_norm = _norm_for_match(frag)
+    if not frag_norm:
+        return False
+    if block["kind"] == "para" and block["norm"] == frag_norm:
+        return True
+    if block["kind"] == "list":
+        if frag_norm in block["list_contents"]:
+            return True
+        pm = _pseudo_marker(frag) or _json_marker(frag)
+        if pm:
+            rest_norm = _norm_for_match(pm["rest"])
+            if rest_norm and rest_norm in block["list_contents"]:
+                return True
+    return False
+
+
+def _repair_page_lists(text, groups):
+    blocks = _split_md_blocks(text)
+    if not blocks:
+        return text
+    consumed = set()
+    actions = []
+    for order, group in enumerate(groups):
+        idxs = set()
+        for frag in group["list_frags"]:
+            if not frag:
+                continue
+            first_line = frag.strip().splitlines()[0]
+            needles = [_norm_for_match(first_line)]
+            parsed = _json_marker(first_line)
+            if parsed and parsed["rest"]:
+                needles.append(_norm_for_match(parsed["rest"]))
+            needles = [n for n in needles if n]
+            if not needles:
+                continue
+            for bi, blk in enumerate(blocks):
+                if bi in idxs or blk["kind"] != "list":
+                    continue
+                if any(n in blk["list_contents"] for n in needles):
+                    idxs.add(bi)
+                    break
+        for frag in group["para_frags"]:
+            for bi, blk in enumerate(blocks):
+                if bi in idxs:
+                    continue
+                if blk["kind"] not in ("para", "list"):
+                    continue
+                if _block_matches_para(blk, frag):
+                    idxs.add(bi)
+                    break
+        for cells in group.get("table_frags") or []:
+            need = [_norm_for_match(c) for c in cells if _norm_for_match(c)]
+            if not need:
+                continue
+            for bi, blk in enumerate(blocks):
+                if bi in idxs or blk["kind"] != "table":
+                    continue
+                if all(n in blk["norm"] for n in need):
+                    idxs.add(bi)
+                    break
+        if not idxs:
+            continue
+        consumed |= idxs
+        rebuilt_md = _render_entries(group["entries"])
+        rebuilt_md = "\n\n".join(
+            _REBUILT_LIST_SENTINEL + part for part in rebuilt_md.split("\n\n")
+        )
+        actions.append((min(idxs), order, rebuilt_md))
+    if not actions:
+        return text
+    actions_by_first = {}
+    for first, order, md in sorted(actions):
+        actions_by_first.setdefault(first, []).append(md)
+    out_blocks = []
+    for bi, blk in enumerate(blocks):
+        if bi in actions_by_first:
+            out_blocks.extend(actions_by_first[bi])
+        if bi in consumed:
+            continue
+        out_blocks.append(blk["raw"])
+    return "\n\n".join(out_blocks)
+
+
+def _repair_opendataloader_lists(markdown: str, json_data) -> str:
+    groups_by_page = _collect_repair_groups(json_data)
+    if not groups_by_page:
+        return markdown
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown)
+    page = 1
+    out = []
+    for part in parts:
+        m = _PAGE_MARKER_FULL_RE.match(part.strip()) if part else None
+        if m:
+            out.append(part)
+            page = int(m.group(1))
+            continue
+        groups = groups_by_page.get(page)
+        if groups and part.strip():
+            out.append(_repair_page_lists(part, groups))
+        else:
+            out.append(part)
+    return "".join(out)
+
+
+def _join_list_block_lines(lines) -> str:
+    """Join wrapped continuation lines of an engine list block into their item."""
+    out = []
+    prev_num = None
+    first_raw = next(((l or "") for l in lines or [] if (l or "").strip()), "")
+    starts_bullet = bool(re.match(r"^[ \t]*[-*+][ \t]+", first_raw))
+    for raw in lines or []:
+        raw = (raw or "").rstrip()
+        line = raw.strip()
+        if not line:
+            continue
+        bullet_m = re.match(r"^[ \t]*[-*+][ \t]+", raw)
+        num_m = re.match(r"^[ \t]*(\d+)\.[ \t]+", raw)
+        is_new = not out or bool(bullet_m)
+        if num_m and not is_new:
+            num = int(num_m.group(1))
+            if not starts_bullet and (prev_num is None or num == prev_num + 1):
+                is_new = True
+        if is_new:
+            out.append(raw)
+            prev_num = int(num_m.group(1)) if num_m else None
+        else:
+            indent = re.match(r"[ \t]*", out[-1]).group(0)
+            out[-1] = indent + _join_wrapped_lines([out[-1], line])
+    return "\n".join(out)
+
+
+def _rejoin_soft_wrapped_paragraphs(markdown: str) -> str:
+    """Join PDF line breaks in normal paragraphs and unwrap engine list items.
+
+    Rebuilt list blocks (marked with _REBUILT_LIST_SENTINEL) and code/table/
+    indented blocks keep their exact line structure.
+    """
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown)
+    out = []
+    for part in parts:
+        if not part:
+            out.append(part)
+            continue
+        m = _PAGE_MARKER_FULL_RE.match(part.strip())
+        if m:
+            out.append("\n\n" + part.strip() + "\n\n")
+            continue
+        blocks = _split_md_blocks(part)
+        raw_blocks = []
+        for blk in blocks:
+            if blk["kind"] == "protected":
+                raw_blocks.append(blk["raw"].lstrip(_REBUILT_LIST_SENTINEL))
+            elif blk["kind"] in ("para", "heading"):
+                lines = [l.strip() for l in blk["lines"] if l.strip()]
+                raw_blocks.append(_join_wrapped_lines(lines))
+            elif blk["kind"] == "list":
+                raw_blocks.append(_join_list_block_lines(blk["lines"]))
+            elif blk["kind"] == "indented":
+                indent = re.match(r"[ \t]*", blk["lines"][0]).group(0)
+                lines = [l.strip() for l in blk["lines"] if l.strip()]
+                raw_blocks.append(indent + _join_wrapped_lines(lines))
+            else:
+                raw_blocks.append(blk["raw"])
+        out.append("\n\n".join(raw_blocks))
+    return "".join(out)
+
+
+def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
     """Clean up OpenDataLoader markdown without removing real content.
 
+    * Repair lists from the engine JSON when json_data is given: normalize
+      markers (bullets to "- ", numbers keep their value), infer nesting from
+      the JSON x-indent and list-item tree, rejoin item bodies that the engine
+      split into paragraphs, keep code blocks and definition-style lists.
+    * Join soft line breaks in normal paragraphs (keep_line_breaks=True).
     * Remove empty tables that the engine writes for chart labels.
     * Convert one-column code tables with <br> tags to fenced code blocks.
     * Move a numbered subsection heading that sits at the end of a paragraph
@@ -283,9 +1371,16 @@ def postprocess_opendataloader_markdown(markdown: str) -> str:
     """
     if not markdown:
         return markdown
+    global _DOC_HYPHEN_COMPOUNDS
+    _DOC_HYPHEN_COMPOUNDS = {
+        m.group(0).lower() for m in re.finditer(r"[A-Za-z]+-[A-Za-z]+", markdown)
+    }
     trailing_newline = "\n" if markdown.endswith("\n") else ""
     text = _code_table_to_fence(markdown)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
+    if json_data is not None:
+        text = _repair_opendataloader_lists(text, json_data)
+    text = _rejoin_soft_wrapped_paragraphs(text)
     text = _INLINE_SUBSECTION_RE.sub(
         lambda m: f"{m.group('body')}\n\n### {m.group('num')} {m.group('title')}",
         text,

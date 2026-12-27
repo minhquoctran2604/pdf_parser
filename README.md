@@ -87,7 +87,8 @@ OpenDataLoader options can go in `config={"opendataloader": {...}}` (same names 
 `table_method` (default `"cluster"`), `table_fallback` (default `True`),
 `reading_order`, `markdown_page_separator`
 (default `"\n\n<!-- PAGE %page-number% -->\n\n"`, pass `None` to omit), `markdown_with_html`,
-`include_header_footer` (default `False`), `include_links`, `keep_line_breaks`, `pages`,
+`include_header_footer` (default `False`), `include_links`, `keep_line_breaks` (default
+`True` in this adapter; list repair needs the original line breaks), `pages`,
 `image_output`, `image_format`, `timeout`, `threads`, `output_dir`).
 
 Qwen captioning is skipped when `caption_images=False` (`--no-captions`) or when
@@ -164,7 +165,7 @@ Parameters used by `OpenDataLoaderConverter`:
 - `table_method="cluster"` (default; `"default"` is border-based and missed the
   booktabs table in the test paper), `reading_order`, `markdown_page_separator`,
   `markdown_with_html`, `include_header_footer` (default `False`),
-  `include_links`, `keep_line_breaks`, `pages`.
+  `include_links`, `keep_line_breaks` (default `True`), `pages`.
 - `hybrid="docling-fast"`, `hybrid_mode="auto"|"full"`, `hybrid_url`,
   `hybrid_timeout`, `hybrid_chunk_size`, `hybrid_fallback`.
 - `quiet=True`, `use_struct_tree`, `threads`, `timeout` (seconds, wrapper limit).
@@ -173,11 +174,47 @@ Parameters used by `OpenDataLoaderConverter`:
 
 - OpenDataLoader defaults: `table_method="cluster"`, page markers in markdown
   (`<!-- PAGE N -->`), page count from JSON, and heading/figure metadata.
+  `ExtractionResult.json_data` now carries the full engine JSON (node types,
+  `list items`, `numbering style`, bounding boxes / x-indent) to the parser.
+- List and sublist repair from the engine JSON (`postprocess_opendataloader_markdown(md, json_data=...)`):
+  the engine JSON has real `list` / `list item` nodes with bounding boxes, but
+  the markdown output flattens every marker to `- ` (also `- 1.`, `- a.`), writes
+  marker-only items whose bodies become separate paragraphs, and emits some list
+  markers (`•`, `◦`, `1.`) as plain paragraph nodes. Local rules (no model/API):
+  * normalize markers: bullets (`•`, `◦`, `▪`, `▫`, `■`, `□`, `–`, `-`, `*`)
+    to `- `; Arabic numbers (`1.`, `1)`, `(1)`) keep `N. `; letter/roman
+    markers (`a.`, `a)`, `i.`, `ii.`) become `- ` at the same level; circle
+    markers (`o Item`) become `- `; checkbox markers (`☐`, `☑`, `☒`) become
+    GFM task items `- [ ] ` / `- [x] ` (both engine list items and paragraph
+    checklists, including several boxes merged into one item);
+  * infer nesting level from the JSON list-item tree and from x-indent
+    (bounding-box x0 clusters) for stray marker paragraphs; a marker of a
+    different kind embedded in one item text (`2. ...\na. ...`) becomes a
+    child of that item; a paragraph above a list (for example `Footnotes:`)
+    is never merged into the first item; items of a multi-column list that the
+    engine put in one list node keep their tree order and level;
+  * rejoin marker-only items with their body lines (line allocation by JSON
+    y-positions), rejoin wrapped item text, and attach indented trailing
+    paragraphs (for example a `Note:` under the last item) to the last item;
+  * recover lists the engine emitted as paragraph markers (number, letter,
+    bullet) with a body paragraph at the item indent;
+  * recover definition-style lists (bold term + indented description, at least
+    two pairs) as `- **Term**` with a nested `- description`;
+  * keep a monospace paragraph under an item as an indented fenced code block;
+  * render a table child of an item as an indented GFM table and consume the
+    duplicate engine table block;
+  * list nodes whose items have no marker (for example `1.0 during ...` in
+    arXiv) are left untouched.
+- `keep_line_breaks=True` by default in `OpenDataLoaderConverter`; normal
+  paragraphs and engine list items are unwrapped again in post-processing, and
+  line-end hyphenation is removed unless the hyphenated compound occurs elsewhere
+  in the same document (`black-box`, `security-critical`).
 - Markdown post-processing for OpenDataLoader (`postprocess_markdown=True`):
   remove empty tables made from chart labels, turn one-column code tables with
-  `<br>` into fenced code blocks, fix a missed numbered subsection heading at the
-  end of a paragraph, normalize heading levels (title `#`, sections `##`,
-  subsections `###`), demote the arXiv stamp and caption-like headings, and remove
+  `<br>` / `&lt;br&gt;` into fenced code blocks (with the code language guessed),
+  fix a missed numbered subsection heading at the end of a paragraph, normalize
+  heading levels (title `#`, sections `##`, subsections `###`; fenced code lines
+  are skipped), demote the arXiv stamp and caption-like headings, and remove
   the list bullet from figure/table/algorithm captions.
 - Captioning can be disabled with `caption_images=False` (`--no-captions`).
   Qwen captioning is also skipped automatically when torch, transformers or a
@@ -226,14 +263,86 @@ Environment: Python 3.12, opendataloader-pdf 2.7.0, Temurin JRE 17.0.21.1,
   `include_header_footer=False`). No U+FFFD garbage characters were found.
 - Figure labels inside charts remain as extra text next to the extracted images.
 
+## List and sublist results (local engine, captioning off)
+
+Ground truth: `list_test_rfc9110.pdf` (12 RFC 9110 pages, 71 items: 54 level 1,
+17 level 2; 12 list groups) and `list_ground_truth.pdf`, a generated reportlab
+PDF (8 pages, 91 items, 23 sections) with one or more samples for each case of
+the list taxonomy: bullet characters (`•`, `-`, `–`, `*`, `▪`, `o`), numbered
+`1.` / `1)` / `(1)`, lettered `a.` / `a)`, roman `i.` / `ii.`, three-level
+nesting, mixed bullet+numbered, multi-paragraph items, code in an item, table in
+an item, definition list, page break, two columns, footnote, checklist (empty
+and checked box) and markerless indented lines.
+
+| File | Metric | Before | After |
+|---|---|---|---|
+| RFC 9110 (71 items) | items correct / wrong / missing | 0 / 6 / 0 | 69 / 0 / 0 |
+| | items split into paragraphs | 65 | 2 (page 3 only) |
+| | extra items | 48 | 0 |
+| | nesting-level accuracy (all / matched) | 8.5% / 100% | 97.2% / 100% |
+| | raw markers left (list items + paragraphs) | 64 (54 + 10) | 0 |
+| | numbering groups in correct order | 0 / 12 | 11 / 12 |
+| | output list items (ordered / unordered) | 55 (1 / 54) | 70 (55 / 15) |
+| Ground-truth PDF (91 items, 23 cases) | items correct / wrong / missing | 37 / 39 / 1 | 88 / 0 / 0 |
+| | items split into paragraphs | 14 | 3 (markerless list only) |
+| | extra items | 0 | 0 |
+| | nesting-level accuracy (all / matched) | 81.3% / 97.4% | 96.7% / 100% |
+| | raw markers left (list items + paragraphs) | 52 | 0 |
+| | continuations split from items | 0 | 0 |
+| | output list items (ordered / unordered) | 76 (1 / 75) | 88 (38 / 50) |
+| | taxonomy cases passing | 9 / 23 (39.1%) | 22 / 23 (95.7%) |
+
+Per-case coverage on the ground-truth PDF (correct / wrong / split items):
+
+| Case | Description | Items | Before (ok/wrong/split) | After (ok/wrong/split) | Result |
+|---|---|---|---|---|---|
+| `bullet_char` | Bullet character marker (U+2022) | 4 | 4/0/0 | 4/0/0 | PASS |
+| `numbered_dot` | Numbered list 1. 2. 3. | 4 | 0/4/0 | 4/0/0 | PASS |
+| `nested_multilevel` | Three-level nested list (numbers, letters, roman) | 8 | 4/2/1 | 8/0/0 | PASS |
+| `mixed_bullet_numbered` | Mixed bullet and numbered levels | 10 | 4/6/0 | 10/0/0 | PASS |
+| `multi_paragraph_item` | List item with multiple paragraphs | 3 | 0/3/0 | 3/0/0 | PASS |
+| `item_with_code` | List item containing a code block | 2 | 0/2/0 | 2/0/0 | PASS |
+| `definition_list` | Definition-style list (term + indented description) | 6 | 0/0/6 | 6/0/0 | PASS |
+| `page_break` | List starting mid-page and continuing after a page break | 6 | 0/6/0 | 6/0/0 | PASS |
+| `bullet_hyphen` | Hyphen bullet marker (-) | 3 | 3/0/0 | 3/0/0 | PASS |
+| `bullet_endash` | En-dash bullet marker (U+2013) | 3 | 3/0/0 | 3/0/0 | PASS |
+| `bullet_asterisk` | Asterisk bullet marker (*) | 3 | 3/0/0 | 3/0/0 | PASS |
+| `bullet_square` | Small square bullet marker (U+25AA) | 3 | 3/0/0 | 3/0/0 | PASS |
+| `bullet_circle` | Lowercase letter o bullet marker | 3 | 3/0/0 | 3/0/0 | PASS |
+| `numbered_paren` | Numbered list 1) 2) 3) | 3 | 0/3/0 | 3/0/0 | PASS |
+| `numbered_parenthesized` | Numbered list (1) (2) (3) | 3 | 0/3/0 | 3/0/0 | PASS |
+| `lettered_dot` | Lettered list a. b. c. | 3 | 3/0/0 | 3/0/0 | PASS |
+| `lettered_paren` | Lettered list a) b) c) | 3 | 3/0/0 | 3/0/0 | PASS |
+| `roman` | Roman numeral list i. ii. iii. iv. | 4 | 4/0/0 | 4/0/0 | PASS |
+| `item_with_table` | List item containing a table | 2 | 0/2/0 | 2/0/0 | PASS |
+| `column_break` | List spanning two columns | 6 | 0/6/0 | 6/0/0 | PASS |
+| `footnote_list` | List inside a footnote | 2 | 0/2/0 | 2/0/0 | PASS |
+| `checklist` | Checklist with empty and checked boxes | 4 | 0/0/4 | 4/0/0 | PASS |
+| `markerless_indented` | Markerless indented list | 3 | 0/0/3 | 0/0/3 | FAIL |
+
+- Covered cases (22 of 23 = 95.7%): `bullet_char`, `numbered_dot`, `nested_multilevel`, `mixed_bullet_numbered`, `multi_paragraph_item`, `item_with_code`, `definition_list`, `page_break`, `bullet_hyphen`, `bullet_endash`, `bullet_asterisk`, `bullet_square`, `bullet_circle`, `numbered_paren`, `numbered_parenthesized`, `lettered_dot`, `lettered_paren`, `roman`, `item_with_table`, `column_break`, `footnote_list`, `checklist`.
+- Outside the covered 80% (``markerless_indented``): the three markerless indented lines
+  have no marker characters and the engine merges them into the preceding
+  paragraph at the same x0, so the indentation is already lost in the engine
+  JSON. They stay one paragraph (3 items split); no list is invented.
+- RFC page 3 (the `Vary` list) is still wrong: the engine classifies the first
+  item as a table and splits the second item, so 2 of 71 items stay split and
+  group 4 of 12 fails the numbering order check.
+- arXiv 2408.02509v1 regression: compared with the previous round the output
+  keeps the same headings (19; the code comment `# {attack string σ}` inside a
+  fence is not a heading), the same table rows (18), the same 67 bullets, and
+  differs only in restored hyphenated compounds and 3 fenced code snippets.
+  The Contributions bullet list is rebuilt at level 1 with the same text.
+
 ## Tests
 
 ```bash
 python3 -m pytest tests -q
 ```
 
-63 tests pass. The tests use Pillow, PyMuPDF and mocks only. They do not start a
-JVM, load Qwen2-VL or download model weights. Run them from the repo root; `conftest.py`
+Tests use Pillow, PyMuPDF and mocks only (list repair and taxonomy tests
+included). They do not start a JVM, load Qwen2-VL or download model weights.
+Run them from the repo root; `conftest.py`
 adds the parent folder too, so the tests work when the repo is extracted as
 `pdf_parser/`.
 
@@ -253,5 +362,17 @@ adds the parent folder too, so the tests work when the repo is extracted as
   name cannot be in one batch (a clear `ValueError` is raised).
 - OpenDataLoader image refs like `doc_images/imageFile1.png` are shortened to
   `imageFile1.png` in the markdown; images are returned in `ParsedOutput.images`.
+- List limitations (local rules): the `Vary` list on RFC page 3 is inside an
+  engine table fragment and is not repaired; on RFC page 10 a keyword
+  (`MUST`/`MAY`) inside an item body is still attached before the item text;
+  inline code indentation inside a fenced code block is not recovered (the engine
+  drops leading spaces); a hyphenated compound that occurs only once in a
+  document is joined without its hyphen (for example `costeffectiveness`).
+  Definition-style lists need at least two bold term + description pairs.
+  Markerless indented lists are outside the covered 80%: when the engine merges
+  indented lines into a paragraph at the surrounding x0 (no marker characters,
+  no separate boxes), the repair keeps them as a paragraph instead of inventing
+  list items. Lettered and roman markers are normalized to `- ` (the item level
+  is kept, the original letter/number text is not preserved).
 - `NoneTextLayer/` (scanned PDFs) is still an empty placeholder. For scanned PDFs,
   use OpenDataLoader hybrid mode with `--force-ocr`.
