@@ -1627,7 +1627,7 @@ def _split_keyword_heading_body(text: str):
         return None
     prefix = text[:m.end()].strip()
     after = text[m.end():]
-    if after[:1] in ".:":
+    if after[:1] and after[:1] in ".:":
         prefix += after[0]
         after = after[1:]
     rest = after.strip()
