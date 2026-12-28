@@ -337,7 +337,9 @@ class PDFParser:
 
         working_md = raw_md
         if self._engine == "opendataloader" and self._postprocess_markdown:
-            working_md = utils.postprocess_opendataloader_markdown(working_md, json_data=json_data)
+            working_md = utils.postprocess_opendataloader_markdown(
+                working_md, json_data=json_data, pdf_path=pdf_path
+            )
         final_md = self._enrich_content(working_md, images)
         final_md = utils.clean_garbage_text(final_md)
 
@@ -376,7 +378,7 @@ class PDFParser:
                 raw_md = result.markdown
                 if self._postprocess_markdown:
                     raw_md = utils.postprocess_opendataloader_markdown(
-                        raw_md, json_data=getattr(result, "json_data", None)
+                        raw_md, json_data=getattr(result, "json_data", None), pdf_path=path
                     )
                 final_md = self._enrich_content(raw_md, images)
                 final_md = utils.clean_garbage_text(final_md)

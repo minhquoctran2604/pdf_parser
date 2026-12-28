@@ -1,5 +1,7 @@
 import hashlib
+import html
 import re
+import statistics
 import unicodedata
 
 from PIL import Image as PILImage
@@ -40,6 +42,11 @@ def clean_garbage_text(text: str, garbage_ratio: float = 0.3) -> str:
 
     for line in lines:
         if not line.strip():
+            cleaned_lines.append(line)
+            continue
+        # Never drop a Markdown table row: formula/PUA glyphs inside a cell are
+        # table content, not garbage.
+        if line.lstrip().startswith("|"):
             cleaned_lines.append(line)
             continue
 
@@ -221,23 +228,203 @@ def _guess_code_language(code: str) -> str:
 
 
 def _code_table_to_fence(markdown: str) -> str:
-    """Turn single-column tables that hold code with <br> into fenced blocks."""
+    """Turn single-column tables into fences only when they hold real code.
+
+    A prose one-column table (cover text, slide title) is unwrapped to plain
+    lines instead, so slide/cover titles do not end up inside code fences.
+    """
 
     def _repl(match: re.Match) -> str:
         cell = match.group(1)
         if "<br" not in cell.lower() and "&lt;br" not in cell.lower():
             return match.group(0)
         cell = re.sub(r"&lt;br\s*/?&gt;", "<br>", cell, flags=re.IGNORECASE)
+        cell = html.unescape(cell)
         code = re.sub(r"<br\s*/?>", "\n", cell, flags=re.IGNORECASE)
         code = code.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
         code = code.replace("&quot;", '"').replace("&#39;", "'")
-        code_lines = [line.strip() for line in code.splitlines()]
-        code = "\n".join(line for line in code_lines if line)
-        if not code:
+        code_lines = [line.strip() for line in code.splitlines() if line.strip()]
+        if not code_lines:
             return ""
-        return f"```{_guess_code_language(code)}\n{code}\n```"
+        code_like = sum(1 for ln in code_lines if _CODE_LINE_RE.search(ln))
+        if code_like and (code_like >= max(1, len(code_lines) // 4)
+                          or _guess_code_language("\n".join(code_lines))):
+            return f"```{_guess_code_language(chr(10).join(code_lines))}\n{chr(10).join(code_lines)}\n```"
+        return "\n\n".join(code_lines)
 
     return _ONE_COL_MD_TABLE_RE.sub(_repl, markdown)
+
+
+_MD_TABLE_SEP_RE = re.compile(r"^[ \t]*\|?[ \t:|-]*\|[ \t:|-]*$")
+_BULLET_GLYPH_CLASS = "•◦▪■□●○◆◇➢➤\uf0a2\uf0b7\uf0d8\uf0fc\uf058\uf0a7\uf0b7"
+_BULLET_GLYPH_RE = re.compile(rf"^[ \t]*[{_BULLET_GLYPH_CLASS}]\s*")
+_PUA_RE = re.compile(r"[\ue000-\uf8ff]")
+_CAPTION_HEADING_RE = re.compile(
+    r"^(?:Hình|Bảng|Figure|Table|Listing|Sơ đồ|Chart|Biểu đồ)\b", re.IGNORECASE
+)
+_CODE_HEADING_RE = re.compile(
+    r"^(?:def|class|import|from|return|function|var|let|const|SELECT|INSERT|UPDATE|DELETE|CREATE)\b"
+    r"|(?:\w+\s*=\s*[\"\'\[{\w]|\w+\.\w+\(|=>|===?|\{.*\})"
+)
+_NUMERIC_ROW_TOKEN_RE = re.compile(r"[-+()%.,]*\d[\d.,%()\-+]*")
+_TOC_DOTS_RE = re.compile(r"(?:\.\s*){4,}")
+_SPECIAL_COMPACT = {
+    "TÓMTẮT", "ABSTRACT", "MỤCLỤC", "LỜINÓIĐẦU", "MỞĐẦU", "CAMĐOAN",
+    "LỜICẢMƠN", "KẾTLUẬN", "TÀILIỆUTHAMKHẢO",
+}
+
+
+def _clean_md_table_cell(value) -> str:
+    text = "" if value is None else str(value)
+    text = html.unescape(html.unescape(text))
+    text = re.sub(r"<\s*br\s*/?\s*>", " ", text, flags=re.IGNORECASE)
+    text = text.replace("\u00a0", " ").replace("\u200b", "")
+    text = re.sub(r"\s+", " ", text.replace("\r", " ").replace("\n", " ")).strip()
+    return text.replace("|", "\\|")
+
+
+def _split_md_table_row(line: str):
+    body = line.strip()
+    if body.startswith("|"):
+        body = body[1:]
+    if body.endswith("|"):
+        body = body[:-1]
+    return [c.strip() for c in re.split(r"(?<!\\)\|", body)]
+
+
+def _md_table_separator(line: str) -> bool:
+    s = line.strip()
+    return "-" in s and bool(_MD_TABLE_SEP_RE.fullmatch(s))
+
+
+def _normalize_markdown_tables(markdown: str) -> str:
+    """Make every Markdown table valid and clean."""
+    raw_lines = (markdown or "").splitlines()
+    lines = []
+    for line in raw_lines:
+        st = line.strip()
+        # Repair a table row that lost its leading pipe (e.g. "2020|2021|").
+        if st and not st.startswith("|") and st.endswith("|") and st.count("|") >= 2 and re.match(r"^\d", st):
+            cells = [c.strip() for c in st[:-1].split("|")]
+            line = "| " + " | ".join(cells) + " |"
+        lines.append(line)
+    out = []
+    in_fence = False
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            i += 1
+            continue
+        if in_fence or not line.strip().startswith("|"):
+            out.append(line)
+            i += 1
+            continue
+        group = [line]
+        i += 1
+        while i < n:
+            if lines[i].strip().startswith("|"):
+                group.append(lines[i])
+                i += 1
+                continue
+            if lines[i].strip() == "":
+                j = i
+                while j < n and lines[j].strip() == "":
+                    j += 1
+                if j < n and lines[j].strip().startswith("|"):
+                    cur_cols = len(_split_md_table_row(group[0]))
+                    nxt_cols = len(_split_md_table_row(lines[j]))
+                    if nxt_cols == cur_cols or _md_table_separator(lines[j]):
+                        i = j
+                        continue
+            break
+        rows = []
+        for gl in group:
+            if _md_table_separator(gl):
+                continue
+            cells = [_clean_md_table_cell(c) for c in _split_md_table_row(gl)]
+            if any(c for c in cells):
+                rows.append(cells)
+        if not rows:
+            continue
+        if len(rows) == 1 and sum(1 for c in rows[0] if c) <= 1:
+            continue
+        width = max(len(r) for r in rows)
+        rows = [r + [""] * (width - len(r)) for r in rows]
+        indent = re.match(r"^[ \t]*", group[0]).group(0)
+        out.append(indent + "| " + " | ".join(rows[0]) + " |")
+        out.append(indent + "|" + "|".join(["---"] * width) + "|")
+        out.extend(indent + "| " + " | ".join(r) + " |" for r in rows[1:])
+        if i < n and lines[i].strip():
+            out.append("")
+    return "\n".join(out)
+
+
+def _is_false_heading_text(text: str, *, page_no: int = 0) -> str:
+    """Return a non-empty reason when text must not be a Markdown heading."""
+    t = (text or "").strip()
+    if not t:
+        return "empty"
+    if _BULLET_GLYPH_RE.match(t) or _PUA_RE.search(t):
+        return "bullet_glyph"
+    if _TOC_DOTS_RE.search(t) or re.search(r"\.{2,}\s*\d+\s*$", t):
+        return "toc_dots"
+    if _CAPTION_HEADING_RE.match(t):
+        return "caption"
+    if _CODE_HEADING_RE.search(t):
+        return "code"
+    if re.match(r"^(?:[a-zA-ZđĐ][.)]|\(\d+\))\s+", t):
+        return "list_marker"
+    toks = t.split()
+    if toks:
+        numeric = sum(1 for x in toks if _NUMERIC_ROW_TOKEN_RE.fullmatch(x))
+        if len(toks) == 1 and (t.isdigit() or _NUMERIC_ROW_TOKEN_RE.fullmatch(t)):
+            return "numeric_row"
+        if len(toks) >= 2 and numeric >= 2 and numeric / len(toks) >= 0.3:
+            return "numeric_row"
+    if re.match(r"^\d+\.\s+\S", t) and (len(t) > 60 or len(toks) > 10):
+        return "long_numbered"
+    letters = [c for c in t if c.isalpha()]
+    if (len(t) > 80 and letters
+            and sum(1 for c in letters if c.isupper()) / len(letters) > 0.75
+            and t.count(" ") < len(t) * 0.10):
+        return "merged_cover"
+    if t.startswith("-") and not t.startswith("- "):
+        return "list_marker"
+    return ""
+
+
+def _split_merged_vn_keyword_heading(text: str):
+    """Split 'Phần II ... Chương I ...' into separate heading entries."""
+    t = _BULLET_GLYPH_RE.sub("", _PUA_RE.sub("", (text or "").strip()))
+    kw_iter = list(re.finditer(r"(?i)(?<!\w)(Phần|Chương|Mục|Điều)\s*(?:[IVXLCDM]+|\d+)\b", t))
+    if not kw_iter:
+        return None
+    parts = []
+    if kw_iter[0].start() > 0:
+        pre = t[:kw_iter[0].start()].strip()
+        if pre:
+            parts.append((None, pre))
+    for i, m in enumerate(kw_iter):
+        end = kw_iter[i + 1].start() if i + 1 < len(kw_iter) else len(t)
+        seg = t[m.start():end].strip()
+        kw = m.group(1).lower()
+        level = _VN_KEYWORD_LEVELS.get(kw)
+        after = seg[m.end() - m.start():].strip(" .:-")
+        label = seg[:m.end() - m.start()].strip()
+        after_letters = [c for c in after if c.isalpha()]
+        all_caps_after = bool(after_letters) and all(c.isupper() for c in after_letters)
+        if after and kw != "điều" and all_caps_after:
+            parts.append((level, label))
+            parts.append((level, after))
+        else:
+            parts.append((level, seg))
+    if len(parts) < 2:
+        return None
+    return parts
 
 
 def _normalize_headings(markdown: str) -> str:
@@ -245,7 +432,8 @@ def _normalize_headings(markdown: str) -> str:
 
     Title -> #, "1. Introduction" -> ##, "3.1. ..." -> ###, "3.1.1. ..." -> ####.
     Unnumbered headings after the title (for example "References") -> ##.
-    The arXiv margin stamp is not a heading and becomes plain text.
+    False headings (TOC dot leaders, numeric rows, code, captions, bullet
+    glyphs, long body clauses) are demoted to plain/list text.
     """
     out = []
     seen_heading = False
@@ -268,6 +456,23 @@ def _normalize_headings(markdown: str) -> str:
             r"^(Algorithm \d+:|Figure \d+:|FIGURE \d+:|Table \d+:|TABLE \d+:|Listing \d+:)", text
         ):
             out.append(text)
+            continue
+        reason = _is_false_heading_text(text)
+        if reason:
+            if reason == "bullet_glyph":
+                clean = _BULLET_GLYPH_RE.sub("", _PUA_RE.sub("", text)).strip()
+                out.append("- " + clean if clean else "")
+            else:
+                out.append(text)
+            continue
+        split = _split_merged_vn_keyword_heading(text)
+        if split:
+            for lvl, part in split:
+                if lvl is None:
+                    out.append(part)
+                else:
+                    out.append("#" * lvl + " " + part)
+                    seen_heading = True
             continue
         numbered = re.match(r"^(\d+(?:\.\d+)*)\.?\s+\S", text)
         vn_level = _vn_keyword_heading_level(text)
@@ -751,20 +956,20 @@ def _json_table_to_markdown(table_node):
             continue
         texts = []
         for cell in row.get("cells") or []:
-            text = _table_cell_text(cell).replace("|", "\\|")
+            text = _clean_md_table_cell(_table_cell_text(cell))
             texts.append(text)
             if text:
                 cells.append(text)
-        if texts:
+        if any(texts):
             grid.append(texts)
     if not grid:
         return "", []
     width = max(len(r) for r in grid)
     grid = [r + [""] * (width - len(r)) for r in grid]
-    lines = ["| " + " | ".join(grid[0]) + " |",
+    lines = ["|" + "|".join(grid[0]) + "|",
              "|" + "|".join(["---"] * width) + "|"]
     for row in grid[1:]:
-        lines.append("| " + " | ".join(row) + " |")
+        lines.append("|" + "|".join(row) + "|")
     return "\n".join(lines), cells
 
 
@@ -1687,7 +1892,335 @@ def _promote_vietnamese_headings(markdown: str) -> str:
     return text
 
 
-def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
+_FENCE_BLOCK_RE = re.compile(r"```([^\n]*)\n(.*?)\n```", re.DOTALL)
+_CODE_LINE_RE = re.compile(
+    r"^\s*(?:def|class|import|from|return|function|var|let|const|for|while|if|elif|else|switch|case|SELECT|INSERT|UPDATE|DELETE|CREATE|#include|package|public|private)\b"
+    r"|[{};]\s*$|=>|===?|\w+\.\w+\(|^\s*[A-Za-z_][\w]*\s*=\s*[^=]"
+)
+
+
+def _unwrap_non_code_fences(markdown: str) -> str:
+    """Unwrap text fences that hold prose/cover pages, not code.
+
+    OpenDataLoader sometimes wraps cover text and slide titles in a code fence
+    only because of a large font or a rotated text block. A fence with a
+    language tag or real code syntax stays unchanged.
+    """
+    def repl(match: re.Match) -> str:
+        lang = (match.group(1) or "").strip().lower()
+        body = match.group(2) or ""
+        if lang and lang not in ("text", "txt", "plain", "markdown", "md"):
+            return match.group(0)
+        lines = [ln for ln in body.splitlines() if ln.strip()]
+        if not lines:
+            return match.group(0)
+        code_like = sum(1 for ln in lines if _CODE_LINE_RE.search(ln))
+        if code_like:
+            return match.group(0)
+        if any(re.match(r"^\s*(?:def|class|import|from|function|#include|SELECT|CREATE)\b", ln) for ln in lines):
+            return match.group(0)
+        return body
+
+    return _FENCE_BLOCK_RE.sub(repl, markdown or "")
+
+
+def _heading_match_key(text: str) -> str:
+    s = html.unescape(text or "")
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", s)
+    for token in ("**", "__", "*", "`"):
+        s = s.replace(token, "")
+    s = unicodedata.normalize("NFC", s).lower()
+    s = re.sub(r"\s+", "", s)
+    return s.strip(".,;:")
+
+
+def _inside_any_rect(bbox, rects) -> bool:
+    cx = (float(bbox[0]) + float(bbox[2])) / 2.0
+    cy = (float(bbox[1]) + float(bbox[3])) / 2.0
+    for r in rects:
+        if (float(r[0]) - 2 <= cx <= float(r[2]) + 2
+                and float(r[1]) - 2 <= cy <= float(r[3]) + 2):
+            return True
+    return False
+
+
+def _classify_pdf_heading(text, size, bold, body_size, page_no, page_max, repeated):
+    t = re.sub(r"\s+", " ", unicodedata.normalize("NFC", text or "")).strip()
+    if len(t) < 3 or len(t) > 160:
+        return None
+    if _BULLET_GLYPH_RE.match(t) or _PUA_RE.search(t):
+        return None
+    if _TOC_DOTS_RE.search(t) or _CAPTION_HEADING_RE.match(t):
+        return None
+    if _hf_key(t) in repeated:
+        return None
+    if not re.search(r"[A-Za-zÀ-ỹ]{2,}", t):
+        return None
+    toks = t.split()
+    if toks:
+        numeric = sum(1 for x in toks if _NUMERIC_ROW_TOKEN_RE.fullmatch(x))
+        if numeric >= 2 and numeric / len(toks) >= 0.3:
+            return None
+    m = _VN_KEYWORD_RE.match(t)
+    if m:
+        return (_VN_KEYWORD_LEVELS.get(m.group(1).lower()), "keyword")
+    if re.match(r"^§\s*\d+", t):
+        return (2, "section")
+    m = re.match(r"^(\d+(?:\.\d+)+)[.)]?\s*\S", t)
+    if m and len(t) <= 140 and len(toks) <= 18 and not t.endswith((".", ",", ";", ":")):
+        rest = t[m.end():]
+        styled = bold or size >= body_size * 1.10 or (bool(rest) and rest.upper() == rest and len(rest) >= 4)
+        if styled and re.search(r"[A-Za-zÀ-ỹ]{2,}", t):
+            return (min(6, 2 + m.group(1).count(".")), "numbered")
+    compact = re.sub(r"\s+", "", t).upper()
+    if compact in _SPECIAL_COMPACT or compact.startswith("DANHMỤC") or compact == "AUTHORINFORMATION":
+        return (2, "special")
+    styled = bold or size >= body_size * 1.18
+    if not styled:
+        return None
+    max_len = 160 if size >= body_size * 1.35 else 110
+    if (len(t) <= max_len and len(toks) <= 16
+            and not t.endswith((".", ",", ";", ":"))
+            and (not t[0].isalpha() or t[0].isupper())):
+        if page_no <= 2 and not (size >= body_size * 1.20 and size >= page_max - 0.5):
+            return None
+        return (None, "bold_large")
+    return None
+
+
+def _pdf_heading_data(doc):
+    """Extract PDF style candidates: map key -> (level,text), per-page line candidates, all keys."""
+    page_blocks = []
+    sizes = []
+    hf_counts = {}
+    for pno, page in enumerate(doc, 1):
+        rects = []
+        try:
+            for ft in page.find_tables().tables:
+                rects.append(tuple(float(v) for v in ft.bbox))
+        except Exception:
+            rects = []
+        blocks = []
+        seen_keys = set()
+        data = page.get_text("dict") or {}
+        for b in data.get("blocks", []):
+            if b.get("type") != 0:
+                continue
+            lines = []
+            for ln in b.get("lines", []):
+                spans = [s for s in ln.get("spans", []) if (s.get("text") or "").strip()]
+                if not spans:
+                    continue
+                txt = "".join(s.get("text") or "" for s in spans).strip()
+                if not txt:
+                    continue
+                sz = max(float(s.get("size") or 0) for s in spans)
+                bold = any("bold" in (s.get("font") or "").lower()
+                           or (int(s.get("flags") or 0) & 16) for s in spans)
+                item = {"text": txt, "size": round(sz, 1), "bold": bold,
+                        "bbox": [float(v) for v in ln.get("bbox", [0, 0, 0, 0])],
+                        "page": pno}
+                lines.append(item)
+                sizes.extend([round(sz, 1)] * min(len(txt), 100))
+                if len(txt) > 12:
+                    k = _hf_key(txt)
+                    if k not in seen_keys:
+                        hf_counts[k] = hf_counts.get(k, 0) + 1
+                        seen_keys.add(k)
+            if lines:
+                blocks.append(lines)
+        page_blocks.append((page, blocks, rects))
+    body_size = statistics.median(sizes) if sizes else 10.0
+    n_pages = len(doc)
+    repeated = {k for k, c in hf_counts.items() if c >= max(3, int(0.4 * n_pages + 0.999))}
+
+    ordered = []
+    line_cands = {}
+    all_keys = {}
+    for pno, (_page, blocks, rects) in enumerate(page_blocks, 1):
+        page_max = 0.0
+        for lines in blocks:
+            for ln in lines:
+                if _inside_any_rect(ln["bbox"], rects):
+                    continue
+                if ln["size"] >= body_size * 1.20:
+                    page_max = max(page_max, ln["size"])
+        pcands = []
+        for lines in blocks:
+            valid = [ln for ln in lines if not _inside_any_rect(ln["bbox"], rects)]
+            if len(valid) >= 2:
+                btxt = " ".join(ln["text"].strip() for ln in valid if ln["text"].strip())
+                bsize = max(ln["size"] for ln in valid)
+                bbold = any(ln["bold"] for ln in valid)
+                cls = _classify_pdf_heading(btxt, bsize, bbold, body_size, pno, page_max, repeated)
+                if cls:
+                    lvl, kind = cls
+                    ordered.append({"page": pno, "text": btxt, "level": lvl,
+                                    "kind": kind, "block": True})
+            for ln in lines:
+                key = _heading_match_key(ln["text"])
+                if key:
+                    all_keys.setdefault(key, False)
+                if _inside_any_rect(ln["bbox"], rects):
+                    continue
+                cls = _classify_pdf_heading(ln["text"], ln["size"], ln["bold"],
+                                            body_size, pno, page_max, repeated)
+                if not cls:
+                    continue
+                lvl, kind = cls
+                item = {"page": pno, "text": ln["text"].strip(), "level": lvl,
+                        "kind": kind, "block": False}
+                ordered.append(item)
+                pcands.append(item)
+                if key:
+                    all_keys[key] = True
+        line_cands[pno] = pcands
+
+    title_assigned = False
+    for item in ordered:
+        if item["level"] is None:
+            if item["page"] == 1 and not title_assigned:
+                item["level"] = 1
+                title_assigned = True
+            else:
+                item["level"] = 2
+    cand_map = {}
+    for item in ordered:
+        key = _heading_match_key(item["text"])
+        if key:
+            cand_map.setdefault(key, (int(item["level"]), item["text"]))
+            all_keys[key] = True
+    return cand_map, line_cands, all_keys
+
+
+def _split_by_pdf_candidates(text, key, page_line_cands):
+    if len(text) > 120 or not page_line_cands:
+        return None
+    keys = [_heading_match_key(c["text"]) for c in page_line_cands]
+    for i in range(len(page_line_cands)):
+        for length in (2, 3, 4):
+            if i + length > len(page_line_cands):
+                break
+            seq = page_line_cands[i:i + length]
+            bad = False
+            for c in seq:
+                ct = c["text"].strip()
+                words = [w for w in ct.split() if re.search(r"[A-Za-zÀ-ỹ]", w)]
+                if len(words) >= 3:
+                    continue
+                # A short ALL-CAPS title line (e.g. "DOANH NGHIỆP") is still a
+                # heading; a parenthetical subtitle is not split off.
+                if len(words) >= 2 and ct.isupper() and not ct.startswith("("):
+                    continue
+                bad = True
+                break
+            if bad:
+                continue
+            if "".join(keys[i:i + length]) == key:
+                return [(int(c["level"] or 2), c["text"]) for c in seq]
+    return None
+
+
+def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
+    """Align headings with PDF font-size/bold/position style candidates."""
+    try:
+        import pymupdf
+        with pymupdf.open(str(pdf_path)) as doc:
+            cand_map, line_cands, all_keys = _pdf_heading_data(doc)
+    except Exception:
+        return markdown
+    if not cand_map and not all_keys:
+        return markdown
+
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+    out = []
+    page = 1
+    for part in parts:
+        if not part:
+            out.append(part)
+            continue
+        pm = _PAGE_MARKER_FULL_RE.match(part.strip())
+        if pm:
+            out.append(part)
+            page = int(pm.group(1))
+            continue
+        lines = part.split("\n")
+        new_lines = []
+        in_fence = False
+        for raw in lines:
+            s = raw.strip()
+            if s.startswith("```"):
+                in_fence = not in_fence
+                new_lines.append(raw)
+                continue
+            if in_fence or not s or s.startswith(("|", "![", "<!--", ">")):
+                new_lines.append(raw)
+                continue
+            hm = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", raw)
+            if hm:
+                text = hm.group(2).strip()
+                reason = _is_false_heading_text(text, page_no=page)
+                if reason:
+                    if reason == "bullet_glyph":
+                        clean = _BULLET_GLYPH_RE.sub("", _PUA_RE.sub("", text)).strip()
+                        new_lines.append(("- " + clean) if clean else "")
+                    else:
+                        new_lines.append(text)
+                    continue
+                key = _heading_match_key(text)
+                split = _split_by_pdf_candidates(text, key, line_cands.get(page, []))
+                if split:
+                    new_lines.extend("#" * lvl + " " + txt for lvl, txt in split)
+                    continue
+                if key in cand_map:
+                    lvl = int(cand_map[key][0])
+                    new_lines.append("#" * lvl + " " + text)
+                    continue
+                if all_keys.get(key) is False:
+                    new_lines.append(text)
+                    continue
+                new_lines.append(raw)
+                continue
+            lm = re.match(r"^[ \t]*([-*+]|\d+[.)])[ \t]+(.*)$", raw)
+            if lm:
+                content = lm.group(2).strip()
+                if _is_false_heading_text(content, page_no=page):
+                    new_lines.append(raw)
+                    continue
+                key = _heading_match_key(content)
+                structural = bool(re.match(r"(?i)^(Phần|Chương|Mục|Điều)\s*(?:[IVXLCDM]+|\d+)\b", content)
+                                  or re.match(r"^\d+(?:\.\d+)+[.)]?\s+\S", content))
+                if structural and len(content) <= 140:
+                    if key in cand_map:
+                        lvl = int(cand_map[key][0])
+                    else:
+                        lvl = _vn_keyword_heading_level(content)
+                        if lvl is None:
+                            mnum = re.match(r"^(\d+(?:\.\d+)+)", content)
+                            lvl = min(6, 2 + mnum.group(1).count(".")) if mnum else 2
+                    split = _split_by_pdf_candidates(content, key, line_cands.get(page, []))
+                    if split:
+                        new_lines.extend("#" * l2 + " " + t2 for l2, t2 in split)
+                    else:
+                        new_lines.append("#" * lvl + " " + content)
+                    continue
+                new_lines.append(raw)
+                continue
+            key = _heading_match_key(s)
+            if key in cand_map and len(s) <= 160 and not _is_false_heading_text(s, page_no=page):
+                lvl = int(cand_map[key][0])
+                new_lines.append("#" * lvl + " " + s)
+                continue
+            split = _split_by_pdf_candidates(s, key, line_cands.get(page, []))
+            if split:
+                new_lines.extend("#" * lvl + " " + txt for lvl, txt in split)
+                continue
+            new_lines.append(raw)
+        out.append("\n".join(new_lines))
+    return "".join(out)
+
+
+def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=None) -> str:
     """Clean up OpenDataLoader markdown without removing real content.
 
     * Repair lists from the engine JSON when json_data is given: normalize
@@ -1719,6 +2252,7 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
     }
     trailing_newline = "\n" if markdown.endswith("\n") else ""
     text = _normalize_ligatures_and_unicode(markdown)
+    text = _unwrap_non_code_fences(text)
     text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
     if json_data is not None:
@@ -1733,6 +2267,9 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None) -> str:
         text,
     )
     text = _normalize_headings(text)
+    if pdf_path:
+        text = _repair_headings_with_pdf(text, pdf_path)
+    text = _normalize_markdown_tables(text)
     # Tidy whitespace that the removals can leave behind.
     text = re.sub(r"[ \t]+\n", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")

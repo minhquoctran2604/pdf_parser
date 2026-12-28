@@ -30,21 +30,21 @@
       "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/12/35-bgtvt.pdf",
       "original_sha256": "53491f393dd7e5a268451319c6d3a4e89f1f0e59718717918e71833bace18caf",
       "output": {
-        "chars": 29548,
-        "lines": 414,
+        "chars": 29441,
+        "lines": 433,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 10.7,
+        "seconds": 26.87,
         "error": null,
         "caption_images": false
       },
       "part1_structure_spelling": {
         "spelling": {
           "ref_words": 6197,
-          "output_words": 6682,
+          "output_words": 6253,
           "matched_words": 6143,
           "word_accuracy_%": 99.13,
-          "word_precision_%": 91.93,
+          "word_precision_%": 98.24,
           "tone_status": "measured",
           "nfd_output_tokens": 0,
           "nfd_tokens_matching_ref": 0,
@@ -56,20 +56,7 @@
           "legacy_char_ratio_ref": 0.0,
           "legacy_tokens_ref": 0,
           "legacy_tokens_output": 0,
-          "unknown_output_examples": [
-            [
-              "br",
-              157
-            ],
-            [
-              "lt",
-              136
-            ],
-            [
-              "gt",
-              136
-            ]
-          ],
+          "unknown_output_examples": [],
           "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
         },
         "tone_status": "measured",
@@ -77,73 +64,19 @@
         "headings": {
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 15,
-          "out_headings": 23,
-          "found": 10,
-          "level_correct": 10,
-          "level_accuracy_%": 66.67,
-          "found_%": 66.67,
-          "false_output_headings_proxy": 13,
+          "out_headings": 16,
+          "found": 15,
+          "level_correct": 15,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 1,
           "false_examples": [
-            {
-              "level": 1,
-              "text": "BỘ GIAO THÔNG VẬN TẢI"
-            },
-            {
-              "level": 2,
-              "text": "Độc lập - Tự do - Hạnh phúc"
-            },
             {
               "level": 2,
               "text": "THÔNG TƯ Quy định về đào tạo, sát hạch, cấp giấy phép lái xe; cấp, sử dụng giấy "
-            },
-            {
-              "level": 2,
-              "text": "Phần I QUY ĐỊNH CHUNG"
-            },
-            {
-              "level": 2,
-              "text": "12. Hệ thống thông tin giấy phép lái xe gồm hệ thống thông tin giấy phép"
-            },
-            {
-              "level": 2,
-              "text": "13. Hệ thống thông tin cấp chứng chỉ bồi dưỡng kiến thức pháp luật về"
-            },
-            {
-              "level": 2,
-              "text": "14. Hệ thống thông tin người điều khiển xe cơ giới, xe máy chuyên dùng"
-            },
-            {
-              "level": 2,
-              "text": "Phần II ĐÀO TẠO, SÁT HẠCH, CẤP GIẤY PHÉP LÁI XE CƠ GIỚI ĐƯỜNG BỘ Chương I ĐÀO TẠ"
             }
           ],
-          "missing_examples": [
-            {
-              "text": "Phần I",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "Phần II",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "ĐÀO TẠO, SÁT HẠCH, CẤP GIẤY PHÉP LÁI XE CƠ GIỚI ĐƯỜNG BỘ",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "Chương I",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "ĐÀO TẠO LÁI XE",
-              "expected_level": 2,
-              "kind": "bold_large"
-            }
-          ],
+          "missing_examples": [],
           "wrong_level_examples": [],
           "ref_examples": [
             {
@@ -212,26 +145,16 @@
       "part2_list_sublist": {
         "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
         "ref_items": 103,
-        "output_items": 95,
-        "matched": 83,
-        "missing": 20,
-        "extra": 12,
-        "level_correct": 83,
+        "output_items": 100,
+        "matched": 87,
+        "missing": 16,
+        "extra": 13,
+        "level_correct": 87,
         "level_accuracy_%": 100.0,
         "missing_examples": [
           {
-            "text": "Hệ thống thông tin sát hạch lái xe gồm hệ thống thông tin sát hạch lái",
-            "marker": "11.",
-            "page": 2
-          },
-          {
             "text": "Hệ thống thông tin giấy phép lái xe gồm hệ thống thông tin giấy phép",
             "marker": "12.",
-            "page": 3
-          },
-          {
-            "text": "Hệ thống thông tin người điều khiển xe cơ giới, xe máy chuyên dùng",
-            "marker": "14.",
             "page": 3
           },
           {
@@ -248,11 +171,25 @@
             "text": "Tần suất thực hiện báo cáo: báo cáo định kỳ 06 tháng đầu năm và Báo",
             "marker": "đ)",
             "page": 4
+          },
+          {
+            "text": "Thời gian chốt số liệu báo cáo: đối với báo cáo định kỳ 06 tháng đầu",
+            "marker": "e)",
+            "page": 4
+          },
+          {
+            "text": "Mẫu biểu báo cáo: theo Mẫu số 02 Phụ lục I ban hành kèm theo Thông",
+            "marker": "g)",
+            "page": 4
           }
         ],
         "extra_examples": [
           {
             "text": "Hệ thống thông tin đào tạo lái xe gồm hệ thống thông tin đào tạo lái xe tại cơ sở đào tạo ",
+            "level": 1
+          },
+          {
+            "text": "sát hạch lái xe, hệ thống thông tin giấy phép lái xe và hệ thống thông tin cấp chứng chỉ b",
             "level": 1
           },
           {
@@ -270,10 +207,6 @@
           {
             "text": "Phương thức gửi báo cáo: gửi trực tiếp hoặc qua dịch vụ bưu chính hoặc môi trường điện tử;",
             "level": 1
-          },
-          {
-            "text": "Đối với nội dung học lý thuyết phải học đủ chương trình đào tạo theo quy định tại Thông tư",
-            "level": 1
           }
         ],
         "wrong_level_examples": []
@@ -284,7 +217,7 @@
         "output_tables": 13,
         "output_tables_ge2cols": 13,
         "output_one_col_blocks": 0,
-        "output_tables_missing_separator": 10,
+        "output_tables_missing_separator": 0,
         "output_tables_misplaced_separator": 0,
         "matched_same_columns": 8,
         "columns_expected_total": 55,
@@ -293,7 +226,7 @@
         "output_extra_tables": 5,
         "ref_rows_total": 82,
         "merged_cell_slots_proxy": 59,
-        "output_tables_with_br": 13,
+        "output_tables_with_br": 0,
         "output_empty_cells": 22,
         "ref_column_counts": [
           6,
@@ -463,11 +396,11 @@
       "source_url": "https://thuvienso.dau.edu.vn/bitstream/123456789/9128/1/NguyenVanDong_2151220287.pdf",
       "original_sha256": "c2dae84c9c103c11c0bc4914486c04002c54fb3a9df1f0beb97f629aeb63f754",
       "output": {
-        "chars": 17317,
-        "lines": 319,
+        "chars": 17348,
+        "lines": 334,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 4.53,
+        "seconds": 21.11,
         "error": null,
         "caption_images": false
       },
@@ -551,52 +484,14 @@
         "headings": {
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 16,
-          "out_headings": 22,
-          "found": 10,
-          "level_correct": 10,
-          "level_accuracy_%": 62.5,
-          "found_%": 62.5,
-          "false_output_headings_proxy": 12,
-          "false_examples": [
-            {
-              "level": 1,
-              "text": "NguyễnVănĐông TÊN ĐỀ TÀI: XÂY DỰNGHỆTHỐNGTỰĐỘNGHÓAQUYTRÌNHTẢIXUỐNGVÀPHÂNPHỐIHÓAĐ"
-            },
-            {
-              "level": 2,
-              "text": "Hình 3.3 Code Tìm và tải hóa đơn van"
-            },
-            {
-              "level": 2,
-              "text": "Hình 3.12 code gửi mail cho khách hàng"
-            },
-            {
-              "level": 2,
-              "text": "-thống kê số liệu"
-            },
-            {
-              "level": 2,
-              "text": "Lấy tham số lọc từ query string selected_year = request.args.get(\"year\", \"\").str"
-            },
-            {
-              "level": 2,
-              "text": "Debug log payment status (chỉ log ở debug level) logging.debug(f\"Loaded payment "
-            },
-            {
-              "level": 2,
-              "text": "Debug counters matched_invoices = 0 unmatched_invoices = []"
-            },
-            {
-              "level": 2,
-              "text": "Hình 3.16 Hình hóa đơn"
-            }
-          ],
+          "out_headings": 14,
+          "found": 13,
+          "level_correct": 13,
+          "level_accuracy_%": 81.25,
+          "found_%": 81.25,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
           "missing_examples": [
-            {
-              "text": "ĐỒÁN TỐT NGHIỆP",
-              "expected_level": 1,
-              "kind": "bold_large"
-            },
             {
               "text": "Đặc biệt, em xin bày tỏlòng biết ơn sâu sắc tới thầy TS. Nguyễn Hà Huy",
               "expected_level": 2,
@@ -604,16 +499,6 @@
             },
             {
               "text": "Cường, người đã luôn quan tâm, hướng dẫn, định hướng nghiên cứu và tạo điều",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "Sinh viên thực hiện",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "Nguyên Văn Đông",
               "expected_level": 2,
               "kind": "bold_large"
             },
@@ -895,21 +780,21 @@
       "source_url": "https://jst-haui.vn/media/32/uffile-upload-no-title32248.pdf",
       "original_sha256": "dac1b24e1202c1f4302ad1b32bcec91571baa001ac0795cd9d4f26a1db72bcb9",
       "output": {
-        "chars": 25638,
-        "lines": 1181,
+        "chars": 24073,
+        "lines": 1178,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 7.05,
+        "seconds": 25.2,
         "error": null,
         "caption_images": false
       },
       "part1_structure_spelling": {
         "spelling": {
           "ref_words": 4435,
-          "output_words": 4706,
-          "matched_words": 4098,
-          "word_accuracy_%": 92.4,
-          "word_precision_%": 87.08,
+          "output_words": 4166,
+          "matched_words": 4109,
+          "word_accuracy_%": 92.65,
+          "word_precision_%": 98.63,
           "tone_status": "measured",
           "nfd_output_tokens": 0,
           "nfd_tokens_matching_ref": 0,
@@ -923,28 +808,16 @@
           "legacy_tokens_output": 0,
           "unknown_output_examples": [
             [
-              "br",
-              311
-            ],
-            [
-              "lt",
-              122
-            ],
-            [
-              "gt",
-              122
+              "ξ0",
+              6
             ],
             [
               "σz",
-              9
+              5
             ],
             [
               "τξz",
-              7
-            ],
-            [
-              "ξ0",
-              6
+              5
             ],
             [
               "ε0",
@@ -953,6 +826,18 @@
             [
               "εT",
               2
+            ],
+            [
+              "u0",
+              1
+            ],
+            [
+              "v0",
+              1
+            ],
+            [
+              "w0",
+              1
             ]
           ],
           "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
@@ -963,11 +848,11 @@
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 12,
           "out_headings": 10,
-          "found": 5,
-          "level_correct": 5,
-          "level_accuracy_%": 41.67,
-          "found_%": 41.67,
-          "false_output_headings_proxy": 5,
+          "found": 6,
+          "level_correct": 6,
+          "level_accuracy_%": 50.0,
+          "found_%": 50.0,
+          "false_output_headings_proxy": 4,
           "false_examples": [
             {
               "level": 1,
@@ -978,12 +863,8 @@
               "text": "STUDY ON THE EFFECT OF THERMAL LOAD DISTRIBUTION ON THE STRESS-STRAIN FIELDS OF "
             },
             {
-              "level": 2,
-              "text": "1. GIỚI THIỆU"
-            },
-            {
-              "level": 2,
-              "text": "2. THIẾT LẬP MÔ HÌNH VÀ XÂY DỰNG PHƯƠNG TRÌNH TÍNH"
+              "level": 3,
+              "text": "2.2. Phương pháp giải giải tích Điều kiện biên trong các trường hợp:"
             },
             {
               "level": 2,
@@ -1003,11 +884,6 @@
             },
             {
               "text": "2.2. Phương pháp giải giải tích",
-              "expected_level": 3,
-              "kind": "numbered"
-            },
-            {
-              "text": "3.1. So sánh kiểm chứng",
               "expected_level": 3,
               "kind": "numbered"
             },
@@ -1095,23 +971,13 @@
       "part2_list_sublist": {
         "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
         "ref_items": 13,
-        "output_items": 39,
-        "matched": 10,
-        "missing": 3,
-        "extra": 29,
-        "level_correct": 3,
-        "level_accuracy_%": 30.0,
+        "output_items": 40,
+        "matched": 12,
+        "missing": 1,
+        "extra": 28,
+        "level_correct": 4,
+        "level_accuracy_%": 33.33,
         "missing_examples": [
-          {
-            "text": "GIỚI THIỆU",
-            "marker": "1.",
-            "page": 1
-          },
-          {
-            "text": "THIẾT LẬP MÔ HÌNH VÀ XÂY DỰNG PHƯƠNG TRÌNH",
-            "marker": "2.",
-            "page": 2
-          },
           {
             "text": "KẾT LUẬN",
             "marker": "4.",
@@ -1128,7 +994,7 @@
             "level": 1
           },
           {
-            "text": "2.2. Phương pháp giải giải tích Điều kiện biên trong các trường hợp:",
+            "text": "Ởđây:",
             "level": 1
           },
           {
@@ -1140,11 +1006,16 @@
             "level": 3
           },
           {
-            "text": "3.1. So sánh kiểm chứng",
+            "text": "4    ξ θ ξz z",
             "level": 1
           }
         ],
         "wrong_level_examples": [
+          {
+            "text": "GIỚI THIỆU",
+            "expected_level": 3,
+            "got_level": 1
+          },
           {
             "text": "Nhận xét:",
             "expected_level": 4,
@@ -1169,11 +1040,6 @@
             "text": "Trong hai trường hợp phân bố đều và phân bố tuyến",
             "expected_level": 2,
             "got_level": 1
-          },
-          {
-            "text": "Thành phần ứng suất tiếp tại biên tăng đột biến khi",
-            "expected_level": 2,
-            "got_level": 1
           }
         ]
       },
@@ -1183,16 +1049,16 @@
         "output_tables": 4,
         "output_tables_ge2cols": 4,
         "output_one_col_blocks": 0,
-        "output_tables_missing_separator": 2,
+        "output_tables_missing_separator": 0,
         "output_tables_misplaced_separator": 0,
-        "matched_same_columns": 2,
+        "matched_same_columns": 3,
         "columns_expected_total": 21,
-        "columns_matched": 16,
-        "columns_missing": 5,
-        "output_extra_tables": 2,
+        "columns_matched": 21,
+        "columns_missing": 0,
+        "output_extra_tables": 1,
         "ref_rows_total": 20,
         "merged_cell_slots_proxy": 10,
-        "output_tables_with_br": 3,
+        "output_tables_with_br": 0,
         "output_empty_cells": 4,
         "ref_column_counts": [
           7,
@@ -1203,15 +1069,9 @@
           7,
           7,
           9,
-          9
+          5
         ],
-        "unmatched_ref_examples": [
-          {
-            "page": 6,
-            "rows": 6,
-            "cols": 5
-          }
-        ]
+        "unmatched_ref_examples": []
       },
       "part4_images": {
         "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
@@ -1324,21 +1184,21 @@
       "source_url": "https://fami.hust.edu.vn/wp-content/uploads/Dai-So.pdf",
       "original_sha256": "47c4b1fbd4c571ec39f3e9df2a4d04028fe3553a12c51a8ca4e69f82b12f67d1",
       "output": {
-        "chars": 23409,
-        "lines": 762,
+        "chars": 23857,
+        "lines": 790,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 4.16,
+        "seconds": 20.68,
         "error": null,
         "caption_images": false
       },
       "part1_structure_spelling": {
         "spelling": {
           "ref_words": 3443,
-          "output_words": 3576,
+          "output_words": 3660,
           "matched_words": 3209,
           "word_accuracy_%": 93.2,
-          "word_precision_%": 89.74,
+          "word_precision_%": 87.68,
           "tone_status": "measured",
           "nfd_output_tokens": 0,
           "nfd_tokens_matching_ref": 0,
@@ -1412,28 +1272,24 @@
         "headings": {
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 24,
-          "out_headings": 18,
-          "found": 13,
-          "level_correct": 13,
-          "level_accuracy_%": 54.17,
-          "found_%": 54.17,
-          "false_output_headings_proxy": 5,
+          "out_headings": 20,
+          "found": 16,
+          "level_correct": 16,
+          "level_accuracy_%": 66.67,
+          "found_%": 66.67,
+          "false_output_headings_proxy": 4,
           "false_examples": [
             {
-              "level": 2,
-              "text": "Hà Nội- 2009"
+              "level": 3,
+              "text": "1.3 Dạng song tuyến tính và dạng toàn phương trên không gian hữu hạn chiều. 72"
             },
             {
-              "level": 2,
-              "text": "Chương 3. Không gian véctơ......................... 45"
+              "level": 3,
+              "text": "4.2 Phương pháp chéo hoá trực giao để rút gọn một dạng toàn phương. 87"
             },
             {
-              "level": 2,
-              "text": "Chương 4. Ánh xạ tuyến tính........................ 59"
-            },
-            {
-              "level": 2,
-              "text": "Chương 5. Dạng toàn phương, không gian Euclide............. 71"
+              "level": 3,
+              "text": "4.5 Ứng dụng của phép biến đổi trực giao vào bài toán tìm cực trị có điều kiện 8"
             },
             {
               "level": 3,
@@ -1442,19 +1298,9 @@
           ],
           "missing_examples": [
             {
-              "text": "§1. LOGIC",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
               "text": "Chương 1. Tập hợp - Logic - Ánh xạ- Sốphức",
               "expected_level": 2,
               "kind": "keyword"
-            },
-            {
-              "text": "Lời giải. a) Cách 1: Lập bảng giá trịchân lý",
-              "expected_level": 2,
-              "kind": "bold_large"
             },
             {
               "text": "Cách 2: Biến đổi tương đương các mệnh đề",
@@ -1478,6 +1324,16 @@
             },
             {
               "text": "Bài tập 1.8. Cho 3 tập hợp A =",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Lời giải. a) Cách 1: Phương pháp phần tử ⇒",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Bài tập 1.12. Cho hai ánh xạ",
               "expected_level": 2,
               "kind": "bold_large"
             }
@@ -1550,10 +1406,10 @@
       "part2_list_sublist": {
         "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
         "ref_items": 73,
-        "output_items": 187,
+        "output_items": 183,
         "matched": 44,
         "missing": 29,
-        "extra": 143,
+        "extra": 139,
         "level_correct": 2,
         "level_accuracy_%": 4.55,
         "missing_examples": [
@@ -1650,15 +1506,15 @@
       "part3_tables": {
         "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
         "ref_tables": 7,
-        "output_tables": 0,
-        "output_tables_ge2cols": 0,
+        "output_tables": 4,
+        "output_tables_ge2cols": 4,
         "output_one_col_blocks": 0,
         "output_tables_missing_separator": 0,
         "output_tables_misplaced_separator": 0,
-        "matched_same_columns": 0,
+        "matched_same_columns": 4,
         "columns_expected_total": 23,
-        "columns_matched": 0,
-        "columns_missing": 23,
+        "columns_matched": 15,
+        "columns_missing": 8,
         "output_extra_tables": 0,
         "ref_rows_total": 120,
         "merged_cell_slots_proxy": 6,
@@ -1673,27 +1529,17 @@
           3,
           6
         ],
-        "output_column_counts": [],
+        "output_column_counts": [
+          3,
+          3,
+          3,
+          6
+        ],
         "unmatched_ref_examples": [
-          {
-            "page": 2,
-            "rows": 27,
-            "cols": 3
-          },
-          {
-            "page": 3,
-            "rows": 36,
-            "cols": 3
-          },
           {
             "page": 4,
             "rows": 37,
             "cols": 2
-          },
-          {
-            "page": 7,
-            "rows": 5,
-            "cols": 3
           },
           {
             "page": 7,
@@ -1848,21 +1694,21 @@
       "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/Nien-giam-tom-tat-2024.pdf",
       "original_sha256": "1d281719a155e7eb18e5e8b81661fcba831bd780246bc736341995caa363d191",
       "output": {
-        "chars": 10820,
-        "lines": 339,
+        "chars": 13677,
+        "lines": 396,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 5.11,
+        "seconds": 18.69,
         "error": null,
         "caption_images": false
       },
       "part1_structure_spelling": {
         "spelling": {
           "ref_words": 2161,
-          "output_words": 2247,
-          "matched_words": 2043,
-          "word_accuracy_%": 94.54,
-          "word_precision_%": 90.92,
+          "output_words": 2295,
+          "matched_words": 2057,
+          "word_accuracy_%": 95.19,
+          "word_precision_%": 89.63,
           "tone_status": "measured",
           "nfd_output_tokens": 0,
           "nfd_tokens_matching_ref": 0,
@@ -1876,23 +1722,15 @@
           "legacy_tokens_output": 0,
           "unknown_output_examples": [
             [
-              "br",
-              71
-            ],
-            [
-              "lt",
-              62
-            ],
-            [
-              "gt",
-              62
-            ],
-            [
               "Km2",
-              4
+              6
             ],
             [
               "km2",
+              6
+            ],
+            [
+              "br",
               4
             ],
             [
@@ -1907,64 +1745,37 @@
         "headings": {
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 24,
-          "out_headings": 21,
-          "found": 1,
-          "level_correct": 1,
-          "level_accuracy_%": 4.17,
-          "found_%": 4.17,
-          "false_output_headings_proxy": 20,
+          "out_headings": 12,
+          "found": 7,
+          "level_correct": 7,
+          "level_accuracy_%": 29.17,
+          "found_%": 29.17,
+          "false_output_headings_proxy": 5,
           "false_examples": [
-            {
-              "level": 2,
-              "text": "ĐƠN VỊ HÀNH CHÍNH VÀ DIỆN TÍCH ĐẤT"
-            },
             {
               "level": 2,
               "text": "Hiện trạng sử dụng đất (Tính đến 31/12/2023)(*) Land use (As of 31st December 20"
             },
             {
               "level": 2,
-              "text": "2"
+              "text": "Structure of used land by region"
             },
             {
               "level": 2,
-              "text": "4"
+              "text": "(As of 31st December 2023)"
             },
             {
               "level": 2,
-              "text": "WHOLE COUNTRY 100,0 35,2 46,7 6,1 2,3"
+              "text": "Tỷ suất chết thô phân theo thành thị, nông thôn và theo vùng Crude death rate by"
             },
             {
               "level": 2,
-              "text": "6"
-            },
-            {
-              "level": 2,
-              "text": "Dân số trung bình phân theo giới tính Average population by sex"
-            },
-            {
-              "level": 2,
-              "text": "7"
+              "text": "Tuổi thọ trung bình tính từ lúc sinh phân theo giới tính, thành thị, nông thôn v"
             }
           ],
           "missing_examples": [
             {
               "text": "NGTK tóm tắt - 2024 Statistical summary book 39",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "ĐƠN VỊ HÀNH CHÍNH",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "VÀ DIỆN TÍCH ĐẤT",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
-            {
-              "text": "Administrative unit and Land area",
               "expected_level": 2,
               "kind": "bold_large"
             },
@@ -1985,6 +1796,21 @@
             },
             {
               "text": "NGTK tóm tắt - 2024 Statistical summary book 47",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "NGTK tóm tắt - 2024 Statistical summary book 59",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "NGTK tóm tắt - 2024 Statistical summary book 60",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "NGTK tóm tắt - 2024 Statistical summary book 63",
               "expected_level": 2,
               "kind": "bold_large"
             }
@@ -2057,58 +1883,33 @@
       "part2_list_sublist": {
         "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
         "ref_items": 0,
-        "output_items": 27,
+        "output_items": 0,
         "matched": 0,
         "missing": 0,
-        "extra": 27,
+        "extra": 0,
         "level_correct": 0,
         "level_accuracy_%": null,
         "missing_examples": [],
-        "extra_examples": [
-          {
-            "text": "2015 92228,6 45753,8 46474,8",
-            "level": 1
-          },
-          {
-            "text": "2016 93250,7 46294,7 46956,0",
-            "level": 1
-          },
-          {
-            "text": "2017 94286,0 46848,0 47438,0",
-            "level": 1
-          },
-          {
-            "text": "2018 95385,2 47427,1 47958,1",
-            "level": 1
-          },
-          {
-            "text": "2019 96484,0 48017,7 48466,3",
-            "level": 1
-          },
-          {
-            "text": "2020 97582,7 48625,4 48957,3",
-            "level": 1
-          }
-        ],
+        "extra_examples": [],
         "wrong_level_examples": []
       },
       "part3_tables": {
         "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
         "ref_tables": 11,
-        "output_tables": 5,
-        "output_tables_ge2cols": 4,
-        "output_one_col_blocks": 1,
-        "output_tables_missing_separator": 1,
+        "output_tables": 17,
+        "output_tables_ge2cols": 17,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
         "output_tables_misplaced_separator": 0,
-        "matched_same_columns": 1,
+        "matched_same_columns": 11,
         "columns_expected_total": 45,
-        "columns_matched": 2,
-        "columns_missing": 43,
-        "output_extra_tables": 3,
+        "columns_matched": 45,
+        "columns_missing": 0,
+        "output_extra_tables": 6,
         "ref_rows_total": 203,
         "merged_cell_slots_proxy": 21,
-        "output_tables_with_br": 4,
-        "output_empty_cells": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 158,
         "ref_column_counts": [
           2,
           4,
@@ -2124,43 +1925,24 @@
         ],
         "output_column_counts": [
           2,
-          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
           2,
-          2,
-          2
+          4,
+          4,
+          6,
+          3,
+          5,
+          5,
+          4,
+          5
         ],
-        "unmatched_ref_examples": [
-          {
-            "page": 4,
-            "rows": 17,
-            "cols": 4
-          },
-          {
-            "page": 5,
-            "rows": 11,
-            "cols": 4
-          },
-          {
-            "page": 7,
-            "rows": 21,
-            "cols": 4
-          },
-          {
-            "page": 8,
-            "rows": 22,
-            "cols": 4
-          },
-          {
-            "page": 9,
-            "rows": 24,
-            "cols": 4
-          },
-          {
-            "page": 10,
-            "rows": 13,
-            "cols": 6
-          }
-        ]
+        "unmatched_ref_examples": []
       },
       "part4_images": {
         "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
@@ -2189,15 +1971,8 @@
         ],
         "vector_pages_with_output_images": 5,
         "vector_figures_lost_est": 5,
-        "stray_numeric_formula_lines": 23,
-        "stray_examples": [
-          "Đồng bằng sông Hồng *Red River Delta* 100,0 36,0 24,2 16,7 7,2",
-          "Tây Nguyên *Central Highlands* 100,0 46,6 45,0 3,9 1,1",
-          "Đông Nam Bộ *South East* 100,0 56,7 21,1 10,6 3,9",
-          "Sơ bộ - *Prel.* 2024 101343,8 50576,9 50766,9",
-          "Sơ bộ - *Prel.* 2024 1,03 1,07 0,99",
-          "2020 2021 2022 2023"
-        ],
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
         "per_page_raster": [
           {
             "page": 1,
@@ -2320,7 +2095,7 @@
         "lines": 59,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 4.6,
+        "seconds": 15.37,
         "error": null,
         "caption_images": false
       },
@@ -2541,7 +2316,7 @@
         "lines": 29,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 0.98,
+        "seconds": 8.44,
         "error": null,
         "caption_images": false
       },
@@ -2891,21 +2666,21 @@
       "source_url": "https://qnu.edu.vn/Resources/Docs/SubDomain/fea/BG%20PH%C3%82N%20T%C3%8DCH%20T%C3%80I%20CH%C3%8DNH%20DOANH%20NGHI%E1%BB%86P.pdf",
       "original_sha256": "8294f7900b17aba8cb5c16f2ccb17c17e9e80395fb507d68e3934d42add2e7ea",
       "output": {
-        "chars": 5108,
-        "lines": 215,
+        "chars": 5161,
+        "lines": 227,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 9.96,
+        "seconds": 18.85,
         "error": null,
         "caption_images": false
       },
       "part1_structure_spelling": {
         "spelling": {
           "ref_words": 856,
-          "output_words": 865,
+          "output_words": 849,
           "matched_words": 679,
           "word_accuracy_%": 79.32,
-          "word_precision_%": 78.5,
+          "word_precision_%": 79.98,
           "tone_status": "measured",
           "nfd_output_tokens": 0,
           "nfd_tokens_matching_ref": 0,
@@ -2952,10 +2727,6 @@
               7
             ],
             [
-              "br",
-              6
-            ],
-            [
               "thuật",
               4
             ],
@@ -2964,12 +2735,16 @@
               4
             ],
             [
-              "lt",
-              4
+              "kỹ",
+              3
             ],
             [
-              "gt",
-              4
+              "cả",
+              3
+            ],
+            [
+              "thể",
+              3
             ]
           ],
           "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
@@ -2979,57 +2754,27 @@
         "headings": {
           "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
           "ref_headings": 18,
-          "out_headings": 10,
-          "found": 2,
-          "level_correct": 2,
-          "level_accuracy_%": 11.11,
-          "found_%": 11.11,
-          "false_output_headings_proxy": 8,
+          "out_headings": 20,
+          "found": 15,
+          "level_correct": 15,
+          "level_accuracy_%": 83.33,
+          "found_%": 83.33,
+          "false_output_headings_proxy": 3,
           "false_examples": [
             {
-              "level": 1,
-              "text": "NỘI DUNG HỌC PHẦN"
+              "level": 2,
+              "text": "CHƯƠNG 1. TỔNG QUAN VỀ PHÂN TÍCH TÀI CHÍNH"
+            },
+            {
+              "level": 2,
+              "text": "CHƯƠNG 2. PHÂN TÍCH TỔNG QUÁT BÁO CÁO TÀI CHÍNH"
             },
             {
               "level": 2,
               "text": "CHƯƠNG 1"
-            },
-            {
-              "level": 2,
-              "text": "Phương pháp chi tiết"
-            },
-            {
-              "level": 2,
-              "text": "Phương pháp liên hệ cân đối"
-            },
-            {
-              "level": 2,
-              "text": "Phương pháp loại trừ"
-            },
-            {
-              "level": 2,
-              "text": "Phương pháp phân tích Dupont"
-            },
-            {
-              "level": 2,
-              "text": "Phương pháp hồi quy"
-            },
-            {
-              "level": 2,
-              "text": "So sánh liên hệ tổng quỹ lương với doanh thu:"
             }
           ],
           "missing_examples": [
-            {
-              "text": "PHÂN TÍCH TÀI CHÍNH",
-              "expected_level": 1,
-              "kind": "bold_large"
-            },
-            {
-              "text": "DOANH NGHIỆP",
-              "expected_level": 2,
-              "kind": "bold_large"
-            },
             {
               "text": "CHƯƠNG 1. TỔNG QUAN VỀPHÂN TÍCH TÀI",
               "expected_level": 2,
@@ -3041,22 +2786,7 @@
               "kind": "keyword"
             },
             {
-              "text": "CHƯƠNG 3. PHÂN TÍCH HOẠT ĐỘNG TÀI CHÍNH",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "CHƯƠNG 4. PHÂN TÍCH HOẠT ĐỘNG ĐẦU TƯ",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "CHƯƠNG 5. PHÂN TÍCH HOẠT ĐỘNG KINH DOANH",
-              "expected_level": 2,
-              "kind": "keyword"
-            },
-            {
-              "text": "MỤC ĐÍCH HỌC PHẦN",
+              "text": "Tác dụng: Đánh giá kết quả, chỉra sựkhác biệt, xác định nhịp",
               "expected_level": 2,
               "kind": "bold_large"
             }
@@ -3129,10 +2859,10 @@
       "part2_list_sublist": {
         "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
         "ref_items": 30,
-        "output_items": 35,
+        "output_items": 33,
         "matched": 23,
         "missing": 7,
-        "extra": 12,
+        "extra": 10,
         "level_correct": 3,
         "level_accuracy_%": 13.04,
         "missing_examples": [
@@ -3169,27 +2899,27 @@
         ],
         "extra_examples": [
           {
-            "text": "CHƯƠNG 1. TỔNG QUAN VỀ PHÂN TÍCH TÀI CHÍNH",
+            "text": "Phương pháp chi tiết",
             "level": 1
           },
           {
-            "text": "CHƯƠNG 2. PHÂN TÍCH TỔNG QUÁT BÁO CÁO TÀI CHÍNH",
+            "text": "Phương pháp liên hệ cân đối",
             "level": 1
           },
           {
-            "text": "CHƯƠNG 3. PHÂN TÍCH HOẠT ĐỘNG TÀI CHÍNH",
+            "text": "Phương pháp loại trừ",
             "level": 1
           },
           {
-            "text": "CHƯƠNG 4. PHÂN TÍCH HOẠT ĐỘNG ĐẦU TƯ",
+            "text": "Phương pháp phân tích Dupont",
             "level": 1
           },
           {
-            "text": "CHƯƠNG 5. PHÂN TÍCH HOẠT ĐỘNG KINH DOANH",
+            "text": "Phương pháp hồi quy",
             "level": 1
           },
           {
-            "text": "1.2. Mục tiêu phân tích tài chính",
+            "text": "Các mục tiêu đã dự kiến (kế hoạch, dự toán, định mức) nhằm đánh giá tình hình thực hiện so",
             "level": 1
           }
         ],
@@ -3232,7 +2962,7 @@
         "output_tables": 2,
         "output_tables_ge2cols": 2,
         "output_one_col_blocks": 0,
-        "output_tables_missing_separator": 2,
+        "output_tables_missing_separator": 0,
         "output_tables_misplaced_separator": 0,
         "matched_same_columns": 1,
         "columns_expected_total": 5,
@@ -3241,7 +2971,7 @@
         "output_extra_tables": 1,
         "ref_rows_total": 4,
         "merged_cell_slots_proxy": 4,
-        "output_tables_with_br": 2,
+        "output_tables_with_br": 0,
         "output_empty_cells": 0,
         "ref_column_counts": [
           5
