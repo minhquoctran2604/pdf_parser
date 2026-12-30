@@ -49,6 +49,20 @@ TOKEN_RE = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 LEGACY_CHARS = set("µ×¬®\xad¨¶¹¾²³¼½±÷")
 NUMERIC_TOKEN_RE = re.compile(r"[-+()%.,]*\d[\d.,%()\-+]*")
 
+# Finance-number proxies (extended for banking/finance corpus; see Part 5).
+FIN_NEG_RE = re.compile(r"\(\s*\d[\d.,]*\s*\)")
+FIN_COMMA_DEC_RE = re.compile(r"(?<![\d.,])\d{1,3}(?:\.\d{3})*,\d+(?![\d.,])")
+FIN_DOT_DEC_RE = re.compile(r"(?<![\d.,])\d{1,3}(?:,\d{3})*\.\d+(?![\d.,])")
+FIN_UNIT = r"(?:VND|VN\u0110|USD|\u0111\u1ed3ng|t\u1ef7|t\u1ec9|tri\u1ec7u|ngh\u00ecn|ng\u00e0n|\u0111)"
+FIN_MONEY_RE = re.compile(
+    r"(?<![\w.,])\(?\d{1,3}(?:[.,]\d{3})+(?:,\d+)?\)?(?:\s*" + FIN_UNIT + r")?(?![\w.,])"
+    r"|(?<![\w.,])\(?\d+(?:,\d+)?\)?\s*" + FIN_UNIT + r"(?![\w])",
+    re.I,
+)
+FIN_WHOLE_CELL_NUM_RE = re.compile(r"^\(?\d[\d.,]*\)?%?$")
+FIN_CELL_TOKEN_RE = re.compile(r"\(?\d[\d.,]*\)?%?")
+FIN_CELL_UNIT_RE = re.compile(r"\s*" + FIN_UNIT + r"\s*$", re.I)
+
 KW_RE = re.compile(r"^(Phần|Chương|Mục|Điều)\s*(?:[IVXLCDM]+|\d+)\b", re.I)
 NUM_RE = re.compile(r"^(\d+(?:\.\d+)*)[.)]?\s*\S")
 SPECIAL_COMPACT = {
@@ -138,24 +152,33 @@ def parse_output_tables(md: str):
     lines = (md or "").splitlines()
     groups = []
     cur = []
+
+    def cells(line: str) -> list[str]:
+        return [c.strip() for c in line.strip().strip("|").split("|")]
+
     i = 0
     while i < len(lines):
         s = lines[i].strip()
         if s.startswith("|"):
             cur.append(s)
+            cur_cols = len(cells(s))
             i += 1
-            # allow blank lines and page markers? page marker ends a table
+            # Allow blank lines inside one table only when the next pipe
+            # group has the same width. A neighbouring table with another
+            # width is a separate table, not a continuation.
             while i < len(lines):
                 nxt = lines[i].strip()
                 if nxt.startswith("|"):
                     cur.append(nxt)
+                    if "-" not in nxt:
+                        cur_cols = len(cells(nxt))
                     i += 1
                 elif nxt == "":
-                    # look ahead: if next non-blank is another pipe line, keep grouping
                     j = i
                     while j < len(lines) and lines[j].strip() == "":
                         j += 1
-                    if j < len(lines) and lines[j].strip().startswith("|"):
+                    if (j < len(lines) and lines[j].strip().startswith("|")
+                            and len(cells(lines[j].strip())) == cur_cols):
                         i = j
                     else:
                         break
@@ -166,9 +189,6 @@ def parse_output_tables(md: str):
                 cur = []
         else:
             i += 1
-
-    def cells(line: str) -> list[str]:
-        return [c.strip() for c in line.strip().strip("|").split("|")]
 
     sep_re = re.compile(r"\|?[\s:|\-]+\|?")
     tables = []
@@ -237,6 +257,12 @@ def extract_reference(pdf_path: Path):
                             merged_slots += sum(1 for c in row.cells if c is None)
                     except Exception:
                         pass
+                    try:
+                        raw_data = t.extract() or []
+                        data = [[norm_space(c or "") for c in (row or [])]
+                                for row in raw_data]
+                    except Exception:
+                        data = []
                     tables.append({
                         "page": pno,
                         "rows": int(t.row_count),
@@ -244,6 +270,7 @@ def extract_reference(pdf_path: Path):
                         "merged_slots": merged_slots,
                         "bbox": [round(rect.x0, 1), round(rect.y0, 1),
                                  round(rect.x1, 1), round(rect.y1, 1)],
+                        "data": data,
                     })
         except Exception:
             pass
@@ -873,6 +900,157 @@ def score_images(ref, md, meta):
     }
 
 
+def norm_fin_token(t: str) -> str:
+    s = unicodedata.normalize("NFC", t or "").strip()
+    s = s.replace("\u2212", "-").replace("\u2013", "-")
+    s = re.sub(r"\s+", "", s)
+    return s
+
+
+def fin_negatives(text: str) -> list[str]:
+    out = []
+    for m in FIN_NEG_RE.finditer(text or ""):
+        tok = m.group(0)
+        inner = re.sub(r"[\s()]", "", tok)
+        if re.search(r"[.,]", inner) or len(re.sub(r"\D", "", inner)) >= 3:
+            out.append(norm_fin_token(tok))
+    return out
+
+
+def fin_cell_is_numeric(cell: str):
+    s = html.unescape(cell or "").strip()
+    s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+    s = FIN_CELL_UNIT_RE.sub("", s).strip()
+    s = re.sub(r"\s+", "", s)
+    if not s or not FIN_WHOLE_CELL_NUM_RE.fullmatch(s):
+        return None
+    return norm_fin_token(s)
+
+
+def fin_table_tokens_from_cells(cells):
+    """Numeric tokens in a list of row cell lists (ref table or md table)."""
+    toks = []
+    for cell in cells:
+        s = html.unescape(cell or "")
+        s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+        s = FIN_CELL_UNIT_RE.sub("", s)
+        for t in FIN_CELL_TOKEN_RE.findall(s):
+            if any(ch.isdigit() for ch in t) and re.search(r"\d", t):
+                toks.append(norm_fin_token(t))
+    return toks
+
+
+def ref_table_finance(ref_tables):
+    all_tokens = []
+    money_tokens = []
+    money_cols = 0
+    money_cells = 0
+    for page_tables in ref_tables:
+        for t in page_tables:
+            data = t.get("data") or []
+            if not data:
+                continue
+            for row in data:
+                all_tokens.extend(fin_table_tokens_from_cells(row))
+            width = max((len(r) for r in data), default=0)
+            if width < 2:
+                continue
+            # header rows = leading rows that are not mostly numeric
+            first_data = 0
+            for i, row in enumerate(data):
+                numeric = sum(1 for c in row if fin_cell_is_numeric(c))
+                if numeric and numeric / max(1, len(row)) >= 0.5:
+                    break
+                first_data = i + 1
+            if first_data >= len(data):
+                continue
+            data_rows = data[first_data:]
+            for ci in range(width):
+                col_cells = [r[ci] if ci < len(r) else "" for r in data_rows]
+                nonempty = [c for c in col_cells if (c or "").strip()]
+                nums = [fin_cell_is_numeric(c) for c in nonempty]
+                nums = [n for n in nums if n]
+                if len(nums) >= 2 and len(nums) / max(1, len(nonempty)) >= 0.6:
+                    money_cols += 1
+                    money_cells += len(nums)
+                    money_tokens.extend(nums)
+    return all_tokens, money_tokens, money_cols, money_cells
+
+
+def output_table_tokens(md: str):
+    toks = []
+    sep_re = re.compile(r"\|?[\s:|\-]+\|?")
+    for line in (md or "").splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        if sep_re.fullmatch(s) and "-" in s:
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        toks.extend(fin_table_tokens_from_cells(cells))
+    return toks
+
+
+def _multiset_overlap(ref, out):
+    rc, oc = Counter(ref), Counter(out)
+    matched = sum(min(rc[k], oc[k]) for k in rc)
+    missing = list((rc - oc).elements())
+    return matched, missing
+
+
+def score_finance_numbers(ref, md, ref_tables, out_tables):
+    ref_text = ref.get("ref_text") or ""
+    out_text = md_to_plain(md)
+
+    def metric(ref_toks, out_toks):
+        matched, missing = _multiset_overlap(ref_toks, out_toks)
+        return {
+            "ref": len(ref_toks),
+            "output": len(out_toks),
+            "matched": matched,
+            "recall_%": round(100.0 * matched / len(ref_toks), 2) if ref_toks else None,
+            "missing_examples": missing[:8],
+        }
+
+    neg = metric(fin_negatives(ref_text), fin_negatives(out_text))
+    comma = metric(FIN_COMMA_DEC_RE.findall(ref_text), FIN_COMMA_DEC_RE.findall(out_text))
+    dot = metric(FIN_DOT_DEC_RE.findall(ref_text), FIN_DOT_DEC_RE.findall(out_text))
+    money_ref = [norm_fin_token(m) for m in FIN_MONEY_RE.findall(ref_text)]
+    money_out = [norm_fin_token(m) for m in FIN_MONEY_RE.findall(out_text)]
+    money = metric(money_ref, money_out)
+
+    ref_all, ref_money_cells, money_cols, money_cell_count = ref_table_finance(ref_tables)
+    out_toks = output_table_tokens(md)
+    table_nums = metric(ref_all, out_toks)
+    money_cells = metric(ref_money_cells, out_toks)
+    return {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. "
+                  "parenthesized_negative: (number) tokens with a separator or >=3 digits, so list "
+                  "markers like (1) do not count. comma_decimal: Vietnamese/European decimals such "
+                  "as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: "
+                  "thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, "
+                  "nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs "
+                  "numeric tokens in all output pipe-table cells (multiset recall). money_columns: "
+                  "reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric "
+                  "cells) and recall of their numeric cell values among output table numeric tokens. "
+                  "Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": neg,
+        "comma_decimal": comma,
+        "dot_decimal": dot,
+        "money_tokens": money,
+        "tables_numeric_tokens": table_nums,
+        "money_columns": {
+            "ref_columns": money_cols,
+            "ref_cells": money_cell_count,
+            "output_table_numeric_tokens": len(out_toks),
+            "matched_cells": money_cells["matched"],
+            "recall_%": (round(100.0 * money_cells["matched"] / money_cell_count, 2)
+                         if money_cell_count else None),
+            "missing_examples": money_cells["missing_examples"],
+        },
+    }
+
+
 def grade_from_metrics(sp, li, ta, im, meta):
     """Simple qualitative labels for the summary table (no hidden numbers)."""
     accents = {
@@ -921,9 +1099,12 @@ def main() -> int:
         li = score_lists(ref_lists, out_lists)
         ta = score_tables(ref["page_tables"], out_tables)
         im = score_images(ref, md, meta)
+        fin = score_finance_numbers(ref, md, ref["page_tables"], out_tables)
         results[case] = {
             "case": case,
             "case_label": entry.get("case_label"),
+            "doc_type": entry.get("doc_type"),
+            "license": entry.get("license"),
             "title": entry.get("title"),
             "pages": entry.get("extracted_pages"),
             "source_url": entry.get("source_url"),
@@ -946,7 +1127,9 @@ def main() -> int:
             "part2_list_sublist": li,
             "part3_tables": ta,
             "part4_images": im,
+            "part5_finance_numbers": fin,
         }
+        mc = fin["money_columns"]
         print(
             f"{case}: words {sp['matched_words']}/{sp['ref_words']} "
             f"({sp['word_accuracy_%']}%) tone={sp['tone_status']} "
@@ -956,7 +1139,11 @@ def main() -> int:
             f"colsMissing={ta['columns_missing']} "
             f"raster {im['raster_recovered_est']}/{im['ref_raster_meaningful_unique']} "
             f"vectorPages={im['vector_figure_pages_ref']} "
-            f"stray={im['stray_numeric_formula_lines']}",
+            f"stray={im['stray_numeric_formula_lines']} "
+            f"fin[neg {fin['parenthesized_negative']['matched']}/{fin['parenthesized_negative']['ref']} "
+            f"commaDec {fin['comma_decimal']['matched']}/{fin['comma_decimal']['ref']} "
+            f"moneyCols {mc['matched_cells']}/{mc['ref_cells']} "
+            f"tabNums {fin['tables_numeric_tokens']['matched']}/{fin['tables_numeric_tokens']['ref']}]",
             flush=True,
         )
 

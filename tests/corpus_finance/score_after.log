@@ -1,0 +1,11 @@
+n1_tcb_annual_report: words 14938/14976 (99.75%) tone=measured headings 62/78 lists 25/27 tables 31/31 colsMissing=0 raster 13/13 vectorPages=9 stray=39 fin[neg 2/2 commaDec 135/137 moneyCols 229/235 tabNums 353/359]
+n2_tcb_fs_audited: words 16291/16499 (98.74%) tone=measured headings 58/83 lists 35/37 tables 18/20 colsMissing=6 raster 4/4 vectorPages=0 stray=5 fin[neg 66/66 commaDec 10/10 moneyCols 316/335 tabNums 521/548]
+n3_vci_prospectus: words 5650/5714 (98.88%) tone=measured headings 8/12 lists 1/2 tables 8/8 colsMissing=0 raster 6/19 vectorPages=15 stray=12 fin[neg 25/25 commaDec 43/43 moneyCols 93/93 tabNums 148/167]
+n4_acb_rates: words 1493/1495 (99.87%) tone=measured headings 3/3 lists 2/4 tables 3/3 colsMissing=0 raster 2/2 vectorPages=1 stray=0 fin[neg 0/0 commaDec 341/341 moneyCols 4/4 tabNums 20/20]
+n5_tcb_terms: words 3009/3200 (94.03%) tone=measured headings 0/4 lists 44/46 tables 0/0 colsMissing=0 raster 0/6 vectorPages=0 stray=0 fin[neg 0/0 commaDec 0/0 moneyCols 0/0 tabNums 0/0]
+n6_kb_research_report: words 5421/5482 (98.89%) tone=measured headings 13/34 lists 9/9 tables 4/4 colsMissing=0 raster 3/19 vectorPages=4 stray=23 fin[neg 34/34 commaDec 265/269 moneyCols 18/18 tabNums 59/59]
+n7_yuanta_sector_report: words 5528/5543 (99.73%) tone=measured headings 7/10 lists 3/3 tables 0/0 colsMissing=0 raster 19/19 vectorPages=7 stray=10 fin[neg 2/2 commaDec 24/24 moneyCols 0/0 tabNums 0/0]
+n8_sbv_circular_61_2024: words 8151/8321 (97.96%) tone=measured headings 2/8 lists 98/144 tables 0/0 colsMissing=0 raster 15/15 vectorPages=0 stray=0 fin[neg 0/0 commaDec 0/0 moneyCols 0/0 tabNums 0/0]
+j1_olmocr_bench_subset: words 5235/5281 (99.13%) tone=measured headings 24/26 lists 20/22 tables 7/7 colsMissing=0 raster 0/0 vectorPages=0 stray=14 fin[neg 66/66 commaDec 10/10 moneyCols 19/27 tabNums 494/494]
+j2_opendataloader_bench_subset: words 3624/3648 (99.34%) tone=measured headings 2/11 lists 1/2 tables 0/0 colsMissing=0 raster 0/0 vectorPages=0 stray=0 fin[neg 0/0 commaDec 2/2 moneyCols 0/0 tabNums 0/0]
+wrote finance_work/after_finance_results.json

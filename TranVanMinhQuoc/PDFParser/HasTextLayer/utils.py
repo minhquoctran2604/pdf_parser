@@ -2037,6 +2037,7 @@ def _pdf_heading_data(doc):
     ordered = []
     line_cands = {}
     all_keys = {}
+    block_keys_by_page = {}
     for pno, (_page, blocks, rects) in enumerate(page_blocks, 1):
         page_max = 0.0
         for lines in blocks:
@@ -2057,6 +2058,9 @@ def _pdf_heading_data(doc):
                     lvl, kind = cls
                     ordered.append({"page": pno, "text": btxt, "level": lvl,
                                     "kind": kind, "block": True})
+                    bkey = _heading_match_key(btxt)
+                    if bkey:
+                        block_keys_by_page.setdefault(pno, set()).add(bkey)
             for ln in lines:
                 key = _heading_match_key(ln["text"])
                 if key:
@@ -2090,7 +2094,7 @@ def _pdf_heading_data(doc):
         if key:
             cand_map.setdefault(key, (int(item["level"]), item["text"]))
             all_keys[key] = True
-    return cand_map, line_cands, all_keys
+    return cand_map, line_cands, all_keys, block_keys_by_page
 
 
 def _split_by_pdf_candidates(text, key, page_line_cands):
@@ -2121,12 +2125,130 @@ def _split_by_pdf_candidates(text, key, page_line_cands):
     return None
 
 
+def _page_looks_like_toc(page_text: str) -> bool:
+    """True when a page contains a table-like list of titles with page numbers."""
+    numbered_rows = 0
+    for line in (page_text or "").splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) >= 2 and re.fullmatch(r"\d{1,4}", cells[-1] or ""):
+            numbered_rows += 1
+    return numbered_rows >= 3
+
+
+_MD_HEADING_LINE_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*$")
+
+
+def _merge_pdf_block_headings(lines, page_block_keys, cand_map):
+    """Join adjacent Markdown heading lines that are one PDF text block.
+
+    OpenDataLoader emits every visual line of a two- or three-line heading as
+    its own heading. When the joined text matches a PDF block-level heading
+    candidate on the same page, the lines are one heading and are merged.
+    A short following title line (no sentence end) is also merged when the
+    combined text is a PDF block heading, for example a title whose second
+    line the engine left as a paragraph.
+    """
+    if not page_block_keys:
+        return lines
+    out = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        m = _MD_HEADING_LINE_RE.match(lines[i].strip())
+        if not m or _is_false_heading_text(m.group(2).strip()):
+            out.append(lines[i])
+            i += 1
+            continue
+        parts = [(i, m.group(2).strip(), len(m.group(1)))]
+        j = i + 1
+        while j < n and len(parts) < 4:
+            s = lines[j].strip()
+            if not s:
+                j += 1
+                continue
+            m2 = _MD_HEADING_LINE_RE.match(s)
+            if m2:
+                t2 = m2.group(2).strip()
+                if _is_false_heading_text(t2):
+                    break
+                parts.append((j, t2, len(m2.group(1))))
+                j += 1
+                continue
+            if (s.startswith(("|", "![", "<!--", "```", ">"))
+                    or _MD_LIST_LINE_RE.match(lines[j])
+                    or len(s) > 80 or s[-1] in ".!?:;,"):
+                break
+            if not re.search(r"[A-Za-zÀ-ỹ]{2,}", s):
+                break
+            parts.append((j, s, None))
+            j += 1
+        best = 0
+        for k in range(len(parts), 1, -1):
+            combined = " ".join(p[1] for p in parts[:k])
+            if _heading_match_key(combined) in page_block_keys:
+                best = k
+                break
+        if best:
+            combined = " ".join(p[1] for p in parts[:best])
+            ckey = _heading_match_key(combined)
+            lvl = (cand_map.get(ckey, (parts[0][2] or 2, None))[0]
+                   or parts[0][2] or 2)
+            out.append("#" * int(lvl) + " " + combined)
+            i = parts[best - 1][0] + 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def _split_heading_prefix_candidate(text: str, key: str, page_cands):
+    """Split a heading that absorbed its body when a PDF heading is a prefix.
+
+    Example: an engine heading "1.2. Lạm phát Lạm phát là yếu tố..." starts
+    with the PDF heading candidate "1.2. Lạm phát". Only a structural (numbered
+    or keyword) candidate, or a short ALL-CAPS candidate, is used, and the
+    remainder must be substantial so ordinary wrapped headings are not split.
+    """
+    if not text or not key or len(text) < 60:
+        return None
+    ranked = []
+    for cand in page_cands or []:
+        ctext = (cand.get("text") or "").strip()
+        ck = _heading_match_key(ctext)
+        if len(ck) >= 4 and key.startswith(ck) and len(ck) < len(key):
+            ranked.append((len(ck), cand, ctext, ck))
+    ranked.sort(key=lambda item: -item[0])
+    for _, cand, ctext, ck in ranked:
+        if len(key) - len(ck) < 20:
+            continue
+        structural = bool(re.match(r"^\d+(?:\.\d+)+[.)]?\s+\S", ctext)
+                          or re.match(r"(?i)^(Phần|Chương|Mục|Điều)\s", ctext))
+        letters = [ch for ch in ctext if ch.isalpha()]
+        all_caps = bool(letters) and len(ctext) <= 60 and all(ch.isupper() for ch in letters)
+        if not (structural or all_caps):
+            continue
+        words = text.split()
+        acc = []
+        for wi, word in enumerate(words):
+            acc.append(word)
+            if _heading_match_key(" ".join(acc)) == ck:
+                body = " ".join(words[wi + 1:]).strip()
+                if len(body) < 10:
+                    return None
+                level = int(cand.get("level") or 2)
+                return (ctext or " ".join(acc), body, level)
+    return None
+
+
 def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
     """Align headings with PDF font-size/bold/position style candidates."""
     try:
         import pymupdf
         with pymupdf.open(str(pdf_path)) as doc:
-            cand_map, line_cands, all_keys = _pdf_heading_data(doc)
+            cand_map, line_cands, all_keys, block_keys_by_page = _pdf_heading_data(doc)
     except Exception:
         return markdown
     if not cand_map and not all_keys:
@@ -2144,7 +2266,9 @@ def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
             out.append(part)
             page = int(pm.group(1))
             continue
-        lines = part.split("\n")
+        lines = _merge_pdf_block_headings(
+            part.split("\n"), block_keys_by_page.get(page, set()), cand_map)
+        toc_page = _page_looks_like_toc(part)
         new_lines = []
         in_fence = False
         for raw in lines:
@@ -2167,7 +2291,29 @@ def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
                     else:
                         new_lines.append(text)
                     continue
+                num_m = re.match(r"^(.*?)\s+(\d{1,4})$", text)
+                if num_m:
+                    base = num_m.group(1).strip()
+                    bkey = _heading_match_key(base)
+                    if (base and re.search(r"[A-Za-zÀ-ỹ]{2,}", base)
+                            and (bkey in cand_map or toc_page)):
+                        text = base
                 key = _heading_match_key(text)
+                split_prefix = _split_heading_prefix_candidate(text, key, line_cands.get(page, []))
+                if split_prefix:
+                    head, body, lvl = split_prefix
+                    new_lines.append("#" * lvl + " " + head)
+                    new_lines.append("")
+                    new_lines.append(body)
+                    continue
+                if key in block_keys_by_page.get(page, set()):
+                    # The whole line is one PDF text block (e.g. a two-line
+                    # heading that was merged above); do not split it back
+                    # into visual lines.
+                    lvl = int(cand_map.get(key, (len(hm.group(1)), None))[0]
+                              or len(hm.group(1)))
+                    new_lines.append("#" * lvl + " " + text)
+                    continue
                 split = _split_by_pdf_candidates(text, key, line_cands.get(page, []))
                 if split:
                     new_lines.extend("#" * lvl + " " + txt for lvl, txt in split)
@@ -2179,7 +2325,10 @@ def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
                 if all_keys.get(key) is False:
                     new_lines.append(text)
                     continue
-                new_lines.append(raw)
+                if text != hm.group(2).strip():
+                    new_lines.append("#" * len(hm.group(1)) + " " + text)
+                else:
+                    new_lines.append(raw)
                 continue
             lm = re.match(r"^[ \t]*([-*+]|\d+[.)])[ \t]+(.*)$", raw)
             if lm:

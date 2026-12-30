@@ -1,0 +1,564 @@
+{
+  "corpus": "vietnamese_banking_finance_corpus_2026",
+  "created": "2026-12-30",
+  "description": "7 real Vietnamese banking/finance document types (8 sample PDFs) + 2 small public converter-benchmark subsets (25 pages total). Each entry records source URL, license (where applicable), download date, original SHA-256/bytes, selected pages and sample SHA-256/bytes.",
+  "page_selection": "At most 15 representative original pages per document (1-based page numbers in extracted_pages). Benchmark subsets: <=50 pages per dataset, single-page PDFs combined into one sample per dataset; individual member URLs and hashes in members.",
+  "extraction": "PyMuPDF insert_pdf of selected pages; metadata title=corpus_finance <case>, producer=pdf_parser corpus_finance extractor.",
+  "caveats": [
+    "No PDF files are included in the final zip; run download_corpus.py to fetch originals and rebuild samples with verified hashes.",
+    "The audited financial statements sample (n2) is the audited consolidated FS section inside Techcombank's 2025 annual report (PDF pages 146-160); Techcombank/MSB/SeaBank/VietinBank publish separate signed FS scans with no text layer, so this clean-text audited section was chosen.",
+    "Prospectus sample n3 has partial Unicode/font-encoding loss (some vowels and diacritics missing in the text layer); legacy/encoding repair is out of scope for this round.",
+    "SBV circular n8 is a scan with a garbled OCR text layer; scan/OCR is out of scope and kept to measure coverage."
+  ],
+  "excluded_or_not_obtained_datasets": [
+    {
+      "dataset": "DocLayNet",
+      "license": "CDLA-Permissive-1.0",
+      "reason": "Distributed as page images + JSON annotations (80k pages, hundreds of GB); no source PDFs in the dataset, so it cannot be passed through a PDF parser directly."
+    },
+    {
+      "dataset": "PubLayNet",
+      "license": "CDLA-Permissive-1.0",
+      "reason": "Distributed as page images + XML/JSON layout annotations; no source PDFs; multi-GB download."
+    },
+    {
+      "dataset": "TableBank",
+      "license": "not verified (dataset endpoint not public / renamed)",
+      "reason": "Dataset stores page images plus LaTeX/HTML/Word sources, not PDFs; Hugging Face dataset id shunk031/TableBank returned 401 and no official PDF bundle was found."
+    },
+    {
+      "dataset": "FinTabNet",
+      "license": "not verified (dataset endpoint not public / renamed)",
+      "reason": "Distributed as page images + JSON table annotations, not PDFs; ds4sd/FinTabNet.c returned 401."
+    },
+    {
+      "dataset": "OmniDocBench",
+      "license": "not stated in dataset README/card",
+      "reason": "Hugging Face copy contains page images and OmniDocBench.json only (no PDF files); license unclear in the dataset card, so it was not downloaded."
+    },
+    {
+      "dataset": "Datalab/Marker benchmark",
+      "license": "not stated in dataset card",
+      "reason": "datalab-to/marker_benchmark contains Parquet shards (page-level data) and no license statement in its card/README; not downloaded."
+    }
+  ],
+  "cases": [
+    {
+      "case": "n1_tcb_annual_report",
+      "case_label": "Bank annual report",
+      "doc_type": "annual_report",
+      "title": "Báo cáo thường niên 2025 - Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank)",
+      "publisher": "Techcombank (techcombank.com)",
+      "source_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "download_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "notes": "Báo cáo thường niên tiếng Việt, 197 trang; có mục lục, đồ thị, bảng cổ đông, báo cáo quản trị và phần báo cáo tài chính hợp nhất kiểm toán. Chọn 15 trang đại diện (không gồm phần BCTC).",
+      "download_date": "2026-12-30",
+      "original_sha256": "4369e240b46d42c99c2541f9c25a7497ed22e60e17dd9fb9158429596bf01d39",
+      "original_bytes": 31023262,
+      "source_pages": 197,
+      "sample_file": "case_n1_tcb_annual_report.pdf",
+      "extracted_pages": [
+        2,
+        3,
+        6,
+        8,
+        14,
+        19,
+        22,
+        27,
+        28,
+        100,
+        122,
+        129,
+        130,
+        135,
+        145
+      ],
+      "sample_sha256": "0850c2a980ceebc4d6fe1e5b688ee3a1d59002200748cf73efedc885df413a18",
+      "sample_bytes": 2986472
+    },
+    {
+      "case": "n2_tcb_fs_audited",
+      "case_label": "Audited financial statements (balance sheet, income, cash flow, notes)",
+      "doc_type": "audited_financial_statements",
+      "title": "Báo cáo tài chính hợp nhất kiểm toán năm 2025 - Techcombank (phần BCTC trong BCTN 2025)",
+      "publisher": "Techcombank (techcombank.com)",
+      "source_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "download_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "notes": "Phần BCTC hợp nhất kiểm toán (trang in 291-320, PDF trang 146-160) trích từ BCTN 2025: mục lục BCTC, thông tin chung, báo cáo kiểm toán độc lập, bảng cân đối/báo cáo tình hình tài chính, báo cáo kết quả hoạt động, báo cáo lưu chuyển tiền tệ và thuyết minh. Có bảng số liệu nhiều cột, số âm trong ngoặc, đơn vị triệu đồng.",
+      "download_date": "2026-12-30",
+      "original_sha256": "4369e240b46d42c99c2541f9c25a7497ed22e60e17dd9fb9158429596bf01d39",
+      "original_bytes": 31023262,
+      "source_pages": 197,
+      "sample_file": "case_n2_tcb_fs_audited.pdf",
+      "extracted_pages": [
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "sample_sha256": "8c36f2b63d093063e9315c9fe9c6beecb8931b75ce7ec21d9692f3828d404398",
+      "sample_bytes": 1580145
+    },
+    {
+      "case": "n3_vci_prospectus",
+      "case_label": "Prospectus / listing document",
+      "doc_type": "prospectus",
+      "title": "Bản cáo bạch niêm yết và các phụ lục - Công ty CP Chứng khoán Bản Việt (VCSC/Vietcap)",
+      "publisher": "Vietcap (vietcap.com.vn)",
+      "source_url": "https://vietcap.com.vn/api/cms-api/uploads/froala/files/vci-ban-cao-bach-niem-yet-va-cac-phu-luc_0.pdf",
+      "download_url": "https://vietcap.com.vn/api/cms-api/uploads/froala/files/vci-ban-cao-bach-niem-yet-va-cac-phu-luc_0.pdf",
+      "notes": "Bản cáo bạch niêm yết 91 trang, có mục lục dẫn trang bằng dấu chấm, bảng chỉ tiêu tài chính, bảng cơ cấu doanh thu, nhiều tiêu đề đánh số La Mã/số. Lưu ý: lớp văn bản bị thiếu một số nguyên âm/thanh do font encoding (hạn chế legacy/encoding, ngoài phạm vi sửa).",
+      "download_date": "2026-12-30",
+      "original_sha256": "e660dc0a84c26c418f6570699a99dee91ed9ca15e8a8a35801490b2a8fdc2064",
+      "original_bytes": 13187501,
+      "source_pages": 91,
+      "sample_file": "case_n3_vci_prospectus.pdf",
+      "extracted_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        15,
+        22,
+        27,
+        28,
+        33
+      ],
+      "sample_sha256": "39cc4d546114d87e4d3456132868ae2302ad72f6f5480019ff12276089516e74",
+      "sample_bytes": 3870023
+    },
+    {
+      "case": "n4_acb_rates",
+      "case_label": "Interest-rate / fee schedule",
+      "doc_type": "interest_rate_schedule",
+      "title": "Biểu lãi suất tiền gửi khách hàng doanh nghiệp (VN) - ACB",
+      "publisher": "Ngân hàng TMCP Á Châu (acb.com.vn)",
+      "source_url": "https://acb.com.vn/acbwebsite/files/06.%20BANG%20THLS%20VN%20(20.10.26).pdf",
+      "download_url": "https://acb.com.vn/acbwebsite/files/06.%20BANG%20THLS%20VN%20(20.10.26).pdf",
+      "notes": "Bảng lãi suất 4 trang: bảng nhiều cột theo kỳ hạn và mức tiền gửi, số thập phân dấu phẩy (3,50), ký hiệu %, khoảng '1 - < 200'. Trang 4 ít chữ.",
+      "download_date": "2026-12-30",
+      "original_sha256": "0525e46d4be89a8a43907ec7ae31e035427c4ec39937022fc5921a7aa88f95ca",
+      "original_bytes": 262537,
+      "source_pages": 4,
+      "sample_file": "case_n4_acb_rates.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_sha256": "57e32ee74844f9d33a4d5bb3fc9ae11ba9f43c5890f6f85fedb0f266df1388b4",
+      "sample_bytes": 403937
+    },
+    {
+      "case": "n5_tcb_terms",
+      "case_label": "Product terms and conditions",
+      "doc_type": "product_terms",
+      "title": "Điều khoản, điều kiện tham gia Chứng chỉ tiền gửi Bảo Lộc - Techcombank",
+      "publisher": "Techcombank (techcombank.com)",
+      "source_url": "https://techcombank.com/content/dam/techcombank/master-data/en/list-view-document/documents/techcombank-mb04b-qtspdn27-15082026.pdf",
+      "download_url": "https://techcombank.com/content/dam/techcombank/master-data/en/list-view-document/documents/techcombank-mb04b-qtspdn27-15082026.pdf",
+      "notes": "Điều khoản sản phẩm 6 trang, lặp header/footer mỗi trang (Người tải/Ngày tải/Mã hiệu/Trang số), điều khoản đánh số và gạch đầu dòng.",
+      "download_date": "2026-12-30",
+      "original_sha256": "4db324519e418c4a05803b99b3ae57915901a895ac5515061bf76d107b4b8e96",
+      "original_bytes": 265816,
+      "source_pages": 6,
+      "sample_file": "case_n5_tcb_terms.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_sha256": "65d39f783cb727079a07138576a7f02b4ee1db22e2eaddbeb6f17d4824221dc8",
+      "sample_bytes": 1065955
+    },
+    {
+      "case": "n6_kb_research_report",
+      "case_label": "Securities research / analysis report (bank stock)",
+      "doc_type": "securities_research_report",
+      "title": "Techcombank (TCB) - Hưởng lợi từ chính sách (Báo cáo cập nhật, KB Securities)",
+      "publisher": "CTCP Chứng khoán KB Việt Nam (kbsec.com.vn)",
+      "source_url": "http://www.kbsec.com.vn/pic/Service/KBSV_TCB_Baocaocapnhat_122026.pdf",
+      "download_url": "http://www.kbsec.com.vn/pic/Service/KBSV_TCB_Baocaocapnhat_122026.pdf",
+      "notes": "Báo cáo phân tích cổ phiếu ngân hàng 10 trang: đồ thị, bảng dự phóng, định giá, số âm trong ngoặc, %, đơn vị tỷ đồng; tiêu đề mục in hoa và đoạn văn.",
+      "download_date": "2026-12-30",
+      "original_sha256": "29cbfb0cbdc10f398e46c59fbe382f440979eac15a1461b4c3281c576a75ff01",
+      "original_bytes": 468722,
+      "source_pages": 10,
+      "sample_file": "case_n6_kb_research_report.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_sha256": "952815f733683a500618e3bbfa7aef6569d060a64e4cb6fda8fa8d154b80acdb",
+      "sample_bytes": 1241748
+    },
+    {
+      "case": "n7_yuanta_sector_report",
+      "case_label": "Securities research / analysis report (banking sector)",
+      "doc_type": "securities_research_report",
+      "title": "Triển vọng ngành Ngân hàng 2026 - Yuanta Securities Vietnam",
+      "publisher": "Chứng khoán Yuanta Việt Nam (yuanta.com.vn)",
+      "source_url": "https://yuanta.com.vn/wp-content/uploads/2025/12/Bank_Sector_2026-Outlook-VN-1.pdf",
+      "download_url": "https://yuanta.com.vn/wp-content/uploads/2025/12/Bank_Sector_2026-Outlook-VN-1.pdf",
+      "notes": "Báo cáo triển vọng ngành ngân hàng 14 trang tiếng Việt: biểu đồ, bảng số liệu ngân hàng, số âm trong ngoặc, %, footer disclaimer tiếng Anh.",
+      "download_date": "2026-12-30",
+      "original_sha256": "65c82f5d0cd75ed975cd4a95551662d4df59d0bb81ab8b9b6a660ffdb8b79524",
+      "original_bytes": 1866884,
+      "source_pages": 14,
+      "sample_file": "case_n7_yuanta_sector_report.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sample_sha256": "f70ee308652ed95ca5d8efcc90e917fd34463ea522837635410c8e770d818b08",
+      "sample_bytes": 3877804
+    },
+    {
+      "case": "n8_sbv_circular_61_2024",
+      "case_label": "State Bank of Vietnam (NHNN) regulatory document",
+      "doc_type": "sbv_document",
+      "title": "Thông tư 61/2024/TT-NHNN quy định về hoạt động bảo lãnh ngân hàng",
+      "publisher": "Ngân hàng Nhà nước Việt Nam, Cổng thông tin điện tử Chính phủ (datafiles.chinhphu.vn)",
+      "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/61-nhnn.pdf",
+      "download_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/61-nhnn.pdf",
+      "notes": "Thông tư 24 trang, bản scan có lớp OCR đã lỗi dấu/nguyên âm (ví dụ 'NGAN HANG NHA NUOC', 'Didu 3'). Thuộc nhóm scan/OCR - ngoài phạm vi sửa; giữ để phản ánh độ phủ.",
+      "download_date": "2026-12-30",
+      "original_sha256": "00ca42fa9fe5f015c1544e8905d0bba6fea5269aa06c581d713f802400f600f5",
+      "original_bytes": 17326210,
+      "source_pages": 24,
+      "sample_file": "case_n8_sbv_circular_61_2024.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sample_sha256": "c4dde0186148fd6df400478a77bca3b49d2d39d6b41517ff9561b19cf4f800b2",
+      "sample_bytes": 26926947
+    },
+    {
+      "case": "j1_olmocr_bench_subset",
+      "case_label": "Public benchmark subset: olmOCR-bench",
+      "doc_type": "benchmark_subset",
+      "title": "olmOCR-bench subset: 5 table pages, 4 header/footer pages, 6 multi-column pages",
+      "publisher": "Allen Institute for AI (Hugging Face: allenai/olmOCR-bench)",
+      "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
+      "download_url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
+      "license": "ODC-BY-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "notes": "15 single-page PDFs (15 pages total, <=50). Selected small files across tables/headers_footers/multi_column; combined into one 15-page sample. Individual source URL + SHA-256 in members.",
+      "download_date": "2026-12-30",
+      "original_sha256": null,
+      "original_bytes": null,
+      "source_pages": 15,
+      "members": [
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/headers_footers/0805b42e6e18b9c2f2f3d31d8ecf73e1a422f182_page_2_processed.pdf",
+          "path": "bench_data/pdfs/headers_footers/0805b42e6e18b9c2f2f3d31d8ecf73e1a422f182_page_2_processed.pdf",
+          "category": "headers_footers",
+          "sha256": "564f58e00e3bdd1da67d3abd807f2c769263c72ff1fdb1382ebc2b5584c1f84a",
+          "bytes": 3197,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/headers_footers/9d07f23e6fc4711287168667d2daf3b2f5ac6bb2_page_1.pdf",
+          "path": "bench_data/pdfs/headers_footers/9d07f23e6fc4711287168667d2daf3b2f5ac6bb2_page_1.pdf",
+          "category": "headers_footers",
+          "sha256": "cb5e4d1c4c1194a79e6e872796003c0ffaa6e07c1f126f38adad6c9e600afc05",
+          "bytes": 2811,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/headers_footers/b4c3c4ac3d6f7b52a993cec7ca8b3ad43cecabad_page_3.pdf",
+          "path": "bench_data/pdfs/headers_footers/b4c3c4ac3d6f7b52a993cec7ca8b3ad43cecabad_page_3.pdf",
+          "category": "headers_footers",
+          "sha256": "42e1deb432efe33723d4be340dd095ecb03b22f556d801738f820276928e6a3a",
+          "bytes": 4190,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/headers_footers/f43191d17ea26f7058d5f9e5c6b3b4cc35bfaef2_page_63.pdf",
+          "path": "bench_data/pdfs/headers_footers/f43191d17ea26f7058d5f9e5c6b3b4cc35bfaef2_page_63.pdf",
+          "category": "headers_footers",
+          "sha256": "f0bd42c0ce5d96a67b1a0d263c58ef3b3cdc6b082c0a60366bb522e2c04b18d3",
+          "bytes": 3612,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_18_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_18_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "8ba8a0e772e8e81a5787c4aa1a4aad34198720e4840381b8eea74023493c6f79",
+          "bytes": 7417,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_21_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_21_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "8251a2b3b6e2eb3481b4205d74b67d245e0832c146abc5304c4ea2f71dc5e133",
+          "bytes": 7012,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_22_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_22_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "7ac1d509bc5ed7a8d61f624065a9e0a680d0b3e23367bbe1fe4937f100999619",
+          "bytes": 7273,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_29_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_29_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "02ba9ea4512697238d292ae01fdccef7721bcaf04cd35a236762541ffdc8b2a4",
+          "bytes": 6560,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_9_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/028649690bbc67fe3ba040b4b2bf6c37f487_page_9_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "5ef689c3e6fefbdb0e2f7f9ec76b26d5f91a42e3de34a9c89774214f63fd71fe",
+          "bytes": 7244,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/multi_column/038650c9dfd95e7495d0c4d301d9dcca735a_page_1_pg1.pdf",
+          "path": "bench_data/pdfs/multi_column/038650c9dfd95e7495d0c4d301d9dcca735a_page_1_pg1.pdf",
+          "category": "multi_column",
+          "sha256": "755b92fa3cfc5659c1dbec2d30af148db221732b005e95dcd615d4b9301fb75b",
+          "bytes": 7849,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/tables/022b5843eb82c5e76fb3da69a0c432187f6c_pg1_pg1.pdf",
+          "path": "bench_data/pdfs/tables/022b5843eb82c5e76fb3da69a0c432187f6c_pg1_pg1.pdf",
+          "category": "tables",
+          "sha256": "343ce2dfcd7bea146029302d3f87ef03342ec5e1c0a67bd945974939658d7493",
+          "bytes": 2347,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/tables/137297b4b1d29d3ff3b0eb2f7295670c4735_pg4_pg1.pdf",
+          "path": "bench_data/pdfs/tables/137297b4b1d29d3ff3b0eb2f7295670c4735_pg4_pg1.pdf",
+          "category": "tables",
+          "sha256": "cd6a49af715e07cd9103aa6d62609f49e3c95085a1c4bffabf813c45cff7eb0b",
+          "bytes": 5956,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/tables/5bdc8382ea3a448f126aa671d327bd9e078b_pg4.pdf",
+          "path": "bench_data/pdfs/tables/5bdc8382ea3a448f126aa671d327bd9e078b_pg4.pdf",
+          "category": "tables",
+          "sha256": "31c2969191f9a4872e2d7b5b2b390510b072f2b39791ad1266622b2ab60a3073",
+          "bytes": 2605,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/tables/d033158a02041666c96370b67f936225f236_pg8.pdf",
+          "path": "bench_data/pdfs/tables/d033158a02041666c96370b67f936225f236_pg8.pdf",
+          "category": "tables",
+          "sha256": "f96889d1cf095018490db9fe2b454d6fa52e75d30465f3d24590947d5a352c10",
+          "bytes": 2598,
+          "pages": 1
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench/resolve/main/bench_data/pdfs/tables/dad8f9b89cc34aaf426b9490d472bb308a30_pg29.pdf",
+          "path": "bench_data/pdfs/tables/dad8f9b89cc34aaf426b9490d472bb308a30_pg29.pdf",
+          "category": "tables",
+          "sha256": "ed201406c5cf4367c0bdce3f094b4e14ab1525c335d7449e14f887de0b03c27b",
+          "bytes": 6474,
+          "pages": 1
+        }
+      ],
+      "sample_file": "case_j1_olmocr_bench_subset.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sample_sha256": "318ecc194bfdc89dc225d00c5e964e3759ab1ccc459dc3dd3f20f06ffcb279d7",
+      "sample_bytes": 53439
+    },
+    {
+      "case": "j2_opendataloader_bench_subset",
+      "case_label": "Public benchmark subset: OpenDataLoader Benchmark (200 PDFs)",
+      "doc_type": "benchmark_subset",
+      "title": "OpenDataLoader Benchmark subset: 10 single-page PDFs",
+      "publisher": "OpenDataLoader project (GitHub: opendataloader-project/opendataloader-bench)",
+      "source_url": "https://github.com/opendataloader-project/opendataloader-bench",
+      "download_url": "https://github.com/opendataloader-project/opendataloader-bench",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "notes": "10 single-page PDFs (10 pages total, <=50) from the public 200-PDF benchmark repository; combined into one 10-page sample. Individual source URL + SHA-256 in members. Ground-truth markdown exists in the same repository for the benchmark suite.",
+      "download_date": "2026-12-30",
+      "original_sha256": null,
+      "original_bytes": null,
+      "source_pages": 10,
+      "members": [
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000020.pdf",
+          "path": "pdfs/01030000000020.pdf",
+          "category": "odl_bench",
+          "sha256": "4b2666400d10ffed958b17ba6fc8b72a0526f1f346d130198afc2ba142537502",
+          "bytes": 22380,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000022.pdf",
+          "path": "pdfs/01030000000022.pdf",
+          "category": "odl_bench",
+          "sha256": "348bff737da27234885d263b9983064513fc33b1ff2ce858171e58f88c954c1a",
+          "bytes": 23578,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000023.pdf",
+          "path": "pdfs/01030000000023.pdf",
+          "category": "odl_bench",
+          "sha256": "2bc220dfeed673f84b74c53248a4c4ef8ee5c01d1591188c2b770519de94e82d",
+          "bytes": 23537,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000026.pdf",
+          "path": "pdfs/01030000000026.pdf",
+          "category": "odl_bench",
+          "sha256": "9720f5990852942d3d2e0c84e6dfb1db5c528f3811b1fce9d320e8fe55219b78",
+          "bytes": 23135,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000048.pdf",
+          "path": "pdfs/01030000000048.pdf",
+          "category": "odl_bench",
+          "sha256": "31e7fbfc5b038d471b2fc82b248c4807152284bc35d6d5bd036c0aaa42504f17",
+          "bytes": 27665,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000049.pdf",
+          "path": "pdfs/01030000000049.pdf",
+          "category": "odl_bench",
+          "sha256": "c33c2993fe1e5c2945bb894f1a8e54c756753c344bd66f11024715e6375f07d1",
+          "bytes": 28618,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000050.pdf",
+          "path": "pdfs/01030000000050.pdf",
+          "category": "odl_bench",
+          "sha256": "97d60e0c292030da220648b4ce7e8971adbe29731b7077d9c3c8d7c6dd778e42",
+          "bytes": 27833,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000160.pdf",
+          "path": "pdfs/01030000000160.pdf",
+          "category": "odl_bench",
+          "sha256": "d7f2535a168ba996bb0caccbcc719373580d555909bd5d46ed1748e8f3c17807",
+          "bytes": 28530,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000161.pdf",
+          "path": "pdfs/01030000000161.pdf",
+          "category": "odl_bench",
+          "sha256": "66c1d3c3d52df005397d2b458d43a0c2a5c1a2ba8ab8db4ed5a20ee07d7fe090",
+          "bytes": 28538,
+          "pages": 1
+        },
+        {
+          "source_url": "https://raw.githubusercontent.com/opendataloader-project/opendataloader-bench/main/pdfs/01030000000164.pdf",
+          "path": "pdfs/01030000000164.pdf",
+          "category": "odl_bench",
+          "sha256": "286f10070b1be903eb23c297dee52da2d8f108a4c4db79e0f6b62eda54050067",
+          "bytes": 28928,
+          "pages": 1
+        }
+      ],
+      "sample_file": "case_j2_opendataloader_bench_subset.pdf",
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_sha256": "3823ae1acd5a9fba21ecafa082f9c860c42038deaf33fb547172b9ec20140d38",
+      "sample_bytes": 244423
+    }
+  ]
+}

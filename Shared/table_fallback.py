@@ -257,10 +257,13 @@ def _md_table_blocks(page_text: str) -> List[Dict[str, Any]]:
             continue
         start_line = i
         group = [lines[i]]
+        width = len(_split_cells(lines[i]))
         i += 1
         while i < n:
             if lines[i].strip().startswith("|"):
                 group.append(lines[i])
+                if not _is_sep(lines[i]):
+                    width = len(_split_cells(lines[i]))
                 i += 1
                 continue
             if lines[i].strip() == "":
@@ -268,10 +271,17 @@ def _md_table_blocks(page_text: str) -> List[Dict[str, Any]]:
                 while j < n and lines[j].strip() == "":
                     j += 1
                 if j < n and lines[j].strip().startswith("|"):
-                    group.extend(lines[i:j])
-                    group.append(lines[j])
-                    i = j + 1
-                    continue
+                    # A blank line only continues the same table. A following
+                    # pipe table with a different width is a separate table
+                    # (for example a 2-column note next to a 15-column rate
+                    # table); merging them would make the repair layer delete
+                    # the wider table when it replaces the smaller one.
+                    next_width = len(_split_cells(lines[j]))
+                    if next_width == width:
+                        group.extend(lines[i:j])
+                        group.append(lines[j])
+                        i = j + 1
+                        continue
             break
         end_line = i - 1
         while end_line >= start_line and lines[end_line].strip() == "":

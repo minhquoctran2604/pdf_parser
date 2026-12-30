@@ -1,0 +1,4547 @@
+{
+  "corpus": "vietnamese_banking_finance_corpus_2026",
+  "created": "2026-12-30",
+  "notes": [
+    "No hand-labelled ground truth exists for these real documents. Metrics are automatic proxies from the PDF text layer and output markdown; see each part's 'method' field and CORPUS_VN_REPORT.md for definitions and quoted examples.",
+    "Qualitative cases: f_scanned has no text layer; g_legacy_tcvn3 is TCVN3 mojibake and the engine emitted no text at all."
+  ],
+  "cases": {
+    "n1_tcb_annual_report": {
+      "case": "n1_tcb_annual_report",
+      "case_label": "Bank annual report",
+      "doc_type": "annual_report",
+      "license": null,
+      "title": "Báo cáo thường niên 2025 - Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank)",
+      "pages": [
+        2,
+        3,
+        6,
+        8,
+        14,
+        19,
+        22,
+        27,
+        28,
+        100,
+        122,
+        129,
+        130,
+        135,
+        145
+      ],
+      "source_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "original_sha256": "4369e240b46d42c99c2541f9c25a7497ed22e60e17dd9fb9158429596bf01d39",
+      "output": {
+        "chars": 76921,
+        "lines": 1466,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 45.66,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 14976,
+          "output_words": 15877,
+          "matched_words": 14940,
+          "word_accuracy_%": 99.76,
+          "word_precision_%": 94.1,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "Jefef",
+              2
+            ],
+            [
+              "ries",
+              2
+            ],
+            [
+              "ThôngđiệpcủaChủtịchHĐQT",
+              1
+            ],
+            [
+              "1Thu",
+              1
+            ],
+            [
+              "2Bao",
+              1
+            ],
+            [
+              "TECHCO",
+              1
+            ],
+            [
+              "MBANK",
+              1
+            ],
+            [
+              "Pacifci",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 70041,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 78,
+          "out_headings": 95,
+          "found": 57,
+          "level_correct": 57,
+          "level_accuracy_%": 73.08,
+          "found_%": 73.08,
+          "false_output_headings_proxy": 32,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Tầm nhìn của Tech 8"
+            },
+            {
+              "level": 2,
+              "text": "Báo cáo tài chính hợp nhất kiểm toán năm 2025 290"
+            },
+            {
+              "level": 2,
+              "text": "Thành tựu của Tech 44"
+            },
+            {
+              "level": 2,
+              "text": "TOP 1"
+            },
+            {
+              "level": 2,
+              "text": "Thông điệp của Chủ tịch"
+            },
+            {
+              "level": 2,
+              "text": "Ông Hồ Hùng Anh"
+            },
+            {
+              "level": 2,
+              "text": "Chủ tịch Hội đồng quản trị"
+            },
+            {
+              "level": 2,
+              "text": "Giải thưởng \"Doanh nghiệp Tài chính Vốn hóa lớn có hoạt động quan hệ nhà đầu tư "
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Danh mục thuật ngữ viết tắt",
+              "expected_level": 2,
+              "kind": "special"
+            },
+            {
+              "text": "Thông điệp của Chủ tịch Hội đồng quản trị",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Ông Hồ Hùng Anh Chủ tịch Hội đồng quản trị",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Cổ đông lớn, cổ đông khác",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Cổ đông tổ chức và cổ đông cá nhân",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Cổ đông trong nước và cổ đông nước ngoài",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Cổ đông Nhà nước và cổ đông khác",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "QUẢN TRỊ HIỆU QUẢ CHI PHÍ",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "special",
+              "text": "Mục lục"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "special",
+              "text": "Danh mục thuật ngữ viết tắt 386"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "special",
+              "text": "Danh mục thuật ngữ viết tắt"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Thông điệp của Chủ tịch Hội đồng quản trị"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Ông Hồ Hùng Anh Chủ tịch Hội đồng quản trị"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Hồ Hùng Anh Chủ tịch Hội đồng quản trị"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "KẾT QUẢ NỔI BẬT NĂM 2025"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Nền tảng vững chắc, tăng trưởng bền bỉ"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Về chúng tôi"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "CƠ CẤU VÀ TỶ LỆ SỞ HỮU CỦA TECHCOMBANK TẠI CÁC CÔNG TY CON"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 27,
+        "output_items": 55,
+        "matched": 25,
+        "missing": 2,
+        "extra": 30,
+        "level_correct": 10,
+        "level_accuracy_%": 40.0,
+        "missing_examples": [
+          {
+            "text": "Techcombank có trách nhiệm cho phép",
+            "marker": "•",
+            "page": 13
+          },
+          {
+            "text": "Với tình huống đặc biệt nghiêm trọng,",
+            "marker": "•",
+            "page": 15
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "28",
+            "level": 1
+          },
+          {
+            "text": "29 34 36 38",
+            "level": 1
+          },
+          {
+            "text": "sản, thị trường vốn và các giải pháp bảo vệ. Chúng tôi phục vụ và tương tác với khách hàng",
+            "level": 1
+          },
+          {
+            "text": "tảng ngân hàng số và ứng dụng di động dẫn đầu thị trường, được hỗ trợ bởi mạng lưới hoạt đ",
+            "level": 1
+          },
+          {
+            "text": "Ngân hàng hoạt động theo Giấy phép hoạt động Ngân hàng số 0038/GP-NHNN do Ngân hàng Nhà nư",
+            "level": 1
+          },
+          {
+            "text": "18",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "Huy động và nhận tiền gửi ngắn, trung và",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "Cung cấp tín dụng ngắn, trung và dài hạn",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "Thực hiện các nghiệp vụ thanh toán và",
+            "expected_level": 4,
+            "got_level": 2
+          },
+          {
+            "text": "Thực hiện góp vốn, mua cổ phần, đầu tư",
+            "expected_level": 4,
+            "got_level": 2
+          },
+          {
+            "text": "Kinh doanh ngoại tệ theo quy định của",
+            "expected_level": 4,
+            "got_level": 2
+          },
+          {
+            "text": "Tổng số dư cho vay khách hàng và trái",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 31,
+        "output_tables": 37,
+        "output_tables_ge2cols": 35,
+        "output_one_col_blocks": 2,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 31,
+        "columns_expected_total": 103,
+        "columns_matched": 103,
+        "columns_missing": 0,
+        "output_extra_tables": 4,
+        "ref_rows_total": 188,
+        "merged_cell_slots_proxy": 49,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 55,
+        "ref_column_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          6,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          3
+        ],
+        "output_column_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          6,
+          6,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          5,
+          5,
+          4,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          4,
+          4,
+          3
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 16,
+        "ref_raster_unique": 13,
+        "ref_raster_meaningful_unique": 13,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 16,
+        "output_image_refs": 16,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 16
+        },
+        "output_meaningful_ge32": 16,
+        "raster_recovered_est": 13,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 9,
+        "vector_figure_pages": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          13,
+          15
+        ],
+        "vector_pages_with_output_images": 5,
+        "vector_figures_lost_est": 9,
+        "stray_numeric_formula_lines": 39,
+        "stray_examples": [
+          "10 12",
+          "102 110 116 124 136",
+          "02 05",
+          "146 212 224 230",
+          "03 06",
+          "46 58 68 76"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 2,
+            "vector": false,
+            "output_images": 2
+          },
+          {
+            "page": 2,
+            "images": 4,
+            "vector": false,
+            "output_images": 4
+          },
+          {
+            "page": 3,
+            "images": 4,
+            "vector": true,
+            "output_images": 4
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 5,
+            "images": 1,
+            "vector": true,
+            "output_images": 1
+          },
+          {
+            "page": 6,
+            "images": 1,
+            "vector": true,
+            "output_images": 1
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          },
+          {
+            "page": 9,
+            "images": 1,
+            "vector": true,
+            "output_images": 1
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 15,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 137,
+          "output": 148,
+          "matched": 135,
+          "recall_%": 98.54,
+          "missing_examples": [
+            "46,12",
+            "53,88"
+          ]
+        },
+        "dot_decimal": {
+          "ref": 75,
+          "output": 81,
+          "matched": 75,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 137,
+          "output": 149,
+          "matched": 133,
+          "recall_%": 97.08,
+          "missing_examples": [
+            "1.192Nghìn",
+            "16,4Tỷ",
+            "2025Tỷ",
+            "2025Tỷ"
+          ]
+        },
+        "tables_numeric_tokens": {
+          "ref": 359,
+          "output": 375,
+          "matched": 353,
+          "recall_%": 98.33,
+          "missing_examples": [
+            "7.086.240.414",
+            "100,00",
+            "5.489.798.295",
+            "77,47",
+            "1.596.442.119",
+            "22,53"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 56,
+          "ref_cells": 235,
+          "output_table_numeric_tokens": 375,
+          "matched_cells": 229,
+          "recall_%": 97.45,
+          "missing_examples": [
+            "7.086.240.414",
+            "100,00",
+            "5.489.798.295",
+            "1.596.442.119",
+            "77,47",
+            "22,53"
+          ]
+        }
+      }
+    },
+    "n2_tcb_fs_audited": {
+      "case": "n2_tcb_fs_audited",
+      "case_label": "Audited financial statements (balance sheet, income, cash flow, notes)",
+      "doc_type": "audited_financial_statements",
+      "license": null,
+      "title": "Báo cáo tài chính hợp nhất kiểm toán năm 2025 - Techcombank (phần BCTC trong BCTN 2025)",
+      "pages": [
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "source_url": "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-bao-cao-thuong-nien-2025-vie.pdf",
+      "original_sha256": "4369e240b46d42c99c2541f9c25a7497ed22e60e17dd9fb9158429596bf01d39",
+      "output": {
+        "chars": 78817,
+        "lines": 974,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 35.97,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 16499,
+          "output_words": 16800,
+          "matched_words": 16291,
+          "word_accuracy_%": 98.74,
+          "word_precision_%": 96.97,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "GPNHNN",
+              2
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 74433,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 83,
+          "out_headings": 84,
+          "found": 56,
+          "level_correct": 56,
+          "level_accuracy_%": 67.47,
+          "found_%": 67.47,
+          "false_output_headings_proxy": 21,
+          "false_examples": [
+            {
+              "level": 1,
+              "text": "BÁO CÁO TÀI CHÍNH HỢP NHẤT KIỂM TOÁN NĂM 2025"
+            },
+            {
+              "level": 2,
+              "text": "NGÂN HÀNG"
+            },
+            {
+              "level": 2,
+              "text": "BAN LÃNH ĐẠO"
+            },
+            {
+              "level": 2,
+              "text": "KIỂM TOÁN VIÊN"
+            },
+            {
+              "level": 2,
+              "text": "TRÁCH NHIỆM CỦA"
+            },
+            {
+              "level": 2,
+              "text": "BAN LÃNH ĐẠO"
+            },
+            {
+              "level": 2,
+              "text": "NGÂN HÀNG"
+            },
+            {
+              "level": 2,
+              "text": "TRÁCH NHIỆM CỦA"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "TRÁCH NHIỆM CỦA BAN LÃNH ĐẠO NGÂN HÀNG",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "TRÁCH NHIỆM CỦA KIỂM TOÁN VIÊN",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "_________________________ Nguyễn Phương Nga Phó Tổng Giám đốc Số Giấy CNĐKHN kiể",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "_________________________ Nguyễn Văn Trung Kiểm toán viên Số Giấy CNĐKHN kiểm to",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "B02/TCTD-HN BÁO CÁO TÌNH HÌNH TÀI CHÍNH HỢP NHẤT (tiếp theo)",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "B04/TCTD-HN B03/TCTD-HN",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "B05/TCTD-HN B04/TCTD-HN BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT (tiếp theo)",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "3.2. Cơ sở lập báo cáo",
+              "expected_level": 3,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Thông tin chung"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Báo cáo kiểm toán độc lập"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Kính gửi: Các cổ đông Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "TRÁCH NHIỆM CỦA BAN LÃNH ĐẠO NGÂN HÀNG"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "TRÁCH NHIỆM CỦA KIỂM TOÁN VIÊN"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "_________________________ Nguyễn Phương Nga Phó Tổng Giám đốc Số Giấy CNĐKHN kiểm toán: 07"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "_________________________ Nguyễn Văn Trung Kiểm toán viên Số Giấy CNĐKHN kiểm toán: 3847-2"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Công ty Trách nhiệm Hữu hạn Ernst & Young Việt Nam"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Ý KIẾN CỦA KIỂM TOÁN VIÊN"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Báo cáo của Ban Lãnh đạo"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 37,
+        "output_items": 59,
+        "matched": 35,
+        "missing": 2,
+        "extra": 24,
+        "level_correct": 10,
+        "level_accuracy_%": 28.57,
+        "missing_examples": [
+          {
+            "text": "THÔNG TIN CHUNG",
+            "marker": "1.",
+            "page": 7
+          },
+          {
+            "text": "TÓM TẮT CÁC CHÍNH SÁCH KẾ TOÁN CHỦ YẾU",
+            "marker": "4.",
+            "page": 9
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "1 Nợ đủ tiêu chuẩn a. Nợ trong hạn và được đánh giá là có khả năng thu hồi đầy đủ cả nợ gố",
+            "level": 1
+          },
+          {
+            "text": "2 Nợ cần chú ý a. Nợ quá hạn từ 10 ngày đến 90 ngày; hoặc b. Nợ điều chỉnh kỳ hạn trả nợ l",
+            "level": 1
+          },
+          {
+            "text": "3 Nợ dưới tiêu chuẩn a. Nợ quá hạn từ 91 ngày đến 180 ngày; hoặc",
+            "level": 1
+          },
+          {
+            "text": "5 Nợ có khả năng mất vốn a. Nợ quá hạn trên 360 ngày; hoặc",
+            "level": 1
+          },
+          {
+            "text": "Nợ cơ cấu lại thời hạn trả nợ lần đầu quá hạn từ 91 ngày trở lên theo thời hạn trả nợ được",
+            "level": 2
+          },
+          {
+            "text": "Nợ cơ cấu lại thời hạn trả nợ lần thứ hai và quá hạn theo thời hạn trả nợ được cơ cấu lại ",
+            "level": 2
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "lựa chọn các chính sách kế toán thích hợp và áp dụng các chính sách này một cách",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "thực hiện các đánh giá và ước tính một cách hợp lý và thận trọng;",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "nêu rõ các chuẩn mực kế toán áp dụng cho Ngân hàng có được tuân thủ hay không và",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "lập báo cáo tài chính hợp nhất trên cơ sở nguyên tắc hoạt động liên tục trừ trườ",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "NĂM TÀI CHÍNH VÀ ĐƠN VỊ TIỀN TỆ SỬ DỤNG TRONG KẾ TOÁN",
+            "expected_level": 4,
+            "got_level": 1
+          },
+          {
+            "text": "CHUẨN MỰC VÀ HỆ THỐNG KẾ TOÁN ÁP DỤNG",
+            "expected_level": 4,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 20,
+        "output_tables": 19,
+        "output_tables_ge2cols": 19,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 18,
+        "columns_expected_total": 69,
+        "columns_matched": 63,
+        "columns_missing": 6,
+        "output_extra_tables": 1,
+        "ref_rows_total": 229,
+        "merged_cell_slots_proxy": 14,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 132,
+        "ref_column_counts": [
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          2,
+          2,
+          4,
+          4,
+          5,
+          2,
+          2,
+          3
+        ],
+        "output_column_counts": [
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          2,
+          4,
+          4,
+          5,
+          2,
+          2,
+          3
+        ],
+        "unmatched_ref_examples": [
+          {
+            "page": 11,
+            "rows": 3,
+            "cols": 4
+          },
+          {
+            "page": 14,
+            "rows": 5,
+            "cols": 2
+          }
+        ]
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 4,
+        "ref_raster_unique": 4,
+        "ref_raster_meaningful_unique": 4,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 4,
+        "output_image_refs": 4,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 4
+        },
+        "output_meaningful_ge32": 4,
+        "raster_recovered_est": 4,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 5,
+        "stray_examples": [
+          "Vốn 78.626.366 78.412.544",
+          "Vốn điều lệ 70.862.404 70.648.517",
+          "Vốn khác 7.764.086 7.764.086",
+          "Các quỹ 28.644.562 24.787.305",
+          "31 39.938 64.561"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 3,
+            "vector": false,
+            "output_images": 3
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 15,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 66,
+          "output": 74,
+          "matched": 66,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 10,
+          "output": 10,
+          "matched": 10,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 72,
+          "output": 82,
+          "matched": 72,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 292,
+          "output": 307,
+          "matched": 292,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 548,
+          "output": 521,
+          "matched": 521,
+          "recall_%": 95.07,
+          "missing_examples": [
+            "31",
+            "31",
+            "12",
+            "12",
+            "2025",
+            "2024",
+            "1.192.344.137",
+            "978.798.549"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 25,
+          "ref_cells": 335,
+          "output_table_numeric_tokens": 521,
+          "matched_cells": 316,
+          "recall_%": 94.33,
+          "missing_examples": [
+            "1.192.344.137",
+            "978.798.549",
+            "78.626.366",
+            "70.862.404",
+            "(124)",
+            "7.764.086",
+            "7.764.086",
+            "28.644.562"
+          ]
+        }
+      }
+    },
+    "n3_vci_prospectus": {
+      "case": "n3_vci_prospectus",
+      "case_label": "Prospectus / listing document",
+      "doc_type": "prospectus",
+      "license": null,
+      "title": "Bản cáo bạch niêm yết và các phụ lục - Công ty CP Chứng khoán Bản Việt (VCSC/Vietcap)",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        15,
+        22,
+        27,
+        28,
+        33
+      ],
+      "source_url": "https://vietcap.com.vn/api/cms-api/uploads/froala/files/vci-ban-cao-bach-niem-yet-va-cac-phu-luc_0.pdf",
+      "original_sha256": "e660dc0a84c26c418f6570699a99dee91ed9ca15e8a8a35801490b2a8fdc2064",
+      "output": {
+        "chars": 25267,
+        "lines": 550,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 33.85,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 5714,
+          "output_words": 5912,
+          "matched_words": 5646,
+          "word_accuracy_%": 98.81,
+          "word_precision_%": 95.5,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "PHN",
+              1
+            ],
+            [
+              "BN",
+              1
+            ],
+            [
+              "VIT",
+              1
+            ],
+            [
+              "UBCKc",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 24192,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 12,
+          "out_headings": 13,
+          "found": 7,
+          "level_correct": 7,
+          "level_accuracy_%": 58.33,
+          "found_%": 58.33,
+          "false_output_headings_proxy": 6,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "CÔNG TY C PHN CH"
+            },
+            {
+              "level": 2,
+              "text": "NG KHOÁN BN VIT"
+            },
+            {
+              "level": 2,
+              "text": "M C L C"
+            },
+            {
+              "level": 3,
+              "text": "1.2. L m phát L m phát là y u t n m i ch th trong n n kinh t, ng không nh"
+            },
+            {
+              "level": 3,
+              "text": "5.3 VCSC"
+            },
+            {
+              "level": 2,
+              "text": "6: 6"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "CÔNG TY C PH N CH NG KHOÁN B N VI T",
+              "expected_level": 1,
+              "kind": "bold_large"
+            },
+            {
+              "text": "1.2. L m phát",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "3.2 R i ro v c nh tranh",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "Công ty C ph n Qu n lý Qu ng khoán B n Vi t",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Doanh thu",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "CÔNG TY C PH N CH NG KHOÁN B N VI T"
+            },
+            {
+              "page": 4,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.1. T ng kinh t"
+            },
+            {
+              "page": 5,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.2. L m phát"
+            },
+            {
+              "page": 5,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.3. Lãi su t"
+            },
+            {
+              "page": 6,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.1 R i ro bi ng giá c phi u niêm y t"
+            },
+            {
+              "page": 7,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.2 R i ro v c nh tranh"
+            },
+            {
+              "page": 7,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.3 R i ro nhân s"
+            },
+            {
+              "page": 13,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "B ng 4: M t s ch tiêu chính c a VCAM"
+            },
+            {
+              "page": 13,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Công ty C ph n Qu n lý Qu ng khoán B n Vi t"
+            },
+            {
+              "page": 13,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Doanh thu"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 2,
+        "output_items": 49,
+        "matched": 1,
+        "missing": 1,
+        "extra": 48,
+        "level_correct": 1,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [
+          {
+            "text": "Tuy nhiên, r i ro bi",
+            "marker": "t.",
+            "page": 6
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "06/11/200 -UBCK ngày 30/12/2016)",
+            "level": 1
+          },
+          {
+            "text": "I.........................................................................................",
+            "level": 1
+          },
+          {
+            "text": "1.........................................................................................",
+            "level": 1
+          },
+          {
+            "text": "2.........................................................................................",
+            "level": 1
+          },
+          {
+            "text": "3.........................................................................................",
+            "level": 1
+          },
+          {
+            "text": "4. c......................................................................................",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 8,
+        "output_tables": 14,
+        "output_tables_ge2cols": 14,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 8,
+        "columns_expected_total": 61,
+        "columns_matched": 61,
+        "columns_missing": 0,
+        "output_extra_tables": 6,
+        "ref_rows_total": 84,
+        "merged_cell_slots_proxy": 81,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 144,
+        "ref_column_counts": [
+          9,
+          9,
+          7,
+          6,
+          3,
+          9,
+          10,
+          8
+        ],
+        "output_column_counts": [
+          9,
+          9,
+          2,
+          2,
+          7,
+          6,
+          2,
+          3,
+          8,
+          9,
+          9,
+          10,
+          10,
+          8
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 19,
+        "ref_raster_unique": 19,
+        "ref_raster_meaningful_unique": 19,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 6,
+        "output_image_refs": 6,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 2,
+          "ge64": 4
+        },
+        "output_meaningful_ge32": 6,
+        "raster_recovered_est": 6,
+        "raster_lost_est": 13,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 15,
+        "vector_figure_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "vector_pages_with_output_images": 3,
+        "vector_figures_lost_est": 15,
+        "stray_numeric_formula_lines": 12,
+        "stray_examples": [
+          "(0)28 3914 3588 Fax: +84 (0)28 3914 4531 Website: www.vcsc.com.vn",
+          "n tho i: +84 (0)28 3823 0796",
+          "1............................................................................... 14",
+          "8..................................................................... 43",
+          "9....................................... 46",
+          "10.......................................................................................... 52"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 3,
+            "vector": true,
+            "output_images": 3
+          },
+          {
+            "page": 2,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          },
+          {
+            "page": 5,
+            "images": 2,
+            "vector": true,
+            "output_images": 1
+          },
+          {
+            "page": 6,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 15,
+            "images": 1,
+            "vector": true,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 25,
+          "output": 39,
+          "matched": 25,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 43,
+          "output": 49,
+          "matched": 43,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 42,
+          "output": 50,
+          "matched": 42,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 111,
+          "output": 152,
+          "matched": 111,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 167,
+          "output": 154,
+          "matched": 148,
+          "recall_%": 88.62,
+          "missing_examples": [
+            "83",
+            "83",
+            "83",
+            "83",
+            "83",
+            "83",
+            "1.",
+            "2."
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 17,
+          "ref_cells": 93,
+          "output_table_numeric_tokens": 154,
+          "matched_cells": 93,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
+      }
+    },
+    "n4_acb_rates": {
+      "case": "n4_acb_rates",
+      "case_label": "Interest-rate / fee schedule",
+      "doc_type": "interest_rate_schedule",
+      "license": null,
+      "title": "Biểu lãi suất tiền gửi khách hàng doanh nghiệp (VN) - ACB",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_url": "https://acb.com.vn/acbwebsite/files/06.%20BANG%20THLS%20VN%20(20.10.26).pdf",
+      "original_sha256": "0525e46d4be89a8a43907ec7ae31e035427c4ec39937022fc5921a7aa88f95ca",
+      "output": {
+        "chars": 5014,
+        "lines": 101,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 9.44,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 1495,
+          "output_words": 995,
+          "matched_words": 993,
+          "word_accuracy_%": 66.42,
+          "word_precision_%": 99.8,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "H",
+              1
+            ],
+            [
+              "UY",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 5383,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 3,
+          "out_headings": 11,
+          "found": 3,
+          "level_correct": 3,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 8,
+          "false_examples": [
+            {
+              "level": 3,
+              "text": "1.2 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI CUỐI KỲ:"
+            },
+            {
+              "level": 3,
+              "text": "1.3 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI ĐỊNH KỲ:"
+            },
+            {
+              "level": 3,
+              "text": "1.4 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI ĐẦU KỲ (LÃNH LÃI TRƯỚC):"
+            },
+            {
+              "level": 3,
+              "text": "1.5 LÃI SUẤT TIỀN GỬI CKH ONLINE – LÃNH LÃI CUỐI KỲ:"
+            },
+            {
+              "level": 3,
+              "text": "2.2 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI CUỐI KỲ:"
+            },
+            {
+              "level": 3,
+              "text": "2.3 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI ĐỊNH KỲ:"
+            },
+            {
+              "level": 3,
+              "text": "2.4 LÃI SUẤT TIỀN GỬI CKH TẠI QUẦY – LÃNH LÃI ĐẦU KỲ (LÃNH LÃI TRƯỚC):"
+            },
+            {
+              "level": 2,
+              "text": "B.H\tUY ĐỘNG NGOẠI TỆ (USD, JPY, EUR)"
+            }
+          ],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.1 TIỀN GỬI THANH TOÁN (KHÔNG KỲ HẠN) VND"
+            },
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "LÃI SUẤT HUY ĐỘNG TIỀN GỬI"
+            },
+            {
+              "page": 2,
+              "level": 3,
+              "kind": "numbered",
+              "text": "2.1 TIỀN GỬI THANH TOÁN (KHÔNG KỲ HẠN) VND"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 4,
+        "output_items": 5,
+        "matched": 2,
+        "missing": 2,
+        "extra": 3,
+        "level_correct": 0,
+        "level_accuracy_%": 0.0,
+        "missing_examples": [
+          {
+            "text": "HUY ĐỘNG VND:",
+            "marker": "A.",
+            "page": 1
+          },
+          {
+            "text": "HUY ĐỘNG NGOẠI TỆ (USD, JPY, EUR)",
+            "marker": "B.",
+            "page": 3
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "Lãi suất tính trên cơ sở một năm 365 ngày.",
+            "level": 1
+          },
+          {
+            "text": "Tùy thuộc vào thỏa thuận giữa Khách hàng và ACB mà có thể áp dụng lãi suất khác mức lãi su",
+            "level": 1
+          },
+          {
+            "text": "Lãi suất áp dụng khi KHTC rút trước hạn tiền gửi có kỳ hạn VND: 0,01%/năm (đối với Nhóm KH",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "NHÓM KHTC THÔNG THƯỜNG",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "NHÓM CÔNG TY CHỨNG KHOÁN, CÔNG TY BẢO HIỂM, QUỸ VÀ CÔNG TY QUẢN LÝ QUỸ, CÔNG TY ",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 3,
+        "output_tables": 8,
+        "output_tables_ge2cols": 8,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 3,
+        "columns_expected_total": 7,
+        "columns_matched": 7,
+        "columns_missing": 0,
+        "output_extra_tables": 5,
+        "ref_rows_total": 16,
+        "merged_cell_slots_proxy": 5,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 15,
+        "ref_column_counts": [
+          2,
+          2,
+          3
+        ],
+        "output_column_counts": [
+          2,
+          14,
+          15,
+          2,
+          11,
+          11,
+          12,
+          3
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 3,
+        "ref_raster_unique": 3,
+        "ref_raster_meaningful_unique": 2,
+        "ref_raster_tiny_unique": 1,
+        "output_images": 3,
+        "output_image_refs": 3,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 3
+        },
+        "output_meaningful_ge32": 3,
+        "raster_recovered_est": 2,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 1,
+        "vector_figure_pages": [
+          1
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 1,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 1,
+            "vector": true,
+            "output_images": 1
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 341,
+          "output": 199,
+          "matched": 199,
+          "recall_%": 58.36,
+          "missing_examples": [
+            "3,50",
+            "3,70",
+            "3,70",
+            "3,70",
+            "3,70",
+            "3,70",
+            "3,70",
+            "3,90"
+          ]
+        },
+        "dot_decimal": {
+          "ref": 42,
+          "output": 25,
+          "matched": 25,
+          "recall_%": 59.52,
+          "missing_examples": [
+            "4.00",
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "5.000"
+          ]
+        },
+        "money_tokens": {
+          "ref": 32,
+          "output": 20,
+          "matched": 20,
+          "recall_%": 62.5,
+          "missing_examples": [
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "1.000",
+            "5.000",
+            "5.000"
+          ]
+        },
+        "tables_numeric_tokens": {
+          "ref": 20,
+          "output": 287,
+          "matched": 20,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 2,
+          "ref_cells": 4,
+          "output_table_numeric_tokens": 287,
+          "matched_cells": 4,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
+      }
+    },
+    "n5_tcb_terms": {
+      "case": "n5_tcb_terms",
+      "case_label": "Product terms and conditions",
+      "doc_type": "product_terms",
+      "license": null,
+      "title": "Điều khoản, điều kiện tham gia Chứng chỉ tiền gửi Bảo Lộc - Techcombank",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_url": "https://techcombank.com/content/dam/techcombank/master-data/en/list-view-document/documents/techcombank-mb04b-qtspdn27-15082026.pdf",
+      "original_sha256": "4db324519e418c4a05803b99b3ae57915901a895ac5515061bf76d107b4b8e96",
+      "output": {
+        "chars": 14834,
+        "lines": 97,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 8.47,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 3200,
+          "output_words": 3019,
+          "matched_words": 3009,
+          "word_accuracy_%": 94.03,
+          "word_precision_%": 99.67,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "8",
+              2
+            ],
+            [
+              "9",
+              1
+            ],
+            [
+              "11",
+              1
+            ],
+            [
+              "12",
+              1
+            ],
+            [
+              "13",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 15843,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 4,
+          "out_headings": 2,
+          "found": 0,
+          "level_correct": 0,
+          "level_accuracy_%": 0.0,
+          "found_%": 0.0,
+          "false_output_headings_proxy": 2,
+          "false_examples": [
+            {
+              "level": 3,
+              "text": "16.5. Trường hợp Khách hàng lựa chọn chuyển nhượng qua Kênh Điện Tử: a. Khách hà"
+            },
+            {
+              "level": 2,
+              "text": "III. QUYỀN VÀ NGHĨA VỤ CỦA NGƯỜI MUA CCTG"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "16.1. CCTG có thể được chuyển nhượng cho các tổ chức, cá nhân Việt Nam và tổ chứ",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "16.2. Khách hàng có thể thực hiện việc chuyển nhượng CCTG (i) tại quầy giao dịch",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "16.3. Thủ tục, điều kiện chuyển nhượng, giao kết hợp đồng chuyển nhượng và xác n",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "16.4. Trường hợp Khách hàng lựa chọn chuyển nhượng tại Kênh Quầy, các điều kiện,",
+              "expected_level": 3,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 3,
+              "level": 3,
+              "kind": "numbered",
+              "text": "16.1. CCTG có thể được chuyển nhượng cho các tổ chức, cá nhân Việt Nam và tổ chức, cá nhân"
+            },
+            {
+              "page": 3,
+              "level": 3,
+              "kind": "numbered",
+              "text": "16.2. Khách hàng có thể thực hiện việc chuyển nhượng CCTG (i) tại quầy giao dịch của"
+            },
+            {
+              "page": 3,
+              "level": 3,
+              "kind": "numbered",
+              "text": "16.3. Thủ tục, điều kiện chuyển nhượng, giao kết hợp đồng chuyển nhượng và xác nhận quyền "
+            },
+            {
+              "page": 3,
+              "level": 3,
+              "kind": "numbered",
+              "text": "16.4. Trường hợp Khách hàng lựa chọn chuyển nhượng tại Kênh Quầy, các điều kiện, hồ sơ và "
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 46,
+        "output_items": 59,
+        "matched": 44,
+        "missing": 2,
+        "extra": 15,
+        "level_correct": 39,
+        "level_accuracy_%": 88.64,
+        "missing_examples": [
+          {
+            "text": "Khách hàng đồng ý và bảo đảm rằng:",
+            "marker": "a.",
+            "page": 3
+          },
+          {
+            "text": "Thông báo và cung cấp thông tin:",
+            "marker": "c.",
+            "page": 5
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "I. ĐỊNH NGHĨA VÀ GIẢI THÍCH TỪ VIẾT TẮT",
+            "level": 1
+          },
+          {
+            "text": "II. ĐIỀU KHOẢN, ĐIỀU KIỆN THAM GIA CCTG BẢO LỘC",
+            "level": 1
+          },
+          {
+            "text": "định của Techcombank từng thời kỳ và được Techcombank thông tin đầy đủ, giải thích chi tiế",
+            "level": 1
+          },
+          {
+            "text": "16.1. CCTG có thể được chuyển nhượng cho các tổ chức, cá nhân Việt Nam và tổ chức, cá nhân",
+            "level": 1
+          },
+          {
+            "text": "16.2. Khách hàng có thể thực hiện việc chuyển nhượng CCTG (i) tại quầy giao dịch của Techc",
+            "level": 1
+          },
+          {
+            "text": "16.3. Thủ tục, điều kiện chuyển nhượng, giao kết hợp đồng chuyển nhượng và xác nhận quyền ",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "CCTG không tự động quay vòng/ tái tục.",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Toàn bộ tiền gốc Chứng Chỉ Tiền Gửi chỉ được thanh toán 01 (một) lần duy nhất và",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Trường hợp đến hạn thanh toán CCTG, nếu KH không đến thanh toán lãi và vốn gốc v",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "chấp nhận các thông tin/số liệu về giao dịch chuyển nhượng CCTG, xác nhận chuyển",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "Đối với Nền Tảng Điện Tử Techcombank:",
+            "expected_level": 3,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 6,
+        "ref_raster_unique": 6,
+        "ref_raster_meaningful_unique": 6,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 6,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 6,
+          "output": 0,
+          "matched": 0,
+          "recall_%": 0.0,
+          "missing_examples": [
+            "2.1",
+            "2.1",
+            "2.1",
+            "2.1",
+            "2.1",
+            "2.1"
+          ]
+        },
+        "money_tokens": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "n6_kb_research_report": {
+      "case": "n6_kb_research_report",
+      "case_label": "Securities research / analysis report (bank stock)",
+      "doc_type": "securities_research_report",
+      "license": null,
+      "title": "Techcombank (TCB) - Hưởng lợi từ chính sách (Báo cáo cập nhật, KB Securities)",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source_url": "http://www.kbsec.com.vn/pic/Service/KBSV_TCB_Baocaocapnhat_122026.pdf",
+      "original_sha256": "29cbfb0cbdc10f398e46c59fbe382f440979eac15a1461b4c3281c576a75ff01",
+      "output": {
+        "chars": 24242,
+        "lines": 731,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 21.51,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 5482,
+          "output_words": 5464,
+          "matched_words": 5421,
+          "word_accuracy_%": 98.89,
+          "word_precision_%": 99.21,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 3,
+          "tone_or_diacritic_error_tokens": 3,
+          "diacritic_error_examples": [
+            [
+              "Nguôǹ",
+              3
+            ]
+          ],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "Nguôǹ",
+              3
+            ],
+            [
+              "Ch",
+              2
+            ],
+            [
+              "2026F2028F",
+              1
+            ],
+            [
+              "Đnh",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 25488,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 34,
+          "out_headings": 16,
+          "found": 11,
+          "level_correct": 11,
+          "level_accuracy_%": 32.35,
+          "found_%": 32.35,
+          "false_output_headings_proxy": 4,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Techcombank (TCB)"
+            },
+            {
+              "level": 2,
+              "text": "Giá mục tiêu VND 26,650"
+            },
+            {
+              "level": 2,
+              "text": "Cơ cấu tín dụng 2025"
+            },
+            {
+              "level": 2,
+              "text": "Báo cáo Kết quả hoạt động kinh doanh Bảng cân đối kế toán"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Techcombank (TCB) Hưởng lợi từ chính sách",
+              "expected_level": 1,
+              "kind": "bold_large"
+            },
+            {
+              "text": "2026F-2028F đạt khoảng 18-19% nhờ (1) hưởng lợi từ chính sách nới tín dụng đối",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "2025. Sang năm 2027, dù còn chịu nhiều áp lực, chúng tôi kỳ vọng NIM vẫn có thể",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "1.2%, vẫn nằm trong tầm kiểm soát của ngân hàng (thấp hơn ngưỡng 1.5%), đồng",
+              "expected_level": 3,
+              "kind": "numbered"
+            },
+            {
+              "text": "Cơ cấu tín dụng 2025 Hoạt động kinh doanh",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Điểm nhấn đầu tư Chú thích",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "29,500 VND (Lợi suất cho vay cải thiện và nợ xấu được kiểm soát)",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "22,300 VND (Chi phí vốn tăng, chất lượng tài sản suy giảm mạnh)",
+              "expected_level": 2,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Techcombank (TCB) Hưởng lợi từ chính sách"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "2026F-2028F đạt khoảng 18-19% nhờ (1) hưởng lợi từ chính sách nới tín dụng đối"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "2025. Sang năm 2027, dù còn chịu nhiều áp lực, chúng tôi kỳ vọng NIM vẫn có thể"
+            },
+            {
+              "page": 1,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.2%, vẫn nằm trong tầm kiểm soát của ngân hàng (thấp hơn ngưỡng 1.5%), đồng"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Cơ cấu tín dụng 2025 Hoạt động kinh doanh"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Điểm nhấn đầu tư Chú thích"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Dự phóng kết quả kinh doanh"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Quan điểm định giá"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "numbered",
+              "text": "29,500 VND (Lợi suất cho vay cải thiện và nợ xấu được kiểm soát)"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "numbered",
+              "text": "22,300 VND (Chi phí vốn tăng, chất lượng tài sản suy giảm mạnh)"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 9,
+        "output_items": 16,
+        "matched": 9,
+        "missing": 0,
+        "extra": 7,
+        "level_correct": 9,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "Biểu đồ 9. Tỷ lệ nợ xấu theo loại khách hàng",
+            "level": 1
+          },
+          {
+            "text": "Biểu đồ 10. Tỷ lệ nợ nhóm 2 chuyển thành nợ xấu",
+            "level": 1
+          },
+          {
+            "text": "Phương pháp P/B Chúng tôi duy trì P/B mục tiêu ở mức 1.5x, dù mặt bằng lãi suất neo cao có",
+            "level": 1
+          },
+          {
+            "text": "Phương pháp Chiết khấu lợi nhuận thặng dư Bên cạnh đó, chúng tôi kết hợp sử dụng thêm phươ",
+            "level": 1
+          },
+          {
+            "text": "Bảng 12. Diễn biến ROE và chỉ số P/B của TCB",
+            "level": 1
+          },
+          {
+            "text": "Bảng 13. Cổ phiếu TCB – Định giá 2027 phương pháp chiết khấu lợi nhuận thặng dư",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 4,
+        "output_tables": 7,
+        "output_tables_ge2cols": 7,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 4,
+        "columns_expected_total": 16,
+        "columns_matched": 16,
+        "columns_missing": 0,
+        "output_extra_tables": 3,
+        "ref_rows_total": 28,
+        "merged_cell_slots_proxy": 1,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 28,
+        "ref_column_counts": [
+          6,
+          4,
+          4,
+          2
+        ],
+        "output_column_counts": [
+          2,
+          2,
+          6,
+          2,
+          4,
+          4,
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 19,
+        "ref_raster_unique": 19,
+        "ref_raster_meaningful_unique": 19,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 3,
+        "output_image_refs": 3,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 2,
+          "ge64": 1
+        },
+        "output_meaningful_ge32": 3,
+        "raster_recovered_est": 3,
+        "raster_lost_est": 16,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 4,
+        "vector_figure_pages": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 4,
+        "stray_numeric_formula_lines": 23,
+        "stray_examples": [
+          "39% 42% 45%",
+          "61% 58% 55%",
+          "2023 2024 2025",
+          "0.7% 0.7%",
+          "0.4% 0.4%",
+          "0.2% 0.2%"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          },
+          {
+            "page": 2,
+            "images": 2,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 2,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 2,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 2,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 2,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 2,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 2,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 2,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 34,
+          "output": 34,
+          "matched": 34,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 269,
+          "output": 266,
+          "matched": 265,
+          "recall_%": 98.51,
+          "missing_examples": [
+            "26,650",
+            "21,000",
+            "29,500",
+            "22,300"
+          ]
+        },
+        "dot_decimal": {
+          "ref": 369,
+          "output": 369,
+          "matched": 369,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 288,
+          "output": 285,
+          "matched": 284,
+          "recall_%": 98.61,
+          "missing_examples": [
+            "29,500VND",
+            "26,650VND",
+            "22,300VND",
+            "21,000VND"
+          ]
+        },
+        "tables_numeric_tokens": {
+          "ref": 59,
+          "output": 155,
+          "matched": 59,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 6,
+          "ref_cells": 18,
+          "output_table_numeric_tokens": 155,
+          "matched_cells": 18,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
+      }
+    },
+    "n7_yuanta_sector_report": {
+      "case": "n7_yuanta_sector_report",
+      "case_label": "Securities research / analysis report (banking sector)",
+      "doc_type": "securities_research_report",
+      "license": null,
+      "title": "Triển vọng ngành Ngân hàng 2026 - Yuanta Securities Vietnam",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "source_url": "https://yuanta.com.vn/wp-content/uploads/2025/12/Bank_Sector_2026-Outlook-VN-1.pdf",
+      "original_sha256": "65c82f5d0cd75ed975cd4a95551662d4df59d0bb81ab8b9b6a660ffdb8b79524",
+      "output": {
+        "chars": 29281,
+        "lines": 970,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 19.39,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 5543,
+          "output_words": 5553,
+          "matched_words": 5528,
+          "word_accuracy_%": 99.73,
+          "word_precision_%": 99.55,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "15a6",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 28755,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 10,
+          "out_headings": 16,
+          "found": 7,
+          "level_correct": 7,
+          "level_accuracy_%": 70.0,
+          "found_%": 70.0,
+          "false_output_headings_proxy": 9,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Việt Nam: Ngành Ngân hàng 10 December 2025"
+            },
+            {
+              "level": 2,
+              "text": "ANALYST CERTIFICATION AND IMPORTANT DISCLOSURES ARE LOCATED IN APPENDIX A."
+            },
+            {
+              "level": 2,
+              "text": "Tăng trưởng tín dụng: 20% trong năm 2026 là mức khá cao nhưng vẫn có thể đạt đượ"
+            },
+            {
+              "level": 2,
+              "text": "Tăng trưởng tín dụng vượt mức tiền gửi, và sự thay đổi trong cách tính tỷ lệ cho"
+            },
+            {
+              "level": 2,
+              "text": "Chất lượng tài sản dự kiến sẽ được duy trì trong năm 2026 nhưng cần theo dõi nợ "
+            },
+            {
+              "level": 2,
+              "text": "NIM -- Các ngân hàng đang đối mặt với tình thế khó: hy sinh lợi suất cho vay để "
+            },
+            {
+              "level": 2,
+              "text": "Động lực lợi nhuận: Thu nhập từ lãi và thu hồi nợ xấu sẽ thúc đẩy lợi nhuận tron"
+            },
+            {
+              "level": 2,
+              "text": "Analyst Certification"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "danh mục khuyến nghị (ACB, BID, HDB, MBB, STB, TCB, VCB, và VPB) sẽ đạt trung",
+              "expected_level": 2,
+              "kind": "special"
+            },
+            {
+              "text": "11/2025 (Tất cả bắt đầu tại mức 1)",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "Giang Hoang Assistant Analyst giang.hoang@yuanta.com.vn",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Thời điểm tích lũy"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "special",
+              "text": "danh mục khuyến nghị (ACB, BID, HDB, MBB, STB, TCB, VCB, và VPB) sẽ đạt trung"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Chiến lược của các ngân hàng nhằm giảm thiểu tác động đến NIM"
+            },
+            {
+              "page": 7,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Định giá hấp dẫn – Thời điểm tích lũy"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Phụ lục: Thống kê giá cổ phiếu nhóm ngân hàng"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "11/2025 (Tất cả bắt đầu tại mức 1)"
+            },
+            {
+              "page": 12,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Appendix A: Important Disclosures"
+            },
+            {
+              "page": 14,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Giang Hoang Assistant Analyst giang.hoang@yuanta.com.vn"
+            },
+            {
+              "page": 14,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Nhi Ly Assistant Analyst nhi.ly@yuanta.com.vn"
+            },
+            {
+              "page": 14,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Institutional Sales"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 3,
+        "output_items": 12,
+        "matched": 3,
+        "missing": 0,
+        "extra": 9,
+        "level_correct": 3,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "Tín dụng tăng 16.5% YTD trong 11T2025.",
+            "level": 1
+          },
+          {
+            "text": "TCB, VCB, CTG và ACB top 4 cổ phiếu trong bảng xếp hạng CAMEL của chúng tôi.",
+            "level": 1
+          },
+          {
+            "text": "Đáng chú ý, CTG vươn lên top 3, nhờ sự cải thiện về lợi nhuận và chất lượng tài sản.",
+            "level": 1
+          },
+          {
+            "text": "Ngành ngân hàng đang giao dịch ở mức P/B dự phóng 2026E là 1,2x, với ROE là 17% (Nguồn:",
+            "level": 1
+          },
+          {
+            "text": "Chúng tôi nâng bậc khuyến nghị đối với MBB và TCB lên MUA nhờ định giá hấp dẫn.",
+            "level": 1
+          },
+          {
+            "text": "NIM có khả năng tiếp tục chịu áp lực khi chi phí vốn gia tăng.",
+            "level": 2
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 1,
+        "output_tables_ge2cols": 1,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 1,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 19,
+        "ref_raster_unique": 19,
+        "ref_raster_meaningful_unique": 19,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 20,
+        "output_image_refs": 20,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 20
+        },
+        "output_meaningful_ge32": 20,
+        "raster_recovered_est": 19,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 7,
+        "vector_figure_pages": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "vector_pages_with_output_images": 3,
+        "vector_figures_lost_est": 7,
+        "stray_numeric_formula_lines": 10,
+        "stray_examples": [
+          "+84 28 3622 6868 ext 3874 tanh.tran@yuanta.com.vn",
+          "2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 9M25 2025E2026E",
+          "5% 10%",
+          "2024 2025",
+          "Jason Lu Sales Manager Tel: +84 28 3622 6868 Jason.lu@yuanta.com.vn",
+          "Phuc Pham Sales trader Tel: +84 28 3622 6868 phuc.pham@yuanta.com.vn"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 6,
+            "vector": true,
+            "output_images": 7
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 3,
+            "vector": true,
+            "output_images": 3
+          },
+          {
+            "page": 9,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          },
+          {
+            "page": 10,
+            "images": 3,
+            "vector": false,
+            "output_images": 3
+          },
+          {
+            "page": 11,
+            "images": 5,
+            "vector": false,
+            "output_images": 5
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 24,
+          "output": 24,
+          "matched": 24,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 33,
+          "output": 33,
+          "matched": 33,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 25,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 25,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "n8_sbv_circular_61_2024": {
+      "case": "n8_sbv_circular_61_2024",
+      "case_label": "State Bank of Vietnam (NHNN) regulatory document",
+      "doc_type": "sbv_document",
+      "license": null,
+      "title": "Thông tư 61/2024/TT-NHNN quy định về hoạt động bảo lãnh ngân hàng",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/61-nhnn.pdf",
+      "original_sha256": "00ca42fa9fe5f015c1544e8905d0bba6fea5269aa06c581d713f802400f600f5",
+      "output": {
+        "chars": 38890,
+        "lines": 567,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 27.68,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 8321,
+          "output_words": 8228,
+          "matched_words": 8151,
+          "word_accuracy_%": 97.96,
+          "word_precision_%": 99.06,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "d6i2",
+              1
+            ],
+            [
+              "Bdoimgldnhcam",
+              1
+            ],
+            [
+              "ddtt",
+              1
+            ],
+            [
+              "ilmglitm6tvoi",
+              1
+            ],
+            [
+              "b6ohinhl6nhthricvA",
+              1
+            ],
+            [
+              "viQcb6o",
+              1
+            ],
+            [
+              "r6nhsE",
+              1
+            ],
+            [
+              "thricng6nnienhd",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 37720,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 8,
+          "out_headings": 9,
+          "found": 3,
+          "level_correct": 2,
+          "level_accuracy_%": 25.0,
+          "found_%": 37.5,
+          "false_output_headings_proxy": 6,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "THONG TU Quy tlinh vd Uf, o linh ngin hirng"
+            },
+            {
+              "level": 2,
+              "text": "DII{H CHLIIIG"
+            },
+            {
+              "level": 2,
+              "text": "thdnl trongjuons lai (saugdy eqid; il A; ; til"
+            },
+            {
+              "level": 2,
+              "text": "Diiiu 5. Nhii'ng trulng hgp kh6ng duqc b6o lflnh, h4n ctr6 UAo lflnh vh thqrc hi"
+            },
+            {
+              "level": 2,
+              "text": "nghia vr, r ph6t hdnh thu bAo l6nh cho b6n mua tru6c thoi han giao, nh4n nhir th"
+            },
+            {
+              "level": 2,
+              "text": "Didu 20. Thli han hi6u luc cfra cam t6t Uao lflnh, th6a thufn cAp bio lflnh"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": ". Thdng ddc Ngdn hdng Nhd nudc ViQt Nam ban hdnh Thdng tu quy dinh",
+              "expected_level": 1,
+              "kind": "bold_large"
+            },
+            {
+              "text": "36: 6t /2024ITT-NHNN",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "9dn cilr Phdp tQnh Ngoqi h6t ngqy tj thdng 12 ndm 2005; Phdp t€nh s*a",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "15nh, d6ng thoi kh6ch hdng ctra b6n b6o lanl phai nhan ;qbit uro. ,err\"a, oa",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "Didu 17. Thim quydn kf th6a thu$n c6p bf,o linh, cam k6t Ueo tann",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [
+            {
+              "text": "36: 6t /2024ITT-NHNN Ha N|| ngdy J) thdng 12 ndm 2024",
+              "expected": 2,
+              "got": 1
+            }
+          ],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "36: 6t /2024ITT-NHNN Ha N|| ngdy J) thdng 12 ndm 2024"
+            },
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": ". Thdng ddc Ngdn hdng Nhd nudc ViQt Nam ban hdnh Thdng tu quy dinh"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "36: 6t /2024ITT-NHNN"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "9dn cilr Phdp tQnh Ngoqi h6t ngqy tj thdng 12 ndm 2005; Phdp t€nh s*a"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "numbered",
+              "text": "15nh, d6ng thoi kh6ch hdng ctra b6n b6o lanl phai nhan ;qbit uro. ,err\"a, oa"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Chuong II QUY DINH CU THE"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Didu 12. Bio lflnh Adi vtri kh6ch hirng li nguni kh6ng cu trf"
+            },
+            {
+              "page": 14,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Didu 17. Thim quydn kf th6a thu$n c6p bf,o linh, cam k6t Ueo tann"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 144,
+        "output_items": 129,
+        "matched": 98,
+        "missing": 46,
+        "extra": 31,
+        "level_correct": 65,
+        "level_accuracy_%": 66.33,
+        "missing_examples": [
+          {
+            "text": "T6 chfrc tin dung bao g6m: ngdn hang thuong m4i, ngdn hang hqp t6c",
+            "marker": "l.",
+            "page": 1
+          },
+          {
+            "text": "Bdo ldnh ddt ilmglitm6t hinh thric b6o r6nh ng6n hd,ng, theo d6 b6n b6o",
+            "marker": "2.",
+            "page": 2
+          },
+          {
+            "text": "xdc nhdn bdo ldnh ld mQt hinh thric b6o r6nh ng6n hdmg, theo d6 b6n",
+            "marker": "3.",
+            "page": 2
+          },
+          {
+            "text": "Ding bdo ldnh ld hinh thirc c6p tin dung hgp v6n, theo d6 c6 tir 02",
+            "marker": "l.",
+            "page": 2
+          },
+          {
+            "text": "B€n xdc nhQn bdo ldnh ld t6 chr?c tin dung, chi nh6nh ng6n hdng nu6c",
+            "marker": "10.",
+            "page": 3
+          },
+          {
+            "text": "Trong b6o ldnh ng6n hdng (tru bao lenh d6i img, x6c nhan bio ldnh),",
+            "marker": "a)",
+            "page": 3
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "x6c nh6n b6o l6nh cam k6t v6i b6n nhQn bio lenh v6 vilc b6o darn kha nang thuc hi6n nghia ",
+            "level": 1
+          },
+          {
+            "text": "15nh, d6ng thoi kh6ch hdng ctra b6n b6o lanl phai nhan; qbit uro., err\"a, oa",
+            "level": 1
+          },
+          {
+            "text": "b6n mua) vA viQc, d thy. hiQn nghia vu tdi chinh thay cho b6n duoc b6o lanh la",
+            "level": 1
+          },
+          {
+            "text": "d€n thdi han giao, nhQn nhd d cld cam krit nhrmg chri dAu-tu kh6ng bdn giao nhd 6 cho bcn ",
+            "level": 1
+          },
+          {
+            "text": "Ban bdo ldnh Id t6 chirc tin dung, chi nh6nh ngan hdng nu6c ngodi thgc hi.en b6o l6nh cho ",
+            "level": 1
+          },
+          {
+            "text": "Khdch hdng cfi, a t6 chfc tin dung, .chi nhrlnh ngan hdng nu6c ngodi (sau ddy gqi ld khach",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "c6 nhan vd t6 chric c6 li6n quan d6n nghidp vu b6o l6nh bao g6m c6",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Th6a thuin c6p bio ldnh, cam k6t b6o l6nh phii dugc lfp b5ng titing",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "T6 chirc tin dung, chi nh6nh ngdn hang nu6c ngoii dugc thoa thufn vdi",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Kh6ch hdng ld tti chric tin dgng, chi nh6nh ngdn hang nudc ngodi.",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "C6 dAy dt nlng lyc ph6p lu4t dAn sy, ndng luc hdnh vi din sr,r theo quy",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Nghia vU dugc b6o l6nh ld nghia vu tdi chinh hqp ph6p;",
+            "expected_level": 1,
+            "got_level": 2
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 15,
+        "ref_raster_unique": 15,
+        "ref_raster_meaningful_unique": 15,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 15,
+        "output_image_refs": 15,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 15
+        },
+        "output_meaningful_ge32": 15,
+        "raster_recovered_est": 15,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 2,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 3,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 5,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 6,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 7,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 8,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 9,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 10,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 11,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 12,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 13,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 14,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 15,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "j1_olmocr_bench_subset": {
+      "case": "j1_olmocr_bench_subset",
+      "case_label": "Public benchmark subset: olmOCR-bench",
+      "doc_type": "benchmark_subset",
+      "license": "ODC-BY-1.0",
+      "title": "olmOCR-bench subset: 5 table pages, 4 header/footer pages, 6 multi-column pages",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_url": "https://huggingface.co/datasets/allenai/olmOCR-bench",
+      "original_sha256": null,
+      "output": {
+        "chars": 38086,
+        "lines": 668,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 16.69,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 5281,
+          "output_words": 5801,
+          "matched_words": 5235,
+          "word_accuracy_%": 99.13,
+          "word_precision_%": 90.24,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "allen-paulsonengineering-computing",
+              8
+            ],
+            [
+              "computer-science",
+              2
+            ],
+            [
+              "THE",
+              1
+            ],
+            [
+              "PLAN",
+              1
+            ],
+            [
+              "DEFINITIONS",
+              1
+            ],
+            [
+              "civil-engineeringconstruction-management",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 34116,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 26,
+          "out_headings": 26,
+          "found": 24,
+          "level_correct": 24,
+          "level_accuracy_%": 92.31,
+          "found_%": 92.31,
+          "false_output_headings_proxy": 2,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Årsregnskab for moderselskabet Coloplast A/S for 2007/08"
+            },
+            {
+              "level": 2,
+              "text": "Principles"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Årsregnskab for",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "T H E P L A N Principles",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Årsregnskab for"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "The Planning Process—A Summary"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "T H E P L A N Principles"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Everyday Lives"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Multi-Year Plan"
+            },
+            {
+              "page": 7,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Self Determination"
+            },
+            {
+              "page": 7,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Quality Services and Supports"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Categories of Need"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Categories of Service"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Types of Service"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 22,
+        "output_items": 22,
+        "matched": 20,
+        "missing": 2,
+        "extra": 2,
+        "level_correct": 5,
+        "level_accuracy_%": 25.0,
+        "missing_examples": [
+          {
+            "text": "Computer Engineering B.S.Cp.E. (http://catalog.georgiasouthern.edu/",
+            "marker": "•",
+            "page": 10
+          },
+          {
+            "text": "Construction Engineering B.S.Con.E. (http://",
+            "marker": "•",
+            "page": 10
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "Computer Engineering B.S.Cp. E. (http://catalog.georgiasouthern.edu/ undergraduate/allen-p",
+            "level": 2
+          },
+          {
+            "text": "Construction Engineering B.S.Con. E. (http:// catalog.georgiasouthern.edu/undergraduate/al",
+            "level": 2
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "Restructuring the administration of the program to assure",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Shifting priorities for resource allocation from facility-based",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Creating mechanisms for individuals and families to control",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Pursuing regulatory reform.",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Unifying funding and eliminating categoricals within the",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Reinvesting savings from system reorganization into",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 7,
+        "output_tables": 8,
+        "output_tables_ge2cols": 8,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 7,
+        "columns_expected_total": 27,
+        "columns_matched": 27,
+        "columns_missing": 0,
+        "output_extra_tables": 1,
+        "ref_rows_total": 111,
+        "merged_cell_slots_proxy": 12,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 38,
+        "ref_column_counts": [
+          5,
+          4,
+          2,
+          3,
+          2,
+          2,
+          9
+        ],
+        "output_column_counts": [
+          5,
+          4,
+          2,
+          3,
+          2,
+          2,
+          9,
+          9
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 14,
+        "stray_examples": [
+          "ME 102, ME 300, ME 302, ME 309, ME 312, ME 336, ME 401, ME 407, ME 411, ME 475, ME 495A, ME 495B",
+          "Elective Energy Courses 1 12",
+          "-2.156 (-0.97)",
+          "-1.614 (-1.03)",
+          "0.515 (1.29)",
+          "0.386 (1.31)"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 15,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 66,
+          "output": 116,
+          "matched": 66,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 10,
+          "output": 10,
+          "matched": 10,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 276,
+          "output": 480,
+          "matched": 276,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 146,
+          "output": 248,
+          "matched": 146,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 494,
+          "output": 494,
+          "matched": 494,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 3,
+          "ref_cells": 27,
+          "output_table_numeric_tokens": 494,
+          "matched_cells": 19,
+          "recall_%": 70.37,
+          "missing_examples": [
+            "11827",
+            "6082",
+            "6660",
+            "19113",
+            "4140",
+            "4136",
+            "8357",
+            "12129"
+          ]
+        }
+      }
+    },
+    "j2_opendataloader_bench_subset": {
+      "case": "j2_opendataloader_bench_subset",
+      "case_label": "Public benchmark subset: OpenDataLoader Benchmark (200 PDFs)",
+      "doc_type": "benchmark_subset",
+      "license": "Apache-2.0",
+      "title": "OpenDataLoader Benchmark subset: 10 single-page PDFs",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source_url": "https://github.com/opendataloader-project/opendataloader-bench",
+      "original_sha256": null,
+      "output": {
+        "chars": 22696,
+        "lines": 125,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 7.79,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 3648,
+          "output_words": 3632,
+          "matched_words": 3624,
+          "word_accuracy_%": 99.34,
+          "word_precision_%": 99.78,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "Iranianborn",
+              1
+            ],
+            [
+              "PolishGerman",
+              1
+            ],
+            [
+              "Germanto-Polish",
+              1
+            ],
+            [
+              "highrise",
+              1
+            ],
+            [
+              "hardfought",
+              1
+            ],
+            [
+              "21-yearold",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 22863,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 11,
+          "out_headings": 2,
+          "found": 2,
+          "level_correct": 2,
+          "level_accuracy_%": 18.18,
+          "found_%": 18.18,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [
+            {
+              "text": "9 Overcoming Barriers to Filipino Women’s Political Representation",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "11 Overcoming Barriers to Filipino Women’s Political Representation",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg2—26 to 31 in; dark grayish brown (10YR 4/2) crushed, silty clay; common coa",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg3—31 to 35 in; grayish brown (10YR 5/2) crushed, silty clay; common fine pro",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg4—35 to 42 in; grayish brown (10YR 5/2) crushed, silty clay loam; common fin",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg5/E—42 to 54 in; dark grayish brown (10YR 4/2) exterior, silty clay loam; co",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg6/E—54 to 69 in; light brownish gray (10YR 6/2) exterior, silty clay loam; c",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "3Btg7/E—69 to 86 in; light brownish gray (10YR 6/2) exterior, silty clay loam; c",
+              "expected_level": 2,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "numbered",
+              "text": "8 Encinas Franco and Laguna"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Filipino Women in Electoral Politics"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "numbered",
+              "text": "9 Overcoming Barriers to Filipino Women’s Political Representation"
+            },
+            {
+              "page": 7,
+              "level": 2,
+              "kind": "numbered",
+              "text": "11 Overcoming Barriers to Filipino Women’s Political Representation"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg2—26 to 31 in; dark grayish brown (10YR 4/2) crushed, silty clay; common coarse promin"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg3—31 to 35 in; grayish brown (10YR 5/2) crushed, silty clay; common fine prominent dar"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg4—35 to 42 in; grayish brown (10YR 5/2) crushed, silty clay loam; common fine prominen"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg5/E—42 to 54 in; dark grayish brown (10YR 4/2) exterior, silty clay loam; common fine "
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg6/E—54 to 69 in; light brownish gray (10YR 6/2) exterior, silty clay loam; common coar"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "numbered",
+              "text": "3Btg7/E—69 to 86 in; light brownish gray (10YR 6/2) exterior, silty clay loam; common coar"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 2,
+        "output_items": 28,
+        "matched": 1,
+        "missing": 1,
+        "extra": 27,
+        "level_correct": 0,
+        "level_accuracy_%": 0.0,
+        "missing_examples": [
+          {
+            "text": "attributes this to the burgeoning student movement and activism, so",
+            "marker": "6)",
+            "page": 6
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "Republic Act No. 11313: Safe Spaces Act (April 17, 2019)",
+            "level": 1
+          },
+          {
+            "text": "Republic Act No. 11210: 105-Day Expanded Maternity Leave Law (March 11, 2019)",
+            "level": 1
+          },
+          {
+            "text": "Overcoming Barriers to Filipino Women’s Political Representation 11",
+            "level": 1
+          },
+          {
+            "text": "Republic Act No. 9501: Magna Carta for Micro, Small, and Medium Enterprises (May 23, 2008)",
+            "level": 1
+          },
+          {
+            "text": "Republic Act No. 9262: Anti-Violence Against Women and their Children Act of 2004 (March 8",
+            "level": 1
+          },
+          {
+            "text": "Republic Act No. 9208 (May 26, 2003), as amended by Republic Act No. 10364 (February 6, 20",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "The Lost Homeland",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@
     "a_legal": {
       "case": "a_legal",
       "case_label": "Legal/administrative text",
+      "doc_type": null,
+      "license": null,
       "title": "Thông tư số 35/2024/TT-BGTVT quy định về đào tạo, sát hạch, cấp giấy phép lái xe",
       "pages": [
         1,
@@ -34,7 +36,7 @@
         "lines": 433,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 26.87,
+        "seconds": 50.05,
         "error": null,
         "caption_images": false
       },
@@ -370,11 +372,68 @@
             "output_images": 0
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 383,
+          "output": 363,
+          "matched": 363,
+          "recall_%": 94.78,
+          "missing_examples": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 37,
+          "ref_cells": 335,
+          "output_table_numeric_tokens": 363,
+          "matched_cells": 335,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
       }
     },
     "b_thesis": {
       "case": "b_thesis",
       "case_label": "Thesis/graduation project",
+      "doc_type": null,
+      "license": null,
       "title": "Đồ án tốt nghiệp: Xây dựng hệ thống tự động hóa quy trình tải xuống và phân phối hóa đơn điện tử qua email cho người dân",
       "pages": [
         1,
@@ -400,7 +459,7 @@
         "lines": 334,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 21.11,
+        "seconds": 35.69,
         "error": null,
         "caption_images": false
       },
@@ -761,11 +820,59 @@
             "output_images": 0
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 29,
+          "output": 29,
+          "matched": 29,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 7,
+          "output": 7,
+          "matched": 7,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 7,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
       }
     },
     "c_paper": {
       "case": "c_paper",
       "case_label": "Two-column scientific paper",
+      "doc_type": null,
+      "license": null,
       "title": "Nghiên cứu ảnh hưởng của phân bố tải trọng nhiệt đến trường ứng suất và biến dạng vỏ trụ composite lớp trên cơ sở biến dạng trượt bậc cao kiểu quasi-3D",
       "pages": [
         1,
@@ -780,11 +887,11 @@
       "source_url": "https://jst-haui.vn/media/32/uffile-upload-no-title32248.pdf",
       "original_sha256": "dac1b24e1202c1f4302ad1b32bcec91571baa001ac0795cd9d4f26a1db72bcb9",
       "output": {
-        "chars": 24073,
-        "lines": 1178,
+        "chars": 24074,
+        "lines": 1180,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 25.2,
+        "seconds": 47.86,
         "error": null,
         "caption_images": false
       },
@@ -856,7 +963,7 @@
           "false_examples": [
             {
               "level": 1,
-              "text": "NGHIÊN CỨU ẢNH HƯỞNG CỦA PHÂN BỐ TẢI TRỌNG NHIỆT ĐẾN TRƯỜNG ỨNG SUẤT VÀ BIẾN DẠN"
+              "text": "NGHIÊN CỨU ẢNH HƯỞNG CỦA PHÂN BỐ TẢI TRỌNG NHIỆT"
             },
             {
               "level": 2,
@@ -1158,11 +1265,59 @@
             "output_images": 17
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 181,
+          "output": 181,
+          "matched": 181,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 14,
+          "output": 14,
+          "matched": 14,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 245,
+          "output": 245,
+          "matched": 245,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 6,
+          "ref_cells": 36,
+          "output_table_numeric_tokens": 245,
+          "matched_cells": 36,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
       }
     },
     "d_textbook": {
       "case": "d_textbook",
       "case_label": "Textbook/book",
+      "doc_type": null,
+      "license": null,
       "title": "Bài giảng Đại số tuyến tính (Bùi Xuân Diệu, Hà Nội 2009)",
       "pages": [
         1,
@@ -1188,7 +1343,7 @@
         "lines": 790,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 20.68,
+        "seconds": 40.64,
         "error": null,
         "caption_images": false
       },
@@ -1668,11 +1823,77 @@
             "output_images": 2
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 84,
+          "output": 84,
+          "matched": 84,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 259,
+          "output": 60,
+          "matched": 60,
+          "recall_%": 23.17,
+          "missing_examples": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "5"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 20,
+          "ref_cells": 140,
+          "output_table_numeric_tokens": 60,
+          "matched_cells": 60,
+          "recall_%": 42.86,
+          "missing_examples": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2"
+          ]
+        }
       }
     },
     "e_stats": {
       "case": "e_stats",
       "case_label": "Annual/statistical report",
+      "doc_type": null,
+      "license": null,
       "title": "Niên giám thống kê tóm tắt 2024 (Statistical summary book 2024)",
       "pages": [
         6,
@@ -1698,7 +1919,7 @@
         "lines": 396,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 18.69,
+        "seconds": 41.78,
         "error": null,
         "caption_images": false
       },
@@ -2065,11 +2286,75 @@
             "output_images": 1
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 207,
+          "output": 209,
+          "matched": 207,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 7,
+          "output": 9,
+          "matched": 5,
+          "recall_%": 71.43,
+          "missing_examples": [
+            "306Đồng",
+            "67Tỷ"
+          ]
+        },
+        "tables_numeric_tokens": {
+          "ref": 530,
+          "output": 545,
+          "matched": 527,
+          "recall_%": 99.43,
+          "missing_examples": [
+            "2)",
+            "2)",
+            "2)"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 33,
+          "ref_cells": 395,
+          "output_table_numeric_tokens": 545,
+          "matched_cells": 367,
+          "recall_%": 92.91,
+          "missing_examples": [
+            "35,246,76,1",
+            "36,024,216,7",
+            "23,960,33,8",
+            "22,662,36,1",
+            "46,645,03,9",
+            "56,721,110,6",
+            "62,87,26,3",
+            "73,773,673,674,5"
+          ]
+        }
       }
     },
     "f_scanned": {
       "case": "f_scanned",
       "case_label": "Scanned document (no text layer)",
+      "doc_type": null,
+      "license": null,
       "title": "Chế độ Tư pháp Việt Nam Cộng hòa (Bộ Tư pháp, 1967)",
       "pages": [
         20,
@@ -2095,7 +2380,7 @@
         "lines": 59,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 15.37,
+        "seconds": 32.4,
         "error": null,
         "caption_images": false
       },
@@ -2286,11 +2571,59 @@
             "output_images": 1
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
       }
     },
     "g_legacy_tcvn3": {
       "case": "g_legacy_tcvn3",
       "case_label": "Legacy-font/TCVN3 PDF",
+      "doc_type": null,
+      "license": null,
       "title": "Nghị định số 109/2004/NĐ-CP về đăng ký kinh doanh (bản TCVN3)",
       "pages": [
         1,
@@ -2316,7 +2649,7 @@
         "lines": 29,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 8.44,
+        "seconds": 15.42,
         "error": null,
         "caption_images": false
       },
@@ -2640,11 +2973,59 @@
             "output_images": 0
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
       }
     },
     "h_slides": {
       "case": "h_slides",
       "case_label": "Slides/lecture",
+      "doc_type": null,
+      "license": null,
       "title": "Bài giảng Phân tích Tài chính Doanh nghiệp (TS. Đỗ Huyền Trang)",
       "pages": [
         1,
@@ -2670,7 +3051,7 @@
         "lines": 227,
         "engine": "opendataloader",
         "processed_by": "opendataloader",
-        "seconds": 18.85,
+        "seconds": 24.14,
         "error": null,
         "caption_images": false
       },
@@ -3097,6 +3478,52 @@
             "output_images": 1
           }
         ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 3,
+          "output": 3,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 16,
+          "output": 16,
+          "matched": 16,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 16,
+          "output": 16,
+          "matched": 16,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 8,
+          "output": 8,
+          "matched": 8,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 8,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
       }
     }
   }
