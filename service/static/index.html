@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chuyển PDF sang Markdown</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>Chuyển PDF sang Markdown</h1>
+      <p class="sub">Tải lên một file PDF, nhận về Markdown có thể tải xuống.</p>
+      <div id="server" class="server checking">Máy chủ: đang kiểm tra kết nối...</div>
+    </header>
+
+    <section class="card">
+      <label for="file">File PDF</label>
+      <div class="row">
+        <input id="file" type="file" accept="application/pdf,.pdf">
+        <button id="run" type="button">Chuyển đổi</button>
+      </div>
+      <details class="keybox">
+        <summary>API key (nếu máy chủ yêu cầu)</summary>
+        <label for="apiKey">X-API-Key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Để trống nếu máy chủ mở">
+      </details>
+      <p class="hint">Giới hạn file và số trang do máy chủ quy định. Kết quả trả về gồm Markdown, metadata và ảnh trích xuất.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="resultCard" class="card hidden">
+      <div class="resultHead">
+        <div>
+          <strong>Kết quả</strong>
+          <div id="meta" class="meta"></div>
+        </div>
+        <button id="download" type="button" class="secondary">Tải xuống .md</button>
+      </div>
+      <pre id="out"></pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

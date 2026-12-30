@@ -1,0 +1,20 @@
+services:
+  converter:
+    build: .
+    image: pdf-parser-converter:latest
+    container_name: pdf-parser-converter
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      TEMP_DIR: /data/tmp
+      RESULTS_DIR: /data/results
+    volumes:
+      - converter_tmp:/data/tmp
+      - converter_results:/data/results
+    restart: unless-stopped
+
+volumes:
+  converter_tmp:
+  converter_results:

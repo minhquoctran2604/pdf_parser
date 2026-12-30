@@ -1,0 +1,8 @@
+# Minimal CPU requirements for the converter service (OpenDataLoader path only).
+# No torch, no marker-pdf, no Qwen weights.
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pillow>=10.0
+opendataloader-pdf>=2.7.0
+pymupdf>=1.24

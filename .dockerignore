@@ -1,0 +1,12 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.cache
+.env
+.git
+.gitignore
+*.pdf
+data
+tests
+web_ui.py
