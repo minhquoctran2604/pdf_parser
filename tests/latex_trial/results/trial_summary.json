@@ -1,0 +1,278 @@
+{
+  "normalization": "no whitespace/$, \\dfrac/\\tfrac->\\frac, drop \\left \\right \\! \\, \\; \\quad \\qquad \\displaystyle \\textstyle \\limits",
+  "katex": "KaTeX 0.19.6 via node katex.renderToString(throwOnError:true) on RAW output",
+  "models": {
+    "ppformulanet": {
+      "load_time_s": 1.721,
+      "rss_after_load_mb": 480.9,
+      "rss_peak_mb": 480.9,
+      "n": 24,
+      "mean_time_s": 0.248,
+      "median_time_s": 0.236,
+      "min_time_s": 0.164,
+      "max_time_s": 0.418,
+      "mean_ned": 0.23,
+      "median_ned": 0.1789,
+      "exact_after_norm": 4,
+      "katex_valid": 21,
+      "katex_total": 24,
+      "katex_valid_pct": 87.5,
+      "per_kind": {
+        "display": {
+          "n": 16,
+          "mean_ned": 0.2745,
+          "mean_time_s": 0.272,
+          "katex_valid": 13
+        },
+        "inline": {
+          "n": 8,
+          "mean_ned": 0.1409,
+          "mean_time_s": 0.201,
+          "katex_valid": 8
+        }
+      },
+      "worst3": [
+        {
+          "id": "h_matrix_2x2",
+          "ned": 0.6972,
+          "gt": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax+by \\\\ cx+dy \\end{pmatrix}",
+          "output": "\\left[\\begin{matrix}{a}\\\\ {c}\\\\ \\end{matrix}\\right]",
+          "katex_valid": true,
+          "katex_error": null
+        },
+        {
+          "id": "h_matrix_3x3",
+          "ned": 0.5072,
+          "gt": "\\det \\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10 \\end{vmatrix} = -3",
+          "output": "\\operatorname*{d e t}\\left[\\begin{matrix}{12}}\\\\ {45}}\\\\ {7810}\\\\ \\end{matrix}\\right]",
+          "katex_valid": false,
+          "katex_error": "KaTeX parse error: Expected & or \\\\ or \\cr or \\end at position 46: …gin{matrix}{12}}̲\\\\ {45}}\\\\ {781…"
+        },
+        {
+          "id": "h_system_3",
+          "ned": 0.4483,
+          "gt": "\\begin{aligned} y &= mx + c \\\\ x^2 + y^2 &= r^2 \\end{aligned}",
+          "output": "\\begin{array}{r}{y=m x+c}\\\\ {x^{2}+y^{2}=r^{2}}\\\\ \\end{array}",
+          "katex_valid": true,
+          "katex_error": null
+        }
+      ],
+      "literal_crops": [
+        {
+          "id": "case_h_01",
+          "ned": 0.45,
+          "katex_valid": true,
+          "output": "a x^{\\wedge}2+b x+c=0;"
+        },
+        {
+          "id": "case_h_02",
+          "ned": 0.6818,
+          "katex_valid": true,
+          "output": "i S=\\backslash p i r^{\\ }/S"
+        },
+        {
+          "id": "case_h_03",
+          "ned": 0.8276,
+          "katex_valid": false,
+          "output": "\\mathsf{i}\\mathsf{N r a c}\\left\\{{a}\\right\\}\\left\\{{b}\\right\\}+\\mathsf{N}\\mathsf{u u}_{\\Gamma}\\{\\ 1\\}\\mathsf^{\\ }\\left\\{{a}\\right\\}\\mathsf{x}\\ \\ {}\\mathsf{i}\\mathsf{x}_{\\Gamma}\\mathsf{i}"
+        },
+        {
+          "id": "case_h_04",
+          "ned": 0.64,
+          "katex_valid": false,
+          "output": "\\mathsf{A A=\\backslash b e g i n\\left\\{p m p a r r i x\\right\\}1\\&2\\backslash3\\&4\\backslash\\mathsf{e}n\\mathsf{d\\{p m a t r i x\\}\\}}"
+        }
+      ]
+    },
+    "pix2text_mfr": {
+      "load_time_s": 0.774,
+      "rss_after_load_mb": 302.0,
+      "rss_peak_mb": 336.7,
+      "n": 24,
+      "mean_time_s": 1.196,
+      "median_time_s": 1.155,
+      "min_time_s": 0.468,
+      "max_time_s": 2.691,
+      "mean_ned": 0.3034,
+      "median_ned": 0.3384,
+      "exact_after_norm": 5,
+      "katex_valid": 24,
+      "katex_total": 24,
+      "katex_valid_pct": 100.0,
+      "per_kind": {
+        "display": {
+          "n": 16,
+          "mean_ned": 0.3494,
+          "mean_time_s": 1.456,
+          "katex_valid": 16
+        },
+        "inline": {
+          "n": 8,
+          "mean_ned": 0.2113,
+          "mean_time_s": 0.677,
+          "katex_valid": 8
+        }
+      },
+      "worst3": [
+        {
+          "id": "case_h_04",
+          "ned": 0.7179,
+          "gt": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+          "output": "A = \\left[ \\! \\! \\begin{array} { c } { 1 } \\\\ { 3 } \\\\ \\end{array} \\! \\! \\begin{array} { c } { 2 } \\\\ { 4 } \\\\ \\end{array} \\! \\! \\right]",
+          "katex_valid": true,
+          "katex_error": null
+        },
+        {
+          "id": "h_matrix_2x2",
+          "ned": 0.6606,
+          "gt": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax+by \\\\ cx+dy \\end{pmatrix}",
+          "output": "\\left[ \\begin{matrix} { a } & { b } \\\\ { c } & { d } \\\\ \\end{matrix} \\right]",
+          "katex_valid": true,
+          "katex_error": null
+        },
+        {
+          "id": "case_h_03",
+          "ned": 0.5789,
+          "gt": "\\frac{a}{b} + \\sum_{i=1}^{n} x_i",
+          "output": "\\frac { a } { b } + \\underset { i \\mathop = 1 } { \\overset { n } { \\sum } } x _ { i }",
+          "katex_valid": true,
+          "katex_error": null
+        }
+      ],
+      "literal_crops": [
+        {
+          "id": "case_h_01",
+          "ned": 0.7561,
+          "katex_valid": true,
+          "output": "\\mathsf { a x \\, \\widehat { \\phantom { 1 } } 2 + b x + c = 0 ; }"
+        },
+        {
+          "id": "case_h_02",
+          "ned": 0.9241,
+          "katex_valid": false,
+          "output": "\\mathrm { \\boldmath ~ { \\Gamma } ~ } = \\mathrm { \\boldmath ~ { \\ p i } ~ { \\bf r } \\, { \\bf \\frown } \\, { \\bf 2 s } ~ }"
+        },
+        {
+          "id": "case_h_03",
+          "ned": 0.6667,
+          "katex_valid": true,
+          "output": "\\mathsf { \\xi \\in { a c } \\{ a \\} \\{ b \\} + \\Delta \\mathrm { s u m } _ { i = 1 } \\} \\frown \\{ n \\} \\ x _ { \\perp } i \\xi }"
+        },
+        {
+          "id": "case_h_04",
+          "ned": 0.704,
+          "katex_valid": true,
+          "output": "\\S A = \\mathrm { \\sf ~ i b e g i n } \\{ \\mathrm { p m a t r i x } \\} \\mathrm { \\sf ~ 1 } \\mathrm { \\sf ~ \\& ~ 2 \\in ~ } 3 \\mathrm { \\sf ~ \\& ~ 4 \\sf ~ e n d } \\{ \\mathrm { p m a t r i x } \\} \\S"
+        }
+      ]
+    }
+  },
+  "pix2text_mfd": {
+    "rss_after_load_mb": 307.9,
+    "rss_peak_mb": 635.0,
+    "load_time_s": 0.612,
+    "targets": [
+      {
+        "image": "page_case_h.png",
+        "kind": "page",
+        "expected": 5,
+        "detected": 13,
+        "time_s": 1.176,
+        "image_size": [
+          1022,
+          994
+        ]
+      },
+      {
+        "image": "sentence_case_h_01.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 2,
+        "time_s": 0.067,
+        "image_size": [
+          942,
+          81
+        ]
+      },
+      {
+        "image": "sentence_case_h_02.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 3,
+        "time_s": 0.068,
+        "image_size": [
+          874,
+          81
+        ]
+      },
+      {
+        "image": "sentence_h_inline_frac.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 4,
+        "time_s": 0.066,
+        "image_size": [
+          888,
+          85
+        ]
+      },
+      {
+        "image": "sentence_h_inline_greek.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 2,
+        "time_s": 0.07,
+        "image_size": [
+          823,
+          78
+        ]
+      },
+      {
+        "image": "sentence_h_inline_pow.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 3,
+        "time_s": 0.07,
+        "image_size": [
+          1236,
+          81
+        ]
+      },
+      {
+        "image": "sentence_h_inline_sqrt.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 2,
+        "time_s": 0.071,
+        "image_size": [
+          1115,
+          97
+        ]
+      },
+      {
+        "image": "sentence_h_inline_sub.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 3,
+        "time_s": 0.041,
+        "image_size": [
+          1662,
+          82
+        ]
+      },
+      {
+        "image": "sentence_h_inline_sum.png",
+        "kind": "sentence",
+        "expected": 1,
+        "detected": 2,
+        "time_s": 0.114,
+        "image_size": [
+          1512,
+          141
+        ]
+      }
+    ],
+    "mean_time_s": 0.194,
+    "note": "boxes decoded with a standalone YOLO-style decoder (strides 8/16/32, score=max(class rows), NMS IoU 0.4); duplicates remain because pix2text's own postprocess (cnstd/cnocr) could not be imported here"
+  }
+}

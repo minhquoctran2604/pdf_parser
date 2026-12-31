@@ -1,0 +1,142 @@
+[
+  {
+    "tex": "a x^{2}+b x+c=0",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "S=\\pi r^{2}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\frac{a}{b}+\\sum_{i=1}^{n}x_{i}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "A=\\left[\\begin{matrix}{12}\\\\ {34}\\\\ \\end{matrix}\\right]",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}}=\\frac{a f+b e}{d f}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\frac{\\frac{x^{2}-1}{x+1}}{\\frac{x+2}{x-4}}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^{k}=(a+b)^{n}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\sum_{j=1}^{\\infty}\\frac{1}{j^{2}}=\\frac{\\pi^{2}}{6}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "{int\\textstyle\\int_{0}^{\\infty}}e^{-x^{2}}d x={\\frac{\\sqrt{\\pi}}{2}}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "{\\int\\display\\_limits a a}^{b}f(x)d x=F(b)-F(a)",
+    "valid": false,
+    "error": "KaTeX parse error: Undefined control sequence: \\display at position 6: {\\int\\̲d̲i̲s̲p̲l̲a̲y̲\\_limits a a}^{…"
+  },
+  {
+    "tex": "\\sum_{n=1}^{N}{\\int\\frac{1}{}}{}^{11}x^{n}d x={sum sum{{_{n}=1}^{N}}}{}frac1{n+1}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\left[\\begin{matrix}{a}\\\\ {c}\\\\ \\end{matrix}\\right]",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\operatorname*{d e t}\\left[\\begin{matrix}{12}}\\\\ {45}}\\\\ {7810}\\\\ \\end{matrix}\\right]",
+    "valid": false,
+    "error": "KaTeX parse error: Expected & or \\\\ or \\cr or \\end at position 46: …gin{matrix}{12}}̲\\\\ {45}}\\\\ {781…"
+  },
+  {
+    "tex": "\\sum_{i=1}^{m}\\left[a begin{}a_{i}b_{i}}\\\\ {c_{i}d_{i}}\\\\ \\end{array}\\right]",
+    "valid": false,
+    "error": "KaTeX parse error: Expected '\\right', got '}' at position 40: …gin{}a_{i}b_{i}}̲\\\\ {c_{i}d_{i}}…"
+  },
+  {
+    "tex": "\\left\\{\\begin{matrix}{2x+3y=7}\\\\ {x-y=1}\\\\ \\end{matrix}\\right.",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\left\\{\\begin{cases}{X_{1}+X_{2}+X_{3}=6}\\\\ {2x_{1}-X_{2}+X_{3}=3}\\\\ {X_{1}+2X_{2}-X_{3}=2}\\\\ \\end{cases}\\right.",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\begin{array}{r}{y=m x+c}\\\\ {x^{2}+y^{2}=r^{2}}\\\\ \\end{array}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\frac{a+b}{2}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "x^{2}+y^{2}=r^{2}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\sum_{j=1}^{n}j=\\frac{n(n+1)!{}}{2}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\sqrt{a^{2}+b^{2}}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\alpha+\\beta\\leq\\gamma",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\ _{t b}=\\textstyle\\frac{s}{t}",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "a x^{\\wedge}2+b x+c=0;",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "i S=\\backslash p i r^{\\ }/S",
+    "valid": true,
+    "error": null
+  },
+  {
+    "tex": "\\mathsf{i}\\mathsf{N r a c}\\left\\{{a}\\right\\}\\left\\{{b}\\right\\}+\\mathsf{N}\\mathsf{u u}_{\\Gamma}\\{\\ 1\\}\\mathsf^{\\ }\\left\\{{a}\\right\\}\\mathsf{x}\\ \\ {}\\mathsf{i}\\mathsf{x}_{\\Gamma}\\mathsf{i}",
+    "valid": false,
+    "error": "KaTeX parse error: Expected group after '^' at position 109: …}\\{\\ 1\\}\\mathsf^̲{\\ }\\left\\{{a}\\…"
+  },
+  {
+    "tex": "\\mathsf{A A=\\backslash b e g i n\\left\\{p m p a r r i x\\right\\}1\\&2\\backslash3\\&4\\backslash\\mathsf{e}n\\mathsf{d\\{p m a t r i x\\}\\}}",
+    "valid": false,
+    "error": "KaTeX parse error: Unexpected end of input in a macro argument, expected '}' at end of input: … a t r i x\\}\\}}"
+  }
+]

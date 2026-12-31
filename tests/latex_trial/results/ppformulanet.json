@@ -1,0 +1,562 @@
+{
+  "model": "ppformulanet",
+  "models_dir": "/workspace/chats/5ee07f27e372246c2450d034/latex_models",
+  "threads": 2,
+  "onnxruntime": "1.32.0",
+  "items": [
+    {
+      "id": "case_h_01",
+      "kind": "inline",
+      "source": "case_h_latex",
+      "latex_gt": "ax^2 + bx + c = 0",
+      "image": "images_typeset/case_h_01.png",
+      "output": "a x^{2}+b x+c=0",
+      "time_s": 0.205,
+      "time_all_s": [
+        0.245,
+        0.205,
+        0.181
+      ],
+      "error": null,
+      "normalized_gt": "ax^2+bx+c=0",
+      "normalized_output": "ax^{2}+bx+c=0",
+      "ned": 0.1538,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "case_h_02",
+      "kind": "inline",
+      "source": "case_h_latex",
+      "latex_gt": "S = \\pi r^2",
+      "image": "images_typeset/case_h_02.png",
+      "output": "S=\\pi r^{2}",
+      "time_s": 0.177,
+      "time_all_s": [
+        0.181,
+        0.175,
+        0.177
+      ],
+      "error": null,
+      "normalized_gt": "S=\\pir^2",
+      "normalized_output": "S=\\pir^{2}",
+      "ned": 0.2,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "case_h_03",
+      "kind": "display",
+      "source": "case_h_latex",
+      "latex_gt": "\\frac{a}{b} + \\sum_{i=1}^{n} x_i",
+      "image": "images_typeset/case_h_03.png",
+      "output": "\\frac{a}{b}+\\sum_{i=1}^{n}x_{i}",
+      "time_s": 0.205,
+      "time_all_s": [
+        0.205,
+        0.204,
+        0.208
+      ],
+      "error": null,
+      "normalized_gt": "\\frac{a}{b}+\\sum_{i=1}^{n}x_i",
+      "normalized_output": "\\frac{a}{b}+\\sum_{i=1}^{n}x_{i}",
+      "ned": 0.0645,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "case_h_04",
+      "kind": "display",
+      "source": "case_h_latex",
+      "latex_gt": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+      "image": "images_typeset/case_h_04.png",
+      "output": "A=\\left[\\begin{matrix}{12}\\\\ {34}\\\\ \\end{matrix}\\right]",
+      "time_s": 0.225,
+      "time_all_s": [
+        0.225,
+        0.233,
+        0.222
+      ],
+      "error": null,
+      "normalized_gt": "A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
+      "normalized_output": "A=[\\begin{matrix}{12}\\\\{34}\\\\\\end{matrix}]",
+      "ned": 0.2857,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_nested_frac_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+      "image": "images_typeset/h_nested_frac_1.png",
+      "output": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+      "time_s": 0.235,
+      "time_all_s": [
+        0.22,
+        0.243,
+        0.235
+      ],
+      "error": null,
+      "normalized_gt": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+      "normalized_output": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+      "ned": 0.0,
+      "exact_after_norm": true,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_nested_frac_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}} = \\frac{af+be}{df}",
+      "image": "images_typeset/h_nested_frac_2.png",
+      "output": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}}=\\frac{a f+b e}{d f}",
+      "time_s": 0.292,
+      "time_all_s": [
+        0.247,
+        0.292,
+        0.313
+      ],
+      "error": null,
+      "normalized_gt": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}}=\\frac{af+be}{df}",
+      "normalized_output": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}}=\\frac{af+be}{df}",
+      "ned": 0.0,
+      "exact_after_norm": true,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_nested_frac_3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{\\frac{x^2-1}{x+1}}{\\frac{x-2}{x^2-4}}",
+      "image": "images_typeset/h_nested_frac_3.png",
+      "output": "\\frac{\\frac{x^{2}-1}{x+1}}{\\frac{x+2}{x-4}}",
+      "time_s": 0.237,
+      "time_all_s": [
+        0.31,
+        0.237,
+        0.234
+      ],
+      "error": null,
+      "normalized_gt": "\\frac{\\frac{x^2-1}{x+1}}{\\frac{x-2}{x^2-4}}",
+      "normalized_output": "\\frac{\\frac{x^{2}-1}{x+1}}{\\frac{x+2}{x-4}}",
+      "ned": 0.1163,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_sum_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k = (a+b)^n",
+      "image": "images_typeset/h_sum_1.png",
+      "output": "\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^{k}=(a+b)^{n}",
+      "time_s": 0.287,
+      "time_all_s": [
+        0.287,
+        0.316,
+        0.286
+      ],
+      "error": null,
+      "normalized_gt": "\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^k=(a+b)^n",
+      "normalized_output": "\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^{k}=(a+b)^{n}",
+      "ned": 0.0833,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_sum_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{\\infty} \\frac{1}{i^2} = \\frac{\\pi^2}{6}",
+      "image": "images_typeset/h_sum_2.png",
+      "output": "\\sum_{j=1}^{\\infty}\\frac{1}{j^{2}}=\\frac{\\pi^{2}}{6}",
+      "time_s": 0.296,
+      "time_all_s": [
+        0.257,
+        0.31,
+        0.296
+      ],
+      "error": null,
+      "normalized_gt": "\\sum_{i=1}^{\\infty}\\frac{1}{i^2}=\\frac{\\pi^2}{6}",
+      "normalized_output": "\\sum_{j=1}^{\\infty}\\frac{1}{j^{2}}=\\frac{\\pi^{2}}{6}",
+      "ned": 0.1154,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_integral_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\int_{0}^{\\infty} e^{-x^2} \\, dx = \\frac{\\sqrt{\\pi}}{2}",
+      "image": "images_typeset/h_integral_1.png",
+      "output": "{int\\textstyle\\int_{0}^{\\infty}}e^{-x^{2}}d x={\\frac{\\sqrt{\\pi}}{2}}",
+      "time_s": 0.295,
+      "time_all_s": [
+        0.295,
+        0.364,
+        0.277
+      ],
+      "error": null,
+      "normalized_gt": "\\int_{0}^{\\infty}e^{-x^2}dx=\\frac{\\sqrt{\\pi}}{2}",
+      "normalized_output": "{int\\int_{0}^{\\infty}}e^{-x^{2}}dx={\\frac{\\sqrt{\\pi}}{2}}",
+      "ned": 0.1579,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_integral_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\int_{a}^{b} f(x) \\, dx = F(b) - F(a)",
+      "image": "images_typeset/h_integral_2.png",
+      "output": "{\\int\\display\\_limits a a}^{b}f(x)d x=F(b)-F(a)",
+      "time_s": 0.215,
+      "time_all_s": [
+        0.281,
+        0.208,
+        0.215
+      ],
+      "error": null,
+      "normalized_gt": "\\int_{a}^{b}f(x)dx=F(b)-F(a)",
+      "normalized_output": "{\\int\\display\\_limitsaa}^{b}f(x)dx=F(b)-F(a)",
+      "ned": 0.3864,
+      "exact_after_norm": false,
+      "katex_valid": false,
+      "katex_error": "KaTeX parse error: Undefined control sequence: \\display at position 6: {\\int\\̲d̲i̲s̲p̲l̲a̲y̲\\_limits a a}^{…"
+    },
+    {
+      "id": "h_sum_integral",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{n=1}^{N} \\int_{0}^{1} x^{n} \\, dx = \\sum_{n=1}^{N} \\frac{1}{n+1}",
+      "image": "images_typeset/h_sum_integral.png",
+      "output": "\\sum_{n=1}^{N}{\\int\\frac{1}{}}{}^{11}x^{n}d x={sum sum{{_{n}=1}^{N}}}{}frac1{n+1}",
+      "time_s": 0.36,
+      "time_all_s": [
+        0.365,
+        0.36,
+        0.334
+      ],
+      "error": null,
+      "normalized_gt": "\\sum_{n=1}^{N}\\int_{0}^{1}x^{n}dx=\\sum_{n=1}^{N}\\frac{1}{n+1}",
+      "normalized_output": "\\sum_{n=1}^{N}{\\int\\frac{1}{}}{}^{11}x^{n}dx={sumsum{{_{n}=1}^{N}}}{}frac1{n+1}",
+      "ned": 0.3291,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_matrix_2x2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax+by \\\\ cx+dy \\end{pmatrix}",
+      "image": "images_typeset/h_matrix_2x2.png",
+      "output": "\\left[\\begin{matrix}{a}\\\\ {c}\\\\ \\end{matrix}\\right]",
+      "time_s": 0.196,
+      "time_all_s": [
+        0.184,
+        0.22,
+        0.196
+      ],
+      "error": null,
+      "normalized_gt": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}ax+by\\\\cx+dy\\end{pmatrix}",
+      "normalized_output": "[\\begin{matrix}{a}\\\\{c}\\\\\\end{matrix}]",
+      "ned": 0.6972,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_matrix_3x3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\det \\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10 \\end{vmatrix} = -3",
+      "image": "images_typeset/h_matrix_3x3.png",
+      "output": "\\operatorname*{d e t}\\left[\\begin{matrix}{12}}\\\\ {45}}\\\\ {7810}\\\\ \\end{matrix}\\right]",
+      "time_s": 0.28,
+      "time_all_s": [
+        0.28,
+        0.28,
+        0.298
+      ],
+      "error": null,
+      "normalized_gt": "\\det\\begin{vmatrix}1&2&3\\\\4&5&6\\\\7&8&10\\end{vmatrix}=-3",
+      "normalized_output": "\\operatorname*{det}[\\begin{matrix}{12}}\\\\{45}}\\\\{7810}\\\\\\end{matrix}]",
+      "ned": 0.5072,
+      "exact_after_norm": false,
+      "katex_valid": false,
+      "katex_error": "KaTeX parse error: Expected & or \\\\ or \\cr or \\end at position 46: …gin{matrix}{12}}̲\\\\ {45}}\\\\ {781…"
+    },
+    {
+      "id": "h_matrix_sum",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{m} \\begin{bmatrix} a_i & b_i \\\\ c_i & d_i \\end{bmatrix}",
+      "image": "images_typeset/h_matrix_sum.png",
+      "output": "\\sum_{i=1}^{m}\\left[a begin{}a_{i}b_{i}}\\\\ {c_{i}d_{i}}\\\\ \\end{array}\\right]",
+      "time_s": 0.301,
+      "time_all_s": [
+        0.315,
+        0.292,
+        0.301
+      ],
+      "error": null,
+      "normalized_gt": "\\sum_{i=1}^{m}\\begin{bmatrix}a_i&b_i\\\\c_i&d_i\\end{bmatrix}",
+      "normalized_output": "\\sum_{i=1}^{m}[abegin{}a_{i}b_{i}}\\\\{c_{i}d_{i}}\\\\\\end{array}]",
+      "ned": 0.4355,
+      "exact_after_norm": false,
+      "katex_valid": false,
+      "katex_error": "KaTeX parse error: Expected '\\right', got '}' at position 40: …gin{}a_{i}b_{i}}̲\\\\ {c_{i}d_{i}}…"
+    },
+    {
+      "id": "h_system_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{cases} 2x + 3y = 7 \\\\ x - y = 1 \\end{cases}",
+      "image": "images_typeset/h_system_1.png",
+      "output": "\\left\\{\\begin{matrix}{2x+3y=7}\\\\ {x-y=1}\\\\ \\end{matrix}\\right.",
+      "time_s": 0.258,
+      "time_all_s": [
+        0.262,
+        0.258,
+        0.255
+      ],
+      "error": null,
+      "normalized_gt": "\\begin{cases}2x+3y=7\\\\x-y=1\\end{cases}",
+      "normalized_output": "\\{\\begin{matrix}{2x+3y=7}\\\\{x-y=1}\\\\\\end{matrix}.",
+      "ned": 0.3878,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_system_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{cases} x_1 + x_2 + x_3 = 6 \\\\ 2x_1 - x_2 + x_3 = 3 \\\\ x_1 + 2x_2 - x_3 = 2 \\end{cases}",
+      "image": "images_typeset/h_system_2.png",
+      "output": "\\left\\{\\begin{cases}{X_{1}+X_{2}+X_{3}=6}\\\\ {2x_{1}-X_{2}+X_{3}=3}\\\\ {X_{1}+2X_{2}-X_{3}=2}\\\\ \\end{cases}\\right.",
+      "time_s": 0.418,
+      "time_all_s": [
+        0.431,
+        0.418,
+        0.398
+      ],
+      "error": null,
+      "normalized_gt": "\\begin{cases}x_1+x_2+x_3=6\\\\2x_1-x_2+x_3=3\\\\x_1+2x_2-x_3=2\\end{cases}",
+      "normalized_output": "\\{\\begin{cases}{X_{1}+X_{2}+X_{3}=6}\\\\{2x_{1}-X_{2}+X_{3}=3}\\\\{X_{1}+2X_{2}-X_{3}=2}\\\\\\end{cases}.",
+      "ned": 0.3776,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_system_3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{aligned} y &= mx + c \\\\ x^2 + y^2 &= r^2 \\end{aligned}",
+      "image": "images_typeset/h_system_3.png",
+      "output": "\\begin{array}{r}{y=m x+c}\\\\ {x^{2}+y^{2}=r^{2}}\\\\ \\end{array}",
+      "time_s": 0.256,
+      "time_all_s": [
+        0.261,
+        0.256,
+        0.256
+      ],
+      "error": null,
+      "normalized_gt": "\\begin{aligned}y&=mx+c\\\\x^2+y^2&=r^2\\end{aligned}",
+      "normalized_output": "\\begin{array}{r}{y=mx+c}\\\\{x^{2}+y^{2}=r^{2}}\\\\\\end{array}",
+      "ned": 0.4483,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_frac",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{a+b}{2}",
+      "image": "images_typeset/h_inline_frac.png",
+      "output": "\\frac{a+b}{2}",
+      "time_s": 0.164,
+      "time_all_s": [
+        0.199,
+        0.164,
+        0.156
+      ],
+      "error": null,
+      "normalized_gt": "\\frac{a+b}{2}",
+      "normalized_output": "\\frac{a+b}{2}",
+      "ned": 0.0,
+      "exact_after_norm": true,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_pow",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "x^2 + y^2 = r^2",
+      "image": "images_typeset/h_inline_pow.png",
+      "output": "x^{2}+y^{2}=r^{2}",
+      "time_s": 0.22,
+      "time_all_s": [
+        0.192,
+        0.251,
+        0.22
+      ],
+      "error": null,
+      "normalized_gt": "x^2+y^2=r^2",
+      "normalized_output": "x^{2}+y^{2}=r^{2}",
+      "ned": 0.3529,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_sum",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}",
+      "image": "images_typeset/h_inline_sum.png",
+      "output": "\\sum_{j=1}^{n}j=\\frac{n(n+1)!{}}{2}",
+      "time_s": 0.256,
+      "time_all_s": [
+        0.256,
+        0.297,
+        0.248
+      ],
+      "error": null,
+      "normalized_gt": "\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}",
+      "normalized_output": "\\sum_{j=1}^{n}j=\\frac{n(n+1)!{}}{2}",
+      "ned": 0.1429,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_sqrt",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\sqrt{a^2 + b^2}",
+      "image": "images_typeset/h_inline_sqrt.png",
+      "output": "\\sqrt{a^{2}+b^{2}}",
+      "time_s": 0.189,
+      "time_all_s": [
+        0.189,
+        0.235,
+        0.18
+      ],
+      "error": null,
+      "normalized_gt": "\\sqrt{a^2+b^2}",
+      "normalized_output": "\\sqrt{a^{2}+b^{2}}",
+      "ned": 0.2222,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_greek",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\alpha + \\beta \\leq \\gamma",
+      "image": "images_typeset/h_inline_greek.png",
+      "output": "\\alpha+\\beta\\leq\\gamma",
+      "time_s": 0.172,
+      "time_all_s": [
+        0.161,
+        0.216,
+        0.172
+      ],
+      "error": null,
+      "normalized_gt": "\\alpha+\\beta\\leq\\gamma",
+      "normalized_output": "\\alpha+\\beta\\leq\\gamma",
+      "ned": 0.0,
+      "exact_after_norm": true,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "h_inline_sub",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "v_{tb} = \\frac{s}{t}",
+      "image": "images_typeset/h_inline_sub.png",
+      "output": "\\ _{t b}=\\textstyle\\frac{s}{t}",
+      "time_s": 0.224,
+      "time_all_s": [
+        0.224,
+        0.208,
+        0.237
+      ],
+      "error": null,
+      "normalized_gt": "v_{tb}=\\frac{s}{t}",
+      "normalized_output": "\\_{tb}=\\frac{s}{t}",
+      "ned": 0.0556,
+      "exact_after_norm": false,
+      "katex_valid": true,
+      "katex_error": null
+    }
+  ],
+  "detection": [],
+  "load_time_s": 1.721,
+  "rss_after_load_mb": 480.9,
+  "literal_crops": [
+    {
+      "id": "case_h_01",
+      "latex_gt": "ax^2 + bx + c = 0",
+      "image": "images/case_h_01_inline.png",
+      "output": "a x^{\\wedge}2+b x+c=0;",
+      "time_s": 0.208,
+      "error": null,
+      "ned": 0.45,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "case_h_02",
+      "latex_gt": "S = \\pi r^2",
+      "image": "images/case_h_02_inline.png",
+      "output": "i S=\\backslash p i r^{\\ }/S",
+      "time_s": 0.196,
+      "error": null,
+      "ned": 0.6818,
+      "katex_valid": true,
+      "katex_error": null
+    },
+    {
+      "id": "case_h_03",
+      "latex_gt": "\\frac{a}{b} + \\sum_{i=1}^{n} x_i",
+      "image": "images/case_h_03_display.png",
+      "output": "\\mathsf{i}\\mathsf{N r a c}\\left\\{{a}\\right\\}\\left\\{{b}\\right\\}+\\mathsf{N}\\mathsf{u u}_{\\Gamma}\\{\\ 1\\}\\mathsf^{\\ }\\left\\{{a}\\right\\}\\mathsf{x}\\ \\ {}\\mathsf{i}\\mathsf{x}_{\\Gamma}\\mathsf{i}",
+      "time_s": 0.416,
+      "error": null,
+      "ned": 0.8276,
+      "katex_valid": false,
+      "katex_error": "KaTeX parse error: Expected group after '^' at position 109: …}\\{\\ 1\\}\\mathsf^̲{\\ }\\left\\{{a}\\…"
+    },
+    {
+      "id": "case_h_04",
+      "latex_gt": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+      "image": "images/case_h_04_display.png",
+      "output": "\\mathsf{A A=\\backslash b e g i n\\left\\{p m p a r r i x\\right\\}1\\&2\\backslash3\\&4\\backslash\\mathsf{e}n\\mathsf{d\\{p m a t r i x\\}\\}}",
+      "time_s": 0.419,
+      "error": null,
+      "ned": 0.64,
+      "katex_valid": false,
+      "katex_error": "KaTeX parse error: Unexpected end of input in a macro argument, expected '}' at end of input: … a t r i x\\}\\}}"
+    }
+  ],
+  "rss_peak_mb": 480.9
+}

@@ -1,0 +1,197 @@
+{
+  "dpi": 200,
+  "items": [
+    {
+      "id": "case_h_01",
+      "source": "case_h_latex",
+      "kind": "inline",
+      "formula_rect_pdf_pts": [
+        214.6,
+        104.2,
+        312.8,
+        116.7
+      ],
+      "image": "case_h_01_inline.png",
+      "latex_gt": "ax^2 + bx + c = 0"
+    },
+    {
+      "id": "case_h_02",
+      "source": "case_h_latex",
+      "kind": "inline",
+      "formula_rect_pdf_pts": [
+        242.8,
+        126.2,
+        301.7,
+        138.7
+      ],
+      "image": "case_h_02_inline.png",
+      "latex_gt": "S = \\pi r^2"
+    },
+    {
+      "id": "case_h_03",
+      "source": "case_h_latex",
+      "kind": "display",
+      "formula_rect_pdf_pts": [
+        91.6,
+        148.2,
+        284.9,
+        160.7
+      ],
+      "image": "case_h_03_display.png",
+      "latex_gt": "\\frac{a}{b} + \\sum_{i=1}^{n} x_i"
+    },
+    {
+      "id": "case_h_04",
+      "source": "case_h_latex",
+      "kind": "display",
+      "formula_rect_pdf_pts": [
+        90.9,
+        174.2,
+        361.5,
+        186.7
+      ],
+      "image": "case_h_04_display.png",
+      "latex_gt": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}"
+    },
+    {
+      "id": "h_nested_frac_1",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_nested_frac_1.png",
+      "latex_gt": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}"
+    },
+    {
+      "id": "h_nested_frac_2",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_nested_frac_2.png",
+      "latex_gt": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}} = \\frac{af+be}{df}"
+    },
+    {
+      "id": "h_nested_frac_3",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_nested_frac_3.png",
+      "latex_gt": "\\frac{\\frac{x^2-1}{x+1}}{\\frac{x-2}{x^2-4}}"
+    },
+    {
+      "id": "h_sum_1",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_sum_1.png",
+      "latex_gt": "\\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k = (a+b)^n"
+    },
+    {
+      "id": "h_sum_2",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_sum_2.png",
+      "latex_gt": "\\sum_{i=1}^{\\infty} \\frac{1}{i^2} = \\frac{\\pi^2}{6}"
+    },
+    {
+      "id": "h_integral_1",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_integral_1.png",
+      "latex_gt": "\\int_{0}^{\\infty} e^{-x^2} \\, dx = \\frac{\\sqrt{\\pi}}{2}"
+    },
+    {
+      "id": "h_integral_2",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_integral_2.png",
+      "latex_gt": "\\int_{a}^{b} f(x) \\, dx = F(b) - F(a)"
+    },
+    {
+      "id": "h_sum_integral",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_sum_integral.png",
+      "latex_gt": "\\sum_{n=1}^{N} \\int_{0}^{1} x^{n} \\, dx = \\sum_{n=1}^{N} \\frac{1}{n+1}"
+    },
+    {
+      "id": "h_matrix_2x2",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_matrix_2x2.png",
+      "latex_gt": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax+by \\\\ cx+dy \\end{pmatrix}"
+    },
+    {
+      "id": "h_matrix_3x3",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_matrix_3x3.png",
+      "latex_gt": "\\det \\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10 \\end{vmatrix} = -3"
+    },
+    {
+      "id": "h_matrix_sum",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_matrix_sum.png",
+      "latex_gt": "\\sum_{i=1}^{m} \\begin{bmatrix} a_i & b_i \\\\ c_i & d_i \\end{bmatrix}"
+    },
+    {
+      "id": "h_system_1",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_system_1.png",
+      "latex_gt": "\\begin{cases} 2x + 3y = 7 \\\\ x - y = 1 \\end{cases}"
+    },
+    {
+      "id": "h_system_2",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_system_2.png",
+      "latex_gt": "\\begin{cases} x_1 + x_2 + x_3 = 6 \\\\ 2x_1 - x_2 + x_3 = 3 \\\\ x_1 + 2x_2 - x_3 = 2 \\end{cases}"
+    },
+    {
+      "id": "h_system_3",
+      "source": "self_made_hard",
+      "kind": "display",
+      "image": "h_system_3.png",
+      "latex_gt": "\\begin{aligned} y &= mx + c \\\\ x^2 + y^2 &= r^2 \\end{aligned}"
+    },
+    {
+      "id": "h_inline_frac",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_frac.png",
+      "latex_gt": "\\frac{a+b}{2}"
+    },
+    {
+      "id": "h_inline_pow",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_pow.png",
+      "latex_gt": "x^2 + y^2 = r^2"
+    },
+    {
+      "id": "h_inline_sum",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_sum.png",
+      "latex_gt": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}"
+    },
+    {
+      "id": "h_inline_sqrt",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_sqrt.png",
+      "latex_gt": "\\sqrt{a^2 + b^2}"
+    },
+    {
+      "id": "h_inline_greek",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_greek.png",
+      "latex_gt": "\\alpha + \\beta \\leq \\gamma"
+    },
+    {
+      "id": "h_inline_sub",
+      "source": "self_made_hard",
+      "kind": "inline",
+      "image": "h_inline_sub.png",
+      "latex_gt": "v_{tb} = \\frac{s}{t}"
+    }
+  ]
+}

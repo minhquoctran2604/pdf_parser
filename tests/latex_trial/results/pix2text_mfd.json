@@ -1,0 +1,536 @@
+{
+  "model": "pix2text_mfd",
+  "models_dir": "/workspace/chats/5ee07f27e372246c2450d034/latex_models",
+  "threads": 2,
+  "onnxruntime": "1.32.0",
+  "items": [
+    {
+      "id": "case_h_01",
+      "kind": "inline",
+      "source": "case_h_latex",
+      "latex_gt": "ax^2 + bx + c = 0",
+      "image": "images_typeset/case_h_01.png"
+    },
+    {
+      "id": "case_h_02",
+      "kind": "inline",
+      "source": "case_h_latex",
+      "latex_gt": "S = \\pi r^2",
+      "image": "images_typeset/case_h_02.png"
+    },
+    {
+      "id": "case_h_03",
+      "kind": "display",
+      "source": "case_h_latex",
+      "latex_gt": "\\frac{a}{b} + \\sum_{i=1}^{n} x_i",
+      "image": "images_typeset/case_h_03.png"
+    },
+    {
+      "id": "case_h_04",
+      "kind": "display",
+      "source": "case_h_latex",
+      "latex_gt": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+      "image": "images_typeset/case_h_04.png"
+    },
+    {
+      "id": "h_nested_frac_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{1}{1+\\frac{1}{1+\\frac{1}{x}}}",
+      "image": "images_typeset/h_nested_frac_1.png"
+    },
+    {
+      "id": "h_nested_frac_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{a+\\frac{b}{c}}{d+\\frac{e}{f}} = \\frac{af+be}{df}",
+      "image": "images_typeset/h_nested_frac_2.png"
+    },
+    {
+      "id": "h_nested_frac_3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{\\frac{x^2-1}{x+1}}{\\frac{x-2}{x^2-4}}",
+      "image": "images_typeset/h_nested_frac_3.png"
+    },
+    {
+      "id": "h_sum_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k = (a+b)^n",
+      "image": "images_typeset/h_sum_1.png"
+    },
+    {
+      "id": "h_sum_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{\\infty} \\frac{1}{i^2} = \\frac{\\pi^2}{6}",
+      "image": "images_typeset/h_sum_2.png"
+    },
+    {
+      "id": "h_integral_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\int_{0}^{\\infty} e^{-x^2} \\, dx = \\frac{\\sqrt{\\pi}}{2}",
+      "image": "images_typeset/h_integral_1.png"
+    },
+    {
+      "id": "h_integral_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\int_{a}^{b} f(x) \\, dx = F(b) - F(a)",
+      "image": "images_typeset/h_integral_2.png"
+    },
+    {
+      "id": "h_sum_integral",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{n=1}^{N} \\int_{0}^{1} x^{n} \\, dx = \\sum_{n=1}^{N} \\frac{1}{n+1}",
+      "image": "images_typeset/h_sum_integral.png"
+    },
+    {
+      "id": "h_matrix_2x2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax+by \\\\ cx+dy \\end{pmatrix}",
+      "image": "images_typeset/h_matrix_2x2.png"
+    },
+    {
+      "id": "h_matrix_3x3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\det \\begin{vmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10 \\end{vmatrix} = -3",
+      "image": "images_typeset/h_matrix_3x3.png"
+    },
+    {
+      "id": "h_matrix_sum",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{m} \\begin{bmatrix} a_i & b_i \\\\ c_i & d_i \\end{bmatrix}",
+      "image": "images_typeset/h_matrix_sum.png"
+    },
+    {
+      "id": "h_system_1",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{cases} 2x + 3y = 7 \\\\ x - y = 1 \\end{cases}",
+      "image": "images_typeset/h_system_1.png"
+    },
+    {
+      "id": "h_system_2",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{cases} x_1 + x_2 + x_3 = 6 \\\\ 2x_1 - x_2 + x_3 = 3 \\\\ x_1 + 2x_2 - x_3 = 2 \\end{cases}",
+      "image": "images_typeset/h_system_2.png"
+    },
+    {
+      "id": "h_system_3",
+      "kind": "display",
+      "source": "self_made_hard",
+      "latex_gt": "\\begin{aligned} y &= mx + c \\\\ x^2 + y^2 &= r^2 \\end{aligned}",
+      "image": "images_typeset/h_system_3.png"
+    },
+    {
+      "id": "h_inline_frac",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\frac{a+b}{2}",
+      "image": "images_typeset/h_inline_frac.png"
+    },
+    {
+      "id": "h_inline_pow",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "x^2 + y^2 = r^2",
+      "image": "images_typeset/h_inline_pow.png"
+    },
+    {
+      "id": "h_inline_sum",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}",
+      "image": "images_typeset/h_inline_sum.png"
+    },
+    {
+      "id": "h_inline_sqrt",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\sqrt{a^2 + b^2}",
+      "image": "images_typeset/h_inline_sqrt.png"
+    },
+    {
+      "id": "h_inline_greek",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "\\alpha + \\beta \\leq \\gamma",
+      "image": "images_typeset/h_inline_greek.png"
+    },
+    {
+      "id": "h_inline_sub",
+      "kind": "inline",
+      "source": "self_made_hard",
+      "latex_gt": "v_{tb} = \\frac{s}{t}",
+      "image": "images_typeset/h_inline_sub.png"
+    }
+  ],
+  "detection": [
+    {
+      "image": "images_typeset/page_case_h.png",
+      "kind": "page",
+      "expected": 5,
+      "detected": 13,
+      "boxes": [
+        [
+          609.8,
+          66.2,
+          944.5,
+          125.5,
+          0.87
+        ],
+        [
+          787.8,
+          197.1,
+          936.8,
+          250.0,
+          0.864
+        ],
+        [
+          702.3,
+          218.2,
+          852.0,
+          271.5,
+          0.857
+        ],
+        [
+          565.4,
+          86.7,
+          903.7,
+          147.5,
+          0.838
+        ],
+        [
+          88.4,
+          570.0,
+          380.1,
+          750.1,
+          0.735
+        ],
+        [
+          88.8,
+          484.9,
+          379.6,
+          664.9,
+          0.718
+        ],
+        [
+          90.7,
+          334.3,
+          292.5,
+          474.8,
+          0.705
+        ],
+        [
+          -39.2,
+          526.6,
+          252.2,
+          708.3,
+          0.686
+        ],
+        [
+          92.9,
+          788.6,
+          460.7,
+          957.3,
+          0.672
+        ],
+        [
+          48.5,
+          376.5,
+          249.6,
+          517.8,
+          0.629
+        ],
+        [
+          92.9,
+          704.1,
+          460.7,
+          871.4,
+          0.623
+        ],
+        [
+          47.4,
+          291.9,
+          250.7,
+          432.0,
+          0.601
+        ],
+        [
+          -34.6,
+          746.2,
+          332.6,
+          914.6,
+          0.564
+        ]
+      ],
+      "image_size": [
+        1022,
+        994
+      ],
+      "time_s": 1.176
+    },
+    {
+      "image": "images_typeset/sentence_case_h_01.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 2,
+      "boxes": [
+        [
+          547.2,
+          -0.2,
+          885.5,
+          59.1,
+          0.825
+        ],
+        [
+          608.6,
+          20.9,
+          941.8,
+          77.2,
+          0.536
+        ]
+      ],
+      "image_size": [
+        942,
+        81
+      ],
+      "time_s": 0.067
+    },
+    {
+      "image": "images_typeset/sentence_case_h_02.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 3,
+      "boxes": [
+        [
+          681.7,
+          4.1,
+          829.6,
+          50.5,
+          0.864
+        ],
+        [
+          700.3,
+          22.3,
+          847.4,
+          68.7,
+          0.84
+        ],
+        [
+          754.7,
+          3.6,
+          902.2,
+          51.0,
+          0.837
+        ]
+      ],
+      "image_size": [
+        874,
+        81
+      ],
+      "time_s": 0.068
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_frac.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 4,
+      "boxes": [
+        [
+          801.4,
+          -0.9,
+          882.1,
+          56.4,
+          0.812
+        ],
+        [
+          782.8,
+          17.6,
+          863.7,
+          74.9,
+          0.797
+        ],
+        [
+          764.4,
+          -0.5,
+          845.1,
+          56.0,
+          0.751
+        ],
+        [
+          745.8,
+          17.8,
+          826.7,
+          74.7,
+          0.726
+        ]
+      ],
+      "image_size": [
+        888,
+        85
+      ],
+      "time_s": 0.066
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_greek.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 2,
+      "boxes": [
+        [
+          615.6,
+          0.9,
+          807.5,
+          50.5,
+          0.893
+        ],
+        [
+          650.2,
+          17.9,
+          841.5,
+          67.9,
+          0.855
+        ]
+      ],
+      "image_size": [
+        823,
+        78
+      ],
+      "time_s": 0.07
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_pow.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 3,
+      "boxes": [
+        [
+          998.1,
+          -0.4,
+          1242.1,
+          77.7,
+          0.894
+        ],
+        [
+          946.5,
+          25.1,
+          1190.8,
+          103.6,
+          0.861
+        ],
+        [
+          351.8,
+          37.1,
+          394.9,
+          91.7,
+          0.417
+        ]
+      ],
+      "image_size": [
+        1236,
+        81
+      ],
+      "time_s": 0.07
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_sqrt.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 2,
+      "boxes": [
+        [
+          890.3,
+          -2.3,
+          1084.2,
+          72.0,
+          0.87
+        ],
+        [
+          937.3,
+          21.1,
+          1130.1,
+          95.1,
+          0.851
+        ]
+      ],
+      "image_size": [
+        1115,
+        97
+      ],
+      "time_s": 0.071
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_sub.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 3,
+      "boxes": [
+        [
+          737.2,
+          18.1,
+          872.9,
+          68.5,
+          0.858
+        ],
+        [
+          684.9,
+          1.9,
+          821.3,
+          50.1,
+          0.8
+        ],
+        [
+          667.6,
+          19.3,
+          804.0,
+          67.3,
+          0.757
+        ]
+      ],
+      "image_size": [
+        1662,
+        82
+      ],
+      "time_s": 0.041
+    },
+    {
+      "image": "images_typeset/sentence_h_inline_sum.png",
+      "kind": "sentence",
+      "expected": 1,
+      "detected": 2,
+      "boxes": [
+        [
+          1212.4,
+          -9.1,
+          1465.1,
+          103.6,
+          0.907
+        ],
+        [
+          1274.8,
+          22.2,
+          1528.7,
+          135.3,
+          0.894
+        ]
+      ],
+      "image_size": [
+        1512,
+        141
+      ],
+      "time_s": 0.114
+    }
+  ],
+  "load_time_s": 0.612,
+  "rss_after_load_mb": 307.9,
+  "rss_peak_mb": 635.0
+}
