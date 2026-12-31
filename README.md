@@ -4,6 +4,24 @@ Parse PDFs to Markdown, caption extracted images in Vietnamese with Qwen2-VL-2B
 (LaTeX for formulas), filter garbage lines, and optionally use OpenDataLoader PDF
 as an alternative extraction engine.
 
+## Chạy nhanh bằng Docker
+
+```bash
+git clone https://github.com/minhquoctran2604/pdf_parser.git
+cd pdf_parser
+docker compose up --build
+```
+
+Mở http://localhost:8000 — upload PDF, nhận markdown. Không cần cài
+Python/Java, không cần tạo `.env`. Image gồm Python 3.11 + JRE 17 +
+FastAPI, chạy đường OpenDataLoader CPU (không Marker/Qwen).
+
+- Kiểm tra sức khỏe: `curl http://localhost:8000/health`
+- API: `curl -F file=@tai-lieu.pdf http://localhost:8000/convert`
+- Đổi giới hạn/API key: tạo `.env` cạnh `docker-compose.yml`
+  (xem `.env.example`), rồi `docker compose up -d` lại.
+- Dừng: `docker compose down` (thêm `-v` để xóa volume dữ liệu).
+
 ## Layout
 
 ```

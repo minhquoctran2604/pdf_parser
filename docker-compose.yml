@@ -1,3 +1,13 @@
+# Chạy converter:
+#   git clone https://github.com/minhquoctran2604/pdf_parser.git
+#   cd pdf_parser
+#   docker compose up --build
+# Mở http://localhost:8000 — upload PDF, nhận markdown.
+#
+# Không cần tạo .env: mọi giá trị dưới đây có mặc định chạy được ngay.
+# Muốn đổi giới hạn/API key thì tạo .env cạnh file này (xem .env.example),
+# compose tự đọc, giá trị trong .env thắng mặc định ở đây.
+
 services:
   converter:
     build: .
@@ -5,9 +15,13 @@ services:
     container_name: pdf-parser-converter
     ports:
       - "8000:8000"
-    env_file:
-      - .env
     environment:
+      # Để trống = không khóa API (chạy local). Mở ra internet thì đặt khóa.
+      API_KEY: ${API_KEY:-}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-20971520}
+      MAX_PAGES: ${MAX_PAGES:-50}
+      PARSE_TIMEOUT_SECONDS: ${PARSE_TIMEOUT_SECONDS:-120}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
       TEMP_DIR: /data/tmp
       RESULTS_DIR: /data/results
     volumes:
