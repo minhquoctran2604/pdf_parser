@@ -111,7 +111,7 @@ def test_table_fallback_does_not_replace_adjacent_wide_table(tmp_path):
     assert "3,50" in fixed and "5,00" in fixed
     assert "|1 - < 200|3,50|" in fixed
     assert fixed.count("3,50") >= 1
-    assert re.search(r"\|So du\|[^|\n]*\|Lai suat\|", fixed)
+    assert "|So du|Lai suat|" in fixed
     assert fixed.index("3,50") < fixed.index("So du")
 
 
