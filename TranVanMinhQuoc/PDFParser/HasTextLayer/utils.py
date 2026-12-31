@@ -256,6 +256,9 @@ def _code_table_to_fence(markdown: str) -> str:
 
 
 _MD_TABLE_SEP_RE = re.compile(r"^[ \t]*\|?[ \t:|-]*\|[ \t:|-]*$")
+_INLINE_MD_TABLE_SEP_RE = re.compile(
+    r"\|[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+\|?"
+)
 _BULLET_GLYPH_CLASS = "•◦▪■□●○◆◇➢➤\uf0a2\uf0b7\uf0d8\uf0fc\uf058\uf0a7\uf0b7"
 _BULLET_GLYPH_RE = re.compile(rf"^[ \t]*[{_BULLET_GLYPH_CLASS}]\s*")
 _PUA_RE = re.compile(r"[\ue000-\uf8ff]")
@@ -295,6 +298,143 @@ def _split_md_table_row(line: str):
 def _md_table_separator(line: str) -> bool:
     s = line.strip()
     return "-" in s and bool(_MD_TABLE_SEP_RE.fullmatch(s))
+
+
+def _md_table_line(line: str) -> bool:
+    """True for a Markdown pipe-table row or separator (even if indented)."""
+    s = (line or "").strip()
+    if not s:
+        return False
+    if s.startswith("|") and s.count("|") >= 2:
+        return True
+    return _md_table_separator(s) and s.count("|") >= 1
+
+
+def _repair_collapsed_md_tables(markdown: str) -> str:
+    """Restore pipe-table rows that were squashed onto a single line.
+
+    Some PDFs make OpenDataLoader emit a table whose row breaks were lost, e.g.
+    ``tháng||||| | Dưới 10 lượt | ... |---|---|---| | ...``. Splitting at the
+    inline separator and re-chunking cells by the separator width rebuilds a
+    real Markdown table before paragraph re-joining can destroy it.
+    """
+    lines = []
+    for line in (markdown or "").splitlines():
+        sep = _INLINE_MD_TABLE_SEP_RE.search(line)
+        if not sep:
+            lines.append(line)
+            continue
+        ncols = sep.group(0).count("|") - 1
+        before = line[:sep.start()].rstrip()
+        after = line[sep.end():].strip()
+        prose = ""
+        # Keep a prose sentence glued to the front of the collapsed table.
+        if before and "|" in before:
+            head = before.split("|", 1)[0]
+            if head.rstrip().endswith((".", ":", "!", "?")) and len(head) > 20:
+                prose, before = head.rstrip(), before[len(head):]
+        elif before and "|" not in before:
+            prose, before = before, ""
+        cells_by_chunk = []
+        for chunk in (before, after):
+            chunk = chunk.strip()
+            if not chunk:
+                continue
+            lead = chunk.startswith("|")
+            trail = chunk.endswith("|")
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", chunk)]
+            if lead:
+                cells = cells[1:]
+            if trail:
+                cells = cells[:-1]
+            cells_by_chunk.append(cells)
+        flat = [c for cells in cells_by_chunk for c in cells]
+        if ncols < 2 or len(flat) < ncols:
+            lines.append(line)
+            continue
+        rows = [flat[i:i + ncols] for i in range(0, len(flat), ncols)]
+        rows = [r + [""] * (ncols - len(r)) for r in rows]
+        rows = [r for r in rows if any(c for c in r)]
+        if not rows:
+            lines.append(line)
+            continue
+        rebuilt = "| " + " | ".join(rows[0]) + " |\n"
+        rebuilt += "|" + "|".join(["---"] * ncols) + "|\n"
+        rebuilt += "\n".join("| " + " | ".join(r) + " |" for r in rows[1:])
+        if prose:
+            lines.append(prose)
+        lines.append(rebuilt)
+    return "\n".join(lines)
+
+
+def _compact_spacer_rows(rows) -> list:
+    """Drop empty spacer columns and merge staggered merged-cell columns.
+
+    OpenDataLoader sometimes splits a visually merged 2-column table into
+    six columns with empty spacers and alternating label positions:
+    ``| Dưới 10 lượt |  |  | 30.000 VND/lượt |  |  |`` followed by
+    ``|  | Từ 10 đến dưới 20 lượt |  |  | 40.000 VND/lượt |  |``.
+    """
+    width = len(rows[0])
+    empty_cols = [c for c in range(width) if all(not r[c] for r in rows)]
+    if len(empty_cols) < max(1, width // 3):
+        return rows
+    keep = [c for c in range(width) if c not in empty_cols]
+    compacted = [[r[c] for c in keep] for r in rows]
+    changed = True
+    while changed and len(compacted[0]) >= 2:
+        changed = False
+        w = len(compacted[0])
+        for c in range(w - 1):
+            if any(r[c] and r[c + 1] for r in compacted):
+                continue
+            for r in compacted:
+                r[c] = r[c] or r[c + 1]
+            compacted = [r[:c + 1] + r[c + 2:] for r in compacted]
+            changed = True
+            break
+    return compacted
+
+
+def _absorb_tab_table_header(markdown: str) -> str:
+    """Use a tab-aligned header line above a sparse pipe table as its header.
+
+    A header split across a text line (``Số lượt giới thiệu trong\\t\\tMức tặng``)
+    and a dangling first table cell (``tháng``) is merged into one header row.
+    """
+    lines = (markdown or "").splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        parts = [p.strip() for p in re.split(r"\t+", line.strip()) if p.strip()]
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        if len(parts) >= 2 and "|" not in line and j < len(lines) and lines[j].lstrip().startswith("|"):
+            k = j
+            while k < len(lines) and (lines[k].lstrip().startswith("|") or not lines[k].strip()):
+                k += 1
+            rows = []
+            for bl in lines[j:k]:
+                if _md_table_separator(bl):
+                    continue
+                cells = [_clean_md_table_cell(c) for c in _split_md_table_row(bl)]
+                if any(cells):
+                    rows.append(cells)
+            if rows and sum(1 for c in rows[0] if c) <= 1:
+                width = max(len(r) for r in rows)
+                dangling = next((c for c in rows[0] if c), "")
+                header = [parts[0] + (" " + dangling if dangling else "")] + parts[1:]
+                header = (header + [""] * width)[:width]
+                out.append("| " + " | ".join(header) + " |")
+                out.append("|" + "|".join(["---"] * width) + "|")
+                out.extend("| " + " | ".join(r + [""] * (width - len(r))) + " |" for r in rows[1:])
+                i = k
+                continue
+        out.append(line)
+        i += 1
+    return "\n".join(out)
 
 
 def _normalize_markdown_tables(markdown: str) -> str:
@@ -354,6 +494,9 @@ def _normalize_markdown_tables(markdown: str) -> str:
             continue
         width = max(len(r) for r in rows)
         rows = [r + [""] * (width - len(r)) for r in rows]
+        if width >= 4:
+            rows = _compact_spacer_rows(rows)
+            width = len(rows[0])
         indent = re.match(r"^[ \t]*", group[0]).group(0)
         out.append(indent + "| " + " | ".join(rows[0]) + " |")
         out.append(indent + "|" + "|".join(["---"] * width) + "|")
@@ -1435,29 +1578,53 @@ def _split_md_blocks(text):
         blocks.append(cur)
     out = []
     for lines in blocks:
-        raw = "\n".join(lines)
-        first = next((l.strip() for l in lines if l.strip()), "")
-        if first.startswith(_REBUILT_LIST_SENTINEL):
-            kind = "protected"
-        elif first.startswith("```"):
-            kind = "code"
-        elif first.startswith("|"):
-            kind = "table"
-        elif re.match(r"^#{1,6}\s", first):
-            kind = "heading"
-        elif _MD_LIST_LINE_RE.match(lines[0]):
-            kind = "list"
-        elif lines[0][:1] in (" ", "\t"):
-            kind = "indented"
-        else:
-            kind = "para"
-        list_contents = []
+        # A tab-indented header or prose line can sit directly above pipe-table
+        # rows with no blank line between them. Split such blocks so the table
+        # lines never get soft-wrapped into one paragraph.
+        def _line_kind(line: str) -> str:
+            if _md_table_line(line):
+                return "table"
+            s = (line or "").strip()
+            if s and "|" not in s and s.count("\t") >= 2:
+                return "tab_header"
+            return "text"
+
+        chunks = []
+        chunk, cur_kind = [], None
         for line in lines:
-            m = _MD_LIST_CONTENT_RE.match(line)
-            if m:
-                list_contents.append(_norm_for_match(m.group(1)))
-        out.append({"lines": lines, "raw": raw, "kind": kind,
-                    "norm": _norm_for_match(raw), "list_contents": list_contents})
+            lk = _line_kind(line)
+            if chunk and lk != cur_kind:
+                chunks.append((chunk, cur_kind))
+                chunk = []
+            cur_kind = lk
+            chunk.append(line)
+        if chunk:
+            chunks.append((chunk, cur_kind))
+        for sub_lines, sub_kind in chunks:
+            lines = sub_lines
+            raw = "\n".join(lines)
+            first = next((l.strip() for l in lines if l.strip()), "")
+            if first.startswith(_REBUILT_LIST_SENTINEL) or sub_kind == "tab_header":
+                kind = "protected"
+            elif first.startswith("```"):
+                kind = "code"
+            elif sub_kind == "table" or first.startswith("|"):
+                kind = "table"
+            elif re.match(r"^#{1,6}\s", first):
+                kind = "heading"
+            elif _MD_LIST_LINE_RE.match(lines[0]):
+                kind = "list"
+            elif lines[0][:1] in (" ", "\t"):
+                kind = "indented"
+            else:
+                kind = "para"
+            list_contents = []
+            for line in lines:
+                m = _MD_LIST_CONTENT_RE.match(line)
+                if m:
+                    list_contents.append(_norm_for_match(m.group(1)))
+            out.append({"lines": lines, "raw": raw, "kind": kind,
+                        "norm": _norm_for_match(raw), "list_contents": list_contents})
     return out
 
 
@@ -2402,6 +2569,7 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     trailing_newline = "\n" if markdown.endswith("\n") else ""
     text = _normalize_ligatures_and_unicode(markdown)
     text = _unwrap_non_code_fences(text)
+    text = _repair_collapsed_md_tables(text)
     text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
     if json_data is not None:
@@ -2418,6 +2586,7 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _normalize_headings(text)
     if pdf_path:
         text = _repair_headings_with_pdf(text, pdf_path)
+    text = _absorb_tab_table_header(text)
     text = _normalize_markdown_tables(text)
     # Tidy whitespace that the removals can leave behind.
     text = re.sub(r"[ \t]+\n", "\n", text)
