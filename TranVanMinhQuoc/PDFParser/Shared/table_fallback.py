@@ -58,6 +58,52 @@ def _escape_cell(value: Any) -> str:
     return text.replace("|", "\\|").strip()
 
 
+def _compact_sparse_rows(cleaned: List[List[str]]) -> List[List[str]]:
+    """Collapse spacer/staggered columns from merged-cell geometry.
+
+    PyMuPDF splits a visually 2-column merged table into 6 columns with
+    empty spacers and alternating label positions; a wrapped header cell
+    also leaves a continuation row (``tháng``) under the header.  Merge
+    adjacent columns that data rows never fill together, fold a lone
+    continuation cell into the header above it, drop empty columns.
+    """
+    if len(cleaned) < 2:
+        return cleaned
+    width = len(cleaned[0])
+    empty_cols = [c for c in range(width) if all(not r[c] for r in cleaned)]
+    if empty_cols:
+        keep = [c for c in range(width) if c not in empty_cols]
+        cleaned = [[r[c] for c in keep] for r in cleaned]
+    changed = True
+    while changed and len(cleaned[0]) > 2:
+        changed = False
+        w = len(cleaned[0])
+        for c in range(w - 1):
+            if any(r[c] and r[c + 1] for r in cleaned[1:]):
+                continue
+            header_right = cleaned[0][c + 1]
+            if cleaned[0][c] and header_right:
+                if c + 2 >= w or cleaned[0][c + 2]:
+                    continue
+                cleaned[0][c + 2] = header_right
+            for r in cleaned:
+                r[c] = r[c] or r[c + 1]
+            cleaned = [r[:c + 1] + r[c + 2:] for r in cleaned]
+            changed = True
+            break
+    while len(cleaned[0]) > 2 and all(not r[-1] for r in cleaned):
+        cleaned = [r[:-1] for r in cleaned]
+    # Wrapped header: second row holds one dangling cell under a header
+    # cell and nothing else -> fold it into that header cell.
+    if len(cleaned) > 2:
+        filled = [c for c, v in enumerate(cleaned[1]) if v]
+        if len(filled) == 1 and cleaned[0][filled[0]]:
+            c = filled[0]
+            cleaned[0][c] = (cleaned[0][c] + " " + cleaned[1][c]).strip()
+            cleaned = [cleaned[0]] + cleaned[2:]
+    return cleaned
+
+
 def _markdown_table(rows: List[List[Any]]) -> str:
     """Render extracted table rows as a clean GitHub-flavoured table."""
     cleaned: List[List[str]] = []
@@ -71,6 +117,8 @@ def _markdown_table(rows: List[List[Any]]) -> str:
     if width < 2:
         return ""
     cleaned = [row + [""] * (width - len(row)) for row in cleaned]
+    cleaned = _compact_sparse_rows(cleaned)
+    width = len(cleaned[0])
     header = cleaned[0]
     lines = ["|" + "|".join(header) + "|", "|" + "|".join(["---"] * width) + "|"]
     lines.extend("|" + "|".join(row) + "|" for row in cleaned[1:])

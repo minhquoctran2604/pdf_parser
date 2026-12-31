@@ -382,17 +382,29 @@ def _compact_spacer_rows(rows) -> list:
     keep = [c for c in range(width) if c not in empty_cols]
     compacted = [[r[c] for c in keep] for r in rows]
     changed = True
-    while changed and len(compacted[0]) >= 2:
+    while changed and len(compacted[0]) > 2:
         changed = False
         w = len(compacted[0])
         for c in range(w - 1):
-            if any(r[c] and r[c + 1] for r in compacted):
+            # Data rows decide: staggered merged cells never fill both
+            # columns in the same row. The header may fill both (absorbed
+            # tab header); its right cell belongs to the next visual
+            # column, so shift it right instead of blocking the merge.
+            if any(r[c] and r[c + 1] for r in compacted[1:]):
                 continue
+            header_right = compacted[0][c + 1]
+            if compacted[0][c] and header_right:
+                if c + 2 >= w or compacted[0][c + 2]:
+                    continue
+                compacted[0][c + 2] = header_right
             for r in compacted:
                 r[c] = r[c] or r[c + 1]
             compacted = [r[:c + 1] + r[c + 2:] for r in compacted]
             changed = True
             break
+    # Drop trailing columns that ended up fully empty.
+    while len(compacted[0]) > 2 and all(not r[-1] for r in compacted):
+        compacted = [r[:-1] for r in compacted]
     return compacted
 
 
@@ -2570,6 +2582,9 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _normalize_ligatures_and_unicode(markdown)
     text = _unwrap_non_code_fences(text)
     text = _repair_collapsed_md_tables(text)
+    # Absorb tab-aligned table headers before paragraph rejoining eats the
+    # tabs that mark the column split.
+    text = _absorb_tab_table_header(text)
     text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
     if json_data is not None:

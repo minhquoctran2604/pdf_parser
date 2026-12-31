@@ -674,3 +674,21 @@ def test_taxonomy_markerless_indented_stays_paragraph():
     assert "- " not in out
     assert "Alpha entry names the owner." in out
     assert "Gamma entry names the date." in out
+
+
+def test_sparse_merged_table_with_tab_header_compacts_to_two_columns():
+    # Sacombank promotion table: header split across a tab line + dangling
+    # cell, body staggered over six columns with empty spacers.
+    md = (
+        "Người được giới thiệu: Tặng tiền.\n"
+        "\tSố lượt giới thiệu trong\t\tMức tặng\t\t\n"
+        "tháng||||| | Dưới 10 lượt |  |  | 30.000 VND/lượt |  |  | "
+        "|---|---|---|---|---|---| "
+        "|  | Từ 10 đến dưới 20 lượt |  |  | 40.000 VND/lượt |  | "
+        "| Từ 20 lượt trở lên |  |  | 50.000 VND/lượt |  |  |\n"
+    )
+    out = _run(md, None)
+    assert "| Số lượt giới thiệu trong tháng | Mức tặng |" in out
+    assert "| Dưới 10 lượt | 30.000 VND/lượt |" in out
+    assert "| Từ 10 đến dưới 20 lượt | 40.000 VND/lượt |" in out
+    assert "| Từ 20 lượt trở lên | 50.000 VND/lượt |" in out
