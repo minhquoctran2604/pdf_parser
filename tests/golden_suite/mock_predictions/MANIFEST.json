@@ -1,0 +1,57 @@
+{
+  "warning": "MOCK PREDICTIONS - NOT REAL ENGINE OUTPUT",
+  "perturbations": {
+    "a": "H3 '1.1. Phạm vi đánh giá' demoted to H2 (heading level error).",
+    "b": "Sections 1 and 2 swapped (two-column reading-order error).",
+    "c": "All nested list items flattened to level 0 (indent removed).",
+    "d": "Last row dropped and one cell changed (simple grid table loss).",
+    "e": "Last three columns merged into one cell (booktabs column loss).",
+    "f": "HTML merged-cell table flattened to GFM with empty cells (current convention).",
+    "g": "Two body rows dropped and header repeated as a body row.",
+    "h": "Two formulas broken (unbalanced brace and missing \\\\end).",
+    "i": "Vector chart image removed; axis labels written into body text (leakage).",
+    "j": "Main raster kept plus two logo refs from header/footer (extra images)."
+  },
+  "files": [
+    {
+      "case_id": "a",
+      "prediction": "a.md"
+    },
+    {
+      "case_id": "b",
+      "prediction": "b.md"
+    },
+    {
+      "case_id": "c",
+      "prediction": "c.md"
+    },
+    {
+      "case_id": "d",
+      "prediction": "d.md"
+    },
+    {
+      "case_id": "e",
+      "prediction": "e.md"
+    },
+    {
+      "case_id": "f",
+      "prediction": "f.md"
+    },
+    {
+      "case_id": "g",
+      "prediction": "g.md"
+    },
+    {
+      "case_id": "h",
+      "prediction": "h.md"
+    },
+    {
+      "case_id": "i",
+      "prediction": "i.md"
+    },
+    {
+      "case_id": "j",
+      "prediction": "j.md"
+    }
+  ]
+}

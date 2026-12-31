@@ -1,0 +1,178 @@
+{
+  "suite": "golden_suite_round1",
+  "scope": "digital PDF -> Markdown; scanned PDFs excluded",
+  "generator": "tests/golden_suite/generate_synthetic.py",
+  "ground_truth_normalization": "NFC",
+  "cases": [
+    {
+      "case_id": "a",
+      "title": "Vietnamese one-column structure H1-H4, header/footer/page numbers, paragraph across page break, NFC",
+      "pdf": "synthetic/case_a_vn_structure.pdf",
+      "ground_truth_file": "case_a_vn_structure.md",
+      "covers": [
+        "structure",
+        "headings",
+        "heading_levels",
+        "header_footer",
+        "page_numbers",
+        "paragraph_page_break",
+        "nfc"
+      ],
+      "table_group": null,
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "b",
+      "title": "Two-column reading order",
+      "pdf": "synthetic/case_b_two_column.pdf",
+      "ground_truth_file": "case_b_two_column.md",
+      "covers": [
+        "two_column",
+        "reading_order"
+      ],
+      "table_group": null,
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "c",
+      "title": "Lists and sublists (3 levels, bullets + Vietnamese numbering, multi-line item)",
+      "pdf": "synthetic/case_c_lists.pdf",
+      "ground_truth_file": "case_c_lists.md",
+      "covers": [
+        "lists",
+        "sublists",
+        "list_levels",
+        "multiline_item"
+      ],
+      "table_group": null,
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "d",
+      "title": "Table with full grid lines",
+      "pdf": "synthetic/case_d_table_grid.pdf",
+      "ground_truth_file": "case_d_table_grid.md",
+      "covers": [
+        "table",
+        "grid_table"
+      ],
+      "table_group": "simple",
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "e",
+      "title": "Booktabs-style table, 6 columns, horizontal rules only",
+      "pdf": "synthetic/case_e_table_booktabs.pdf",
+      "ground_truth_file": "case_e_table_booktabs.md",
+      "covers": [
+        "table",
+        "booktabs",
+        "wide_table"
+      ],
+      "table_group": "simple",
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "f",
+      "title": "Table with merged cells (colspan/rowspan) and multi-line cells",
+      "pdf": "synthetic/case_f_table_merged.pdf",
+      "ground_truth_file": "case_f_table_merged.md",
+      "covers": [
+        "table",
+        "merged_cells",
+        "colspan",
+        "rowspan",
+        "multiline_cell"
+      ],
+      "table_group": "merged",
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "g",
+      "title": "Table spanning 2 pages with repeated header",
+      "pdf": "synthetic/case_g_table_multipage.pdf",
+      "ground_truth_file": "case_g_table_multipage.md",
+      "covers": [
+        "table",
+        "multipage_table",
+        "repeated_header"
+      ],
+      "table_group": "multipage",
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "h",
+      "title": "LaTeX inline and block (fractions, sums, matrices)",
+      "pdf": "synthetic/case_h_latex.pdf",
+      "ground_truth_file": "case_h_latex.md",
+      "covers": [
+        "latex",
+        "inline_math",
+        "block_math",
+        "matrix"
+      ],
+      "table_group": null,
+      "axis_labels": [],
+      "image_aliases": {},
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "i",
+      "title": "Vector bar chart + caption + axis labels",
+      "pdf": "synthetic/case_i_vector_chart.pdf",
+      "ground_truth_file": "case_i_vector_chart.md",
+      "covers": [
+        "vector_chart",
+        "image",
+        "caption",
+        "axis_label_leakage"
+      ],
+      "table_group": null,
+      "axis_labels": [
+        "Quý 1",
+        "Quý 2",
+        "Quý 3",
+        "Quý 4",
+        "Đơn vị: tỷ đồng"
+      ],
+      "image_aliases": {
+        "imageFile1.png": "vector_chart.png",
+        "vector_chart.png": "vector_chart.png"
+      },
+      "pages": "see PDF"
+    },
+    {
+      "case_id": "j",
+      "title": "Raster image + repeated logo header/footer + footnote/callout",
+      "pdf": "synthetic/case_j_raster_logo.pdf",
+      "ground_truth_file": "case_j_raster_logo.md",
+      "covers": [
+        "raster_image",
+        "logo",
+        "header_footer",
+        "footnote"
+      ],
+      "table_group": null,
+      "axis_labels": [],
+      "image_aliases": {
+        "imageFile1.png": "raster_figure.png",
+        "raster_figure.png": "raster_figure.png"
+      },
+      "pages": "see PDF"
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+{
+  "meta": {
+    "cases_file": "/workspace/chats/5ee07f27e372246c2450d034/golden_src/pdf_parser/tests/golden_suite/synthetic_cases.json",
+    "pred_dir": "tests/golden_suite/mock_predictions",
+    "gt_dir": "/workspace/chats/5ee07f27e372246c2450d034/golden_src/pdf_parser/tests/golden_suite/ground_truth",
+    "latex_method": "katex",
+    "label": "MOCK PREDICTIONS (not real engine output)"
+  },
+  "cases": [
+    {
+      "case_id": "a",
+      "nid": 1.0,
+      "mhs": {
+        "gt": 7,
+        "pred": 7,
+        "matched": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "b",
+      "nid": 0.19626168224299068,
+      "mhs": {
+        "gt": 3,
+        "pred": 3,
+        "matched": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "c",
+      "nid": 1.0,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 11,
+        "pred": 11,
+        "matched": 2,
+        "precision": 0.18181818181818182,
+        "recall": 0.18181818181818182,
+        "f1": 0.18181818181818182
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "d",
+      "nid": 0.8378378378378378,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 1,
+        "pred": 1,
+        "extra": 0,
+        "teds": 0.8076923076923077,
+        "teds_struct": 0.8076923076923077,
+        "tables": [
+          {
+            "teds": 0.8076923076923077,
+            "teds_struct": 0.8076923076923077,
+            "matched": true
+          }
+        ]
+      },
+      "table_group": "simple",
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "e",
+      "nid": 1.0,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 1,
+        "pred": 1,
+        "extra": 0,
+        "teds": 0.5833333333333333,
+        "teds_struct": 0.7222222222222222,
+        "tables": [
+          {
+            "teds": 0.5833333333333333,
+            "teds_struct": 0.7222222222222222,
+            "matched": true
+          }
+        ]
+      },
+      "table_group": "simple",
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "f",
+      "nid": 1.0,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 1,
+        "pred": 1,
+        "extra": 0,
+        "teds": 0.6923076923076923,
+        "teds_struct": 0.6923076923076923,
+        "tables": [
+          {
+            "teds": 0.6923076923076923,
+            "teds_struct": 0.6923076923076923,
+            "matched": true
+          }
+        ]
+      },
+      "table_group": "merged",
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "g",
+      "nid": 0.8899521531100478,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 1,
+        "pred": 1,
+        "extra": 0,
+        "teds": 0.8888888888888888,
+        "teds_struct": 0.9206349206349207,
+        "tables": [
+          {
+            "teds": 0.8888888888888888,
+            "teds_struct": 0.9206349206349207,
+            "matched": true
+          }
+        ]
+      },
+      "table_group": "multipage",
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "h",
+      "nid": 0.9534883720930233,
+      "mhs": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 4,
+        "valid": 2,
+        "rate": 0.5,
+        "limitation": "",
+        "items": [
+          {
+            "expr": "ax^2 + bx + c = 0",
+            "valid": true
+          },
+          {
+            "expr": "S = \\pi r^2",
+            "valid": true
+          },
+          {
+            "expr": "\\frac{a}{b} + \\sum_{i=1}^{n x_i",
+            "valid": false
+          },
+          {
+            "expr": "A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4",
+            "valid": false
+          }
+        ],
+        "gt": 4,
+        "pred": 4,
+        "matched": 2,
+        "recall": 0.5
+      },
+      "images": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "pred_refs": [],
+        "gt_refs": []
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "i",
+      "nid": 0.52,
+      "mhs": {
+        "gt": 1,
+        "pred": 1,
+        "matched": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 1,
+        "pred": 0,
+        "matched": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "pred_refs": [],
+        "gt_refs": [
+          "vector_chart.png"
+        ]
+      },
+      "leakage": {
+        "labels": 5,
+        "leaked": 5,
+        "leaked_labels": [
+          "quý 1",
+          "quý 2",
+          "quý 3",
+          "quý 4",
+          "đơn vị: tỷ đồng"
+        ],
+        "zero_leakage": false
+      },
+      "prediction_missing": false
+    },
+    {
+      "case_id": "j",
+      "nid": 1.0,
+      "mhs": {
+        "gt": 2,
+        "pred": 2,
+        "matched": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "list": {
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tables": {
+        "gt": 0,
+        "pred": 0,
+        "extra": 0,
+        "teds": 1.0,
+        "teds_struct": 1.0,
+        "tables": []
+      },
+      "table_group": null,
+      "latex": {
+        "method": "katex",
+        "total": 0,
+        "valid": 0,
+        "rate": 1.0,
+        "limitation": "",
+        "items": [],
+        "gt": 0,
+        "pred": 0,
+        "matched": 0,
+        "recall": 1.0
+      },
+      "images": {
+        "gt": 1,
+        "pred": 3,
+        "matched": 1,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "pred_refs": [
+          "raster_figure.png",
+          "logo_header.png",
+          "logo_footer.png"
+        ],
+        "gt_refs": [
+          "raster_figure.png"
+        ]
+      },
+      "leakage": {
+        "labels": 0,
+        "leaked": 0,
+        "leaked_labels": [],
+        "zero_leakage": true
+      },
+      "prediction_missing": false
+    }
+  ],
+  "metrics": {
+    "NID": {
+      "value": 0.83975400452839,
+      "n": 10,
+      "cases": [
+        1.0,
+        0.19626168224299068,
+        1.0,
+        0.8378378378378378,
+        1.0,
+        1.0,
+        0.8899521531100478,
+        0.9534883720930233,
+        0.52,
+        1.0
+      ]
+    },
+    "MHS": {
+      "value": 0.9470899470899471,
+      "n": 9,
+      "cases": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "i",
+        "j"
+      ]
+    },
+    "List exact-level": {
+      "value": 0.18181818181818182,
+      "n": 1,
+      "cases": [
+        "c"
+      ]
+    },
+    "TEDS simple tables": {
+      "value": 0.6955128205128205,
+      "teds_struct": 0.7649572649572649,
+      "n": 2,
+      "cases": [
+        "d",
+        "e"
+      ]
+    },
+    "TEDS merged/multi-page tables": {
+      "value": 0.7905982905982906,
+      "teds_struct": 0.8064713064713065,
+      "n": 2,
+      "cases": [
+        "f",
+        "g"
+      ]
+    },
+    "LaTeX valid": {
+      "value": 0.5,
+      "valid": 2,
+      "total": 4,
+      "n": 1,
+      "cases": [
+        "h"
+      ]
+    },
+    "Image recall": {
+      "value": 0.5,
+      "precision": 0.3333333333333333,
+      "gt": 2,
+      "pred": 3,
+      "matched": 1,
+      "n": 2,
+      "cases": [
+        "i",
+        "j"
+      ]
+    },
+    "Chart axis-label leakage": {
+      "value": 5,
+      "labels": 5
+    }
+  },
+  "scorecard": [
+    {
+      "metric": "NID",
+      "value": 0.8398,
+      "threshold": 0.95,
+      "result": "FAIL",
+      "n_cases": 10
+    },
+    {
+      "metric": "MHS",
+      "value": 0.9471,
+      "threshold": 0.85,
+      "result": "PASS",
+      "n_cases": 9
+    },
+    {
+      "metric": "List exact-level",
+      "value": 0.1818,
+      "threshold": 0.9,
+      "result": "FAIL",
+      "n_cases": 1
+    },
+    {
+      "metric": "TEDS simple tables",
+      "value": 0.6955,
+      "threshold": 0.9,
+      "result": "FAIL",
+      "n_cases": 2
+    },
+    {
+      "metric": "TEDS merged/multi-page tables",
+      "value": 0.7906,
+      "threshold": 0.82,
+      "result": "FAIL",
+      "n_cases": 2
+    },
+    {
+      "metric": "LaTeX valid",
+      "value": 0.5,
+      "threshold": 0.98,
+      "result": "FAIL",
+      "n_cases": 1
+    },
+    {
+      "metric": "Image recall",
+      "value": 0.5,
+      "threshold": 0.95,
+      "result": "FAIL",
+      "n_cases": 2
+    }
+  ]
+}

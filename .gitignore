@@ -5,3 +5,6 @@ web_ui_uploads/
 2408.02509v1.pdf
 *.md
 !README.md
+!tests/golden_suite/README.md
+!tests/golden_suite/GOLDEN_SUITE_REPORT.md
+!tests/golden_suite/ground_truth/*.md
