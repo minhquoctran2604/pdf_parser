@@ -213,7 +213,7 @@ _INLINE_SUBSECTION_RE = re.compile(
     r"(?P<num>\d+\.\d+(?:\.\d+)*\.)\s+(?P<title>[A-Z][^.\n]{1,70})$"
 )
 _CAPTION_BULLET_RE = re.compile(
-    r"^(\s*)- (Figure \d+:|FIGURE \d+:|Table \d+:|TABLE \d+:|Algorithm \d+:)"
+    r"^(\s*)- (Figure \d+[.:]|FIGURE \d+[.:]|Table \d+[.:]|TABLE \d+[.:]|Algorithm \d+[.:])"
 )
 
 
@@ -518,11 +518,349 @@ def _normalize_markdown_tables(markdown: str) -> str:
     return "\n".join(out)
 
 
+def _clean_inline_formatting(markdown: str) -> str:
+    """Normalize inline HTML leftovers, bold spacing and form checkbox glyphs.
+
+    * Decode HTML entities in prose and table cells outside code fences and
+      inline code (``&amp;``, ``&lt;``, ``&gt;``, ``&nbsp;``).
+    * Turn leaked ``<br>`` / ``&lt; br&gt;`` tags into spaces.
+    * Repair malformed bold delimiters: ``****Text****`` -> ``**Text**``,
+      ``**Text****`` -> ``**Text**`` and ``**Label: **`` -> ``**Label:**``.
+    * Map Wingdings checkbox glyphs to ``☐`` only in checkbox positions: a
+      standalone ``£`` not followed by a digit, ``(Ö)``, a standalone ``Ö``
+      cell, or a leading ``¡ `` in a cell/line.
+    """
+    out = []
+    in_fence = False
+    for line in (markdown or "").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        segments = line.split("`")
+        for i in range(0, len(segments), 2):
+            seg = segments[i]
+            if not seg:
+                continue
+            seg = html.unescape(seg)
+            seg = seg.replace("\u00a0", " ")
+            seg = re.sub(r"<\s*br\s*/?\s*>", " ", seg, flags=re.IGNORECASE)
+            seg = re.sub(r"\*{4,}([^*\n]+?)\*{4,}", r"**\1**", seg)
+            seg = re.sub(r"(\*\*[^*\n]+?)\*{4,}", r"\1**", seg)
+            seg = re.sub(r"(\*\*(?!\s)[^*\n]+?[^\s*])\s+(\*\*)", r"\1\2", seg)
+            seg = seg.replace("(Ö)", "(☐)")
+            seg = re.sub(r"(?<![A-Za-z0-9])£(?=\s*[^\d\s|]|\s*\||\s*$)", "☐", seg)
+            seg = re.sub(r"(^|\|\s*)¡(?=\s+\S)", r"\1☐", seg)
+            seg = re.sub(r"(^|\|\s*)Ö(?=\s*(?:\||$))", r"\1☐", seg)
+            segments[i] = seg
+        out.append("`".join(segments))
+    return "\n".join(out)
+
+
+def _clean_toc_list_markers(markdown: str) -> str:
+    """Drop list bullets from table-of-contents lines with dot leaders."""
+    out = []
+    in_fence = False
+    for line in (markdown or "").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        m = re.match(r"^([ \t]*)[-*+]\s+(.*)$", line)
+        if m and _TOC_DOTS_RE.search(m.group(2)) and re.search(r"\d+\s*$", m.group(2)):
+            out.append(m.group(1) + m.group(2))
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def _dedupe_headings(markdown: str) -> str:
+    """Drop consecutive duplicate headings and demote repeated labels.
+
+    OpenDataLoader emits the same heading twice in a row for some lists
+    (``## List of Tables`` twice). Headings without a section number that
+    repeat three or more times in the document are figure/diagram labels
+    (for example chart axis titles), so they become plain text.
+    """
+    lines = (markdown or "").splitlines()
+    counts = {}
+    for line in lines:
+        m = re.match(r"^#{1,6}\s+(.*?)\s*#*\s*$", line)
+        if m:
+            key = re.sub(r"\s+", " ", m.group(1)).strip()
+            counts[key] = counts.get(key, 0) + 1
+    repeated_labels = {
+        k for k, c in counts.items()
+        if c >= 3 and not re.match(r"^(?:\d|[IVXLCDM]+[.)]\s|(?:Phần|Chương|Mục|Điều)\s)", k, re.IGNORECASE)
+    }
+    out = []
+    prev_heading = None
+    in_fence = False
+    for line in lines:
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            prev_heading = None
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        m = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        if not m:
+            if line.strip():
+                prev_heading = None
+            out.append(line)
+            continue
+        text = re.sub(r"\s+", " ", m.group(2)).strip()
+        if text == prev_heading:
+            continue
+        prev_heading = text
+        if text in repeated_labels:
+            out.append(text)
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def _prose_like_cell(cell: str) -> bool:
+    c = (cell or "").strip()
+    if not c:
+        return False
+    return len(c) >= 55 and len(c.split()) >= 8
+
+
+def _demote_prose_tables(markdown: str) -> str:
+    """Turn layout tables full of prose back into text.
+
+    OpenDataLoader sometimes wraps a whole CV/form page in a pipe table when
+    dates or labels are right-aligned. Such a table has a high share of long
+    sentence-like cells. Data tables (datasheets, statements) keep short
+    cells, so the rule only fires when at least 45% of non-empty cells are
+    prose-like and the table has at most 6 columns.
+    """
+    lines = (markdown or "").splitlines()
+    out = []
+    i = 0
+    n = len(lines)
+    in_fence = False
+    while i < n:
+        line = lines[i]
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            i += 1
+            continue
+        if in_fence or not line.strip().startswith("|"):
+            out.append(line)
+            i += 1
+            continue
+        group = [line]
+        i += 1
+        while i < n and lines[i].strip().startswith("|"):
+            group.append(lines[i])
+            i += 1
+        rows = []
+        for gl in group:
+            if _md_table_separator(gl):
+                continue
+            cells = [_clean_md_table_cell(c) for c in _split_md_table_row(gl)]
+            if any(cells):
+                rows.append(cells)
+        cells = [c for r in rows for c in r if c]
+        width = max((len(r) for r in rows), default=0)
+        prose = sum(1 for c in cells if _prose_like_cell(c))
+        if rows and cells and width <= 6 and prose / len(cells) >= 0.45:
+            blocks = []
+            for r in rows:
+                parts = []
+                for c in r:
+                    if not c:
+                        continue
+                    if _BULLET_GLYPH_RE.match(c):
+                        c = "- " + _BULLET_GLYPH_RE.sub("", c)
+                    parts.append(c)
+                if parts:
+                    blocks.append(" ".join(parts))
+            out.append("\n\n".join(blocks))
+        else:
+            out.extend(group)
+    return "\n".join(out)
+
+
+def _block_tokens(raw: str):
+    # Same word tokens as the corpus word-recall proxy, case-sensitive.
+    return re.findall(r"\w+", raw or "", flags=re.UNICODE)
+
+
+def _drop_duplicate_blocks(markdown: str) -> str:
+    """Remove a block that repeats another block on the same page.
+
+    Duplicates come from the engine writing a text block and then a table with
+    the same content, or from form text repeated inside a layout table. Only
+    blocks with at least 10 words are compared. When one block is contained in
+    the other (90% token overlap), the larger block is kept; a table wins over
+    prose of similar size because it keeps the column structure.
+    """
+    from collections import Counter
+    parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+    out = []
+    for part in parts:
+        if not part:
+            out.append(part)
+            continue
+        if _PAGE_MARKER_FULL_RE.match(part.strip()):
+            out.append("\n\n" + part.strip() + "\n\n")
+            continue
+        blocks = [b for b in re.split(r"\n{2,}", part) if b.strip()]
+        kept = []  # (raw, tokens list, is_table)
+        result = []
+        for blk in blocks:
+            raw = blk.strip("\n")
+            toks = _block_tokens(raw)
+            is_table = any(l.strip().startswith("|") for l in raw.splitlines())
+            has_heading = any(l.lstrip().startswith("#") for l in raw.splitlines())
+            if len(toks) < 10 or has_heading or raw.lstrip().startswith(("```", "<!--")):
+                kept.append((raw, toks, is_table))
+                result.append(raw)
+                continue
+            tok_counter = Counter(toks)
+            duplicate_idx = None
+            drop_new = False
+            for idx, (eraw, etoks, etable) in enumerate(kept):
+                if len(etoks) < 10 or is_table == etable:
+                    continue
+                if any(l.lstrip().startswith("#") for l in eraw.splitlines()):
+                    continue
+                ecount = Counter(etoks)
+                # Only a text block that is contained in a table block is a
+                # duplicate echo. A prose block with extra words (or a table
+                # block in a prose block) is kept so no unique text is lost.
+                if is_table:
+                    if all(tok_counter[w] >= c for w, c in ecount.items()):
+                        duplicate_idx = idx  # replace earlier prose with table
+                        break
+                else:
+                    if all(ecount[w] >= c for w, c in tok_counter.items()):
+                        duplicate_idx = idx  # table came first; drop this prose
+                        drop_new = True
+                        break
+            if duplicate_idx is None:
+                kept.append((raw, toks, is_table))
+                result.append(raw)
+                continue
+            if drop_new:
+                continue
+            eraw, etoks, etable = kept[duplicate_idx]
+            kept[duplicate_idx] = (raw, toks, is_table)
+            try:
+                pos = result.index(eraw)
+                result[pos] = raw
+            except ValueError:
+                result.append(raw)
+        out.append("\n\n" + "\n\n".join(result) + "\n\n")
+    text = re.sub(r"\n{3,}", "\n\n", "".join(out))
+    if not (markdown or "").endswith("\n"):
+        text = text.rstrip("\n")
+    return text
+
+
+_CASE_TOKEN_RE = re.compile(r"[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ0-9'’\-]*")
+
+
+def _looks_case_garbled(token: str) -> bool:
+    if len(token) < 2 or not token.isalpha():
+        return False
+    if token.islower() or token.isupper():
+        return False
+    return not (token[0].isupper() and token[1:].islower())
+
+
+def _align_case_with_pdf(markdown: str, pdf_path) -> str:
+    """Fix mixed-case noise by reading the same word from the PDF text layer.
+
+    Some PDFs encode mixed case with per-character fonts; OpenDataLoader then
+    emits ``HeatHer SmitH`` while PyMuPDF reads ``Heather Smith``. For every
+    word whose case looks garbled, the majority surface form of the same
+    case-insensitive word in the PDF text layer is used. Words that already
+    look normal, and words that match the PDF form, are left unchanged.
+    """
+    if not pdf_path:
+        return markdown
+    try:
+        import pymupdf
+        from collections import Counter
+        counts = {}
+        with pymupdf.open(str(pdf_path)) as doc:
+            for page in doc:
+                for m in _CASE_TOKEN_RE.finditer(page.get_text("text") or ""):
+                    tok = m.group(0)
+                    key = tok.lower()
+                    bucket = counts.setdefault(key, Counter())
+                    bucket[tok] += 1
+    except Exception:
+        return markdown
+    if not counts:
+        return markdown
+    preferred = {k: c.most_common(1)[0][0] for k, c in counts.items()}
+    if not preferred:
+        return markdown
+
+    def _replace_token(m: re.Match) -> str:
+        tok = m.group(0)
+        if not _looks_case_garbled(tok):
+            return tok
+        want = preferred.get(tok.lower())
+        if want and want != tok:
+            return want
+        return tok
+
+    out = []
+    in_fence = False
+    for line in (markdown or "").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence:
+            out.append(line)
+            continue
+        segments = line.split("`")
+        for i in range(0, len(segments), 2):
+            segments[i] = _CASE_TOKEN_RE.sub(_replace_token, segments[i])
+        out.append("`".join(segments))
+    return "\n".join(out)
+
+
 def _is_false_heading_text(text: str, *, page_no: int = 0) -> str:
     """Return a non-empty reason when text must not be a Markdown heading."""
     t = (text or "").strip()
     if not t:
         return "empty"
+    if re.match(r"^(?:Page\s+)?\d+\s+of\s+\d+\b", t, re.IGNORECASE):
+        return "page_header"
+    if re.search(r"\bCat\.\s*No\.\s*\w+|\bsee page \d+", t, re.IGNORECASE):
+        return "page_footer"
+    if t.startswith(")") or (("=" in t or "^" in t) and re.search(r"[A-Za-z]", t) and len(t) < 80):
+        return "math_label"
+    if re.match(r"^(?:Bên|Party)\s+[A-Z]\b", t):
+        return "signature_label"
+    toks = t.split()
+    if len(toks) >= 2 and all(0 < sum(c.islower() for c in tok) <= 1 and any(c.isupper() for c in tok)
+                             for tok in toks if tok.isalpha()):
+        if any(any(c.isupper() for c in tok) and any(c.islower() for c in tok) for tok in toks):
+            return "diagram_label"
+    if len(toks) == 1 and len(toks[0]) >= 18:
+        changes = sum(1 for a, b in zip(toks[0], toks[0][1:]) if a.islower() and b.isupper())
+        if changes >= 3:
+            return "diagram_label"
+    if t.endswith("{"):
+        return "code"
     if _BULLET_GLYPH_RE.match(t) or _PUA_RE.search(t):
         return "bullet_glyph"
     if _TOC_DOTS_RE.search(t) or re.search(r"\.{2,}\s*\d+\s*$", t):
@@ -1991,7 +2329,7 @@ def _normalize_vietnamese_punctuation(markdown: str) -> str:
         new = re.sub(r"([““‘])\s+", r"\1", new)
         new = re.sub(r"\s+([”’])", r"\1", new)
         new = re.sub(r"[ \t]+([,.;:!?])", r"\1", new)
-        new = re.sub(r"([,;:!?])(?=[^\s\d/\\)\]}\[\(])", r"\1 ", new)
+        new = re.sub(r"([,;:!?])(?=[^\s\d/\\)\]}\[\(*_`~])", r"\1 ", new)
         new = re.sub(r"(?<=[a-zà-ỹ])\.(?=[A-ZÀ-Ỹ](?![A-ZÀ-Ỹ]))", ". ", new)
         lead = re.match(r"^[ \t]*", new).group(0)
         body = re.sub(r"[ \t]{2,}", " ", new[len(lead):]).rstrip()
@@ -2570,7 +2908,13 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
       to its own heading line (e.g. "5.4. Case Studies").
     * Normalize heading levels: title #, sections ##, subsections ###.
     * Demote the arXiv stamp from a heading to plain text.
-    * Remove the list bullet in front of figure/table/algorithm captions.
+    * Remove the list bullet in front of figure/table/algorithm captions and
+      table-of-contents lines.
+    * Clean HTML entities, leaked <br> tags, malformed bold markers and
+      Wingdings checkbox glyphs.
+    * Demote repeated diagram labels and prose tables, and drop duplicate
+      text/table blocks on the same page.
+    * Align garbled word casing with the PDF text layer when pdf_path is given.
     """
     if not markdown:
         return markdown
@@ -2587,6 +2931,7 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _absorb_tab_table_header(text)
     text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
+    text = _clean_inline_formatting(text)
     if json_data is not None:
         text = _repair_opendataloader_lists(text, json_data)
     text = _strip_repeated_headers_footers(text)
@@ -2601,8 +2946,14 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _normalize_headings(text)
     if pdf_path:
         text = _repair_headings_with_pdf(text, pdf_path)
+    text = _dedupe_headings(text)
+    text = _clean_toc_list_markers(text)
     text = _absorb_tab_table_header(text)
     text = _normalize_markdown_tables(text)
+    text = _demote_prose_tables(text)
+    text = _drop_duplicate_blocks(text)
+    if pdf_path:
+        text = _align_case_with_pdf(text, pdf_path)
     # Tidy whitespace that the removals can leave behind.
     text = re.sub(r"[ \t]+\n", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")

@@ -51,6 +51,11 @@ tests/corpus_everyday/
 | [`cc_stmt_rbc`](cases/cc_stmt_rbc/) | Credit Card Statement | 1 | 83.84% | 0/0 | 6/7 (100.0%) | 1/1 (extra: 1, missC: 0) | 18/18 | 2/2 (vecLost: 1) |
 | [`lab_report_cbc`](cases/lab_report_cbc/) | Medical Lab Report | 1 | 100.0% | 1/2 | 0/0 (N/A) | 0/0 (extra: 0, missC: 0) | 0/0 | 4/4 (vecLost: 1) |
 
+## Fix round (repair layer)
+
+- Repair rules added in `TranVanMinhQuoc/PDFParser/HasTextLayer/utils.py` and tested in `tests/test_everyday_fixes.py` (9 tests): HTML entity/`<br>` decode, bold-spacing and `****` cleanup, Wingdings checkbox mapping, fake-heading demotion, duplicate/repeated heading cleanup, TOC/caption bullet cleanup, prose-table demotion, duplicate prose+table block removal, and PDF-text-layer case repair.
+- Java is not available in the fix environment, so `run_cases.py` was not re-run and the baseline `output.md`/`scores.json` files stay unchanged. `measure_fix.py` applies only the new repair functions to the recorded baseline outputs and writes `results_everyday_fix.json`. See `EVERYDAY_FIX_REPORT.md`.
+
 ## Nhóm lỗi chính phát hiện được
 
 - **Bảng (Table)**: mất bảng không viền (`lab_report_cbc`, `cc_stmt_rbc`), nuốt cả trang CV/form thành bảng 2 cột (`resume_brockport`, `tax_form_w9`), vỡ bảng & cắt chữ giữa từ (`vn_co_form`), gộp cột / thiếu cột (`bank_stmt_carson`, `datasheet_esp32`), dư bảng giả & mất số (`tax_form_w4`).

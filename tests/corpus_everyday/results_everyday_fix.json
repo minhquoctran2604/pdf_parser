@@ -1,0 +1,933 @@
+{
+  "method": "Measure the new everyday repair rules on the recorded baseline outputs.\n\nJava is not available in this environment, so OpenDataLoader cannot be\nre-run. This script takes each recorded `cases/<id>/output.md` (baseline =\nOpenDataLoader 2.7.0 + old repair layer) and applies only the new repair\nfunctions from `utils.py`, then compares measurable proxies before/after:\n\n* HTML entity, bold-gap, quadruple-star, Wingdings and leaked <br> counts\n* bulleted table-of-contents lines and bulleted Figure/Table captions\n* heading lines, consecutive duplicate headings and repeated label headings\n* pipe-table blocks / table lines and prose-layout tables\n* garbled-case word tokens (aligned with the PDF text layer)\n* word recall (case-sensitive multiset overlap) against the PyMuPDF text layer\n\nNo number in `results_everyday_fix.json` comes from a re-run of the engine.",
+  "cases": {
+    "arxiv_attention": {
+      "before": {
+        "chars": 41278,
+        "lines": 958,
+        "counts": {
+          "html_entities": 62,
+          "bold_gap": 2,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 30,
+          "consecutive_duplicates": 3,
+          "repeated_label_texts": 1
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "garbled_case_tokens": 68,
+        "garbled_case_examples": [
+          "arXiv",
+          "GPUs",
+          "RNNs"
+        ],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6365,
+          "recall_%": 98.64
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 40957,
+        "lines": 956,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 23,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "garbled_case_tokens": 68,
+        "garbled_case_examples": [
+          "arXiv",
+          "GPUs",
+          "RNNs"
+        ],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6361,
+          "recall_%": 98.57
+        },
+        "dedupe_blocks_removed": 1
+      }
+    },
+    "bank_stmt_carson": {
+      "before": {
+        "chars": 15462,
+        "lines": 254,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 1,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 4,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 11,
+        "table_lines": 121,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 15458,
+        "lines": 254,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 3,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 11,
+        "table_lines": 121,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "bank_stmt_cibc": {
+      "before": {
+        "chars": 1514,
+        "lines": 52,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 1391,
+        "lines": 50,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 1
+      }
+    },
+    "cc_stmt_rbc": {
+      "before": {
+        "chars": 2680,
+        "lines": 105,
+        "counts": {
+          "html_entities": 1,
+          "bold_gap": 0,
+          "quadruple_stars": 1,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 2,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 9,
+        "garbled_case_tokens": 26,
+        "garbled_case_examples": [
+          "HeatHer",
+          "SmitH",
+          "aCtiVitY"
+        ],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 371,
+          "recall_%": 84.32
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 2674,
+        "lines": 105,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 2,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 9,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 394,
+          "recall_%": 89.55
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "datasheet_esp32": {
+      "before": {
+        "chars": 19589,
+        "lines": 460,
+        "counts": {
+          "html_entities": 3,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 8,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 16,
+          "consecutive_duplicates": 2,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 15,
+        "table_lines": 230,
+        "garbled_case_tokens": 31,
+        "garbled_case_examples": [
+          "GHz",
+          "SoC",
+          "GHz"
+        ],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3013,
+          "recall_%": 94.51
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 19493,
+        "lines": 454,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 13,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 14,
+        "table_lines": 229,
+        "garbled_case_tokens": 31,
+        "garbled_case_examples": [
+          "GHz",
+          "SoC",
+          "GHz"
+        ],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3007,
+          "recall_%": 94.32
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "datasheet_pico": {
+      "before": {
+        "chars": 27679,
+        "lines": 328,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 19,
+          "caption_bullet_lines": 5
+        },
+        "headings": {
+          "headings": 21,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "garbled_case_tokens": 21,
+        "garbled_case_examples": [
+          "MHz",
+          "kB",
+          "eXecute"
+        ],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 27631,
+        "lines": 328,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 21,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "garbled_case_tokens": 21,
+        "garbled_case_examples": [
+          "MHz",
+          "kB",
+          "eXecute"
+        ],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "invoice_en": {
+      "before": {
+        "chars": 850,
+        "lines": 31,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 2,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 848,
+        "lines": 31,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "lab_report_cbc": {
+      "before": {
+        "chars": 1634,
+        "lines": 87,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 2,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 3,
+        "garbled_case_examples": [
+          "dL",
+          "fL",
+          "dL"
+        ],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 1630,
+        "lines": 87,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 3,
+        "garbled_case_examples": [
+          "dL",
+          "fL",
+          "dL"
+        ],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "lease_agreement": {
+      "before": {
+        "chars": 15734,
+        "lines": 96,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 15734,
+        "lines": 96,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "resume_brockport": {
+      "before": {
+        "chars": 3833,
+        "lines": 80,
+        "counts": {
+          "html_entities": 2,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 27,
+        "garbled_case_tokens": 2,
+        "garbled_case_examples": [
+          "BlackBoard",
+          "BrightSpace"
+        ],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 3668,
+        "lines": 104,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 1,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 2,
+        "garbled_case_examples": [
+          "BlackBoard",
+          "BrightSpace"
+        ],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "resume_yorku": {
+      "before": {
+        "chars": 4371,
+        "lines": 62,
+        "counts": {
+          "html_entities": 1,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 4367,
+        "lines": 62,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "tax_form_w4": {
+      "before": {
+        "chars": 40768,
+        "lines": 515,
+        "counts": {
+          "html_entities": 72,
+          "bold_gap": 2,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 36,
+          "toc_bullet_lines": 1,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 16,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 27,
+        "table_lines": 107,
+        "garbled_case_tokens": 1,
+        "garbled_case_examples": [
+          "IRAs"
+        ],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6480,
+          "recall_%": 99.91
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 39327,
+        "lines": 543,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 14,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 25,
+        "table_lines": 61,
+        "garbled_case_tokens": 1,
+        "garbled_case_examples": [
+          "IRAs"
+        ],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6479,
+          "recall_%": 99.89
+        },
+        "dedupe_blocks_removed": 6
+      }
+    },
+    "tax_form_w9": {
+      "before": {
+        "chars": 44507,
+        "lines": 441,
+        "counts": {
+          "html_entities": 26,
+          "bold_gap": 1,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 58,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 19,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 6,
+        "table_lines": 58,
+        "garbled_case_tokens": 5,
+        "garbled_case_examples": [
+          "TINs",
+          "TINs",
+          "OrderForms"
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 43315,
+        "lines": 471,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 19,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 17,
+        "garbled_case_tokens": 5,
+        "garbled_case_examples": [
+          "TINs",
+          "TINs",
+          "OrderForms"
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        },
+        "dedupe_blocks_removed": 1
+      }
+    },
+    "vn_co_form": {
+      "before": {
+        "chars": 3490,
+        "lines": 48,
+        "counts": {
+          "html_entities": 6,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 21,
+          "leaked_br": 5,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 23,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 462,
+          "recall_%": 99.78
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 3405,
+        "lines": 49,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 0,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 16,
+        "garbled_case_tokens": 0,
+        "garbled_case_examples": [],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        },
+        "dedupe_blocks_removed": 0
+      }
+    },
+    "vn_labor_contract": {
+      "before": {
+        "chars": 8647,
+        "lines": 118,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 12,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 1,
+        "garbled_case_examples": [
+          "CCCDsố"
+        ],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      },
+      "after": {
+        "chars": 8641,
+        "lines": 118,
+        "counts": {
+          "html_entities": 0,
+          "bold_gap": 0,
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "leaked_br": 0,
+          "toc_bullet_lines": 0,
+          "caption_bullet_lines": 0
+        },
+        "headings": {
+          "headings": 10,
+          "consecutive_duplicates": 0,
+          "repeated_label_texts": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "garbled_case_tokens": 1,
+        "garbled_case_examples": [
+          "CCCDsố"
+        ],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        },
+        "dedupe_blocks_removed": 0
+      }
+    }
+  }
+}
