@@ -1,0 +1,1456 @@
+{
+  "method": "Measure real 1077fdf outputs against round-2 proxy predictions and round-3 rules.\n\nAll numbers here are computed from recorded `cases/<id>/output.md` files and\nPyMuPDF text-layer/geometry proxies.  No OpenDataLoader engine re-run is done\n(Java is not available in this environment).",
+  "base": "pdf_parser_current.zip commit 1077fdf (bytes/hash verified)",
+  "engine_rerun": false,
+  "labels": {
+    "real_1077fdf": "recorded 1077fdf output.md in the input ZIP (real output)",
+    "old_46c2990": "recorded 46c2990 output.md (real output from the previous ZIP)",
+    "round2_proxy_prediction": "after block in results_everyday_fix2.json (proxy on 46c2990)",
+    "round3_proxy_after": "new round-3 helpers applied to the real 1077fdf output"
+  },
+  "cases": {
+    "arxiv_attention": {
+      "real_1077fdf": {
+        "chars": 40922,
+        "lines": 956,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "table_widths": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6367,
+          "recall_%": 98.67
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 41040,
+        "lines": 963,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "table_widths": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6367,
+          "recall_%": 98.67
+        }
+      },
+      "old_46c2990": {
+        "chars": 40928,
+        "lines": 956,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "table_widths": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6361,
+          "recall_%": 98.57
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 4,
+        "table_lines": 25,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6361,
+          "recall_%": 98.57
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": false
+      }
+    },
+    "bank_stmt_carson": {
+      "real_1077fdf": {
+        "chars": 15244,
+        "lines": 249,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 10,
+        "table_lines": 117,
+        "table_widths": [
+          2,
+          5,
+          5,
+          5,
+          9,
+          7,
+          5,
+          4,
+          5,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2430,
+          "recall_%": 98.1
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 15392,
+        "lines": 257,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 10,
+        "table_lines": 117,
+        "table_widths": [
+          2,
+          5,
+          5,
+          5,
+          9,
+          7,
+          5,
+          4,
+          5,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2430,
+          "recall_%": 98.1
+        }
+      },
+      "old_46c2990": {
+        "chars": 15418,
+        "lines": 254,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 11,
+        "table_lines": 121,
+        "table_widths": [
+          2,
+          5,
+          5,
+          5,
+          9,
+          7,
+          5,
+          2,
+          5,
+          4,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 11,
+        "table_lines": 121,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": false,
+        "table_lines": false,
+        "counts": true,
+        "word_recall": false
+      }
+    },
+    "bank_stmt_cibc": {
+      "real_1077fdf": {
+        "chars": 1613,
+        "lines": 50,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "table_widths": [
+          4,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 1613,
+        "lines": 50,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "table_widths": [
+          4,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        }
+      },
+      "old_46c2990": {
+        "chars": 1391,
+        "lines": 50,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "table_widths": [
+          4,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 2,
+        "table_lines": 17,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "cc_stmt_rbc": {
+      "real_1077fdf": {
+        "chars": 2784,
+        "lines": 109,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 22,
+        "table_widths": [
+          3,
+          3,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 407,
+          "recall_%": 92.5
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 2685,
+        "lines": 105,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 22,
+        "table_widths": [
+          3,
+          3,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 406,
+          "recall_%": 92.27
+        }
+      },
+      "old_46c2990": {
+        "chars": 2676,
+        "lines": 105,
+        "counts": {
+          "quadruple_stars": 1,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 9,
+        "table_widths": [
+          3,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 394,
+          "recall_%": 89.55
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 3,
+        "table_lines": 22,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 407,
+          "recall_%": 92.5
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "datasheet_esp32": {
+      "real_1077fdf": {
+        "chars": 19634,
+        "lines": 455,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 16,
+        "table_lines": 228,
+        "table_widths": [
+          3,
+          3,
+          4,
+          2,
+          2,
+          5,
+          7,
+          4,
+          4,
+          4,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3006,
+          "recall_%": 94.29
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 19747,
+        "lines": 461,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 16,
+        "table_lines": 228,
+        "table_widths": [
+          3,
+          3,
+          4,
+          2,
+          2,
+          5,
+          7,
+          4,
+          4,
+          4,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3006,
+          "recall_%": 94.29
+        }
+      },
+      "old_46c2990": {
+        "chars": 19320,
+        "lines": 454,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 15,
+        "table_lines": 230,
+        "table_widths": [
+          3,
+          3,
+          4,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3003,
+          "recall_%": 94.2
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 15,
+        "table_lines": 230,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3003,
+          "recall_%": 94.2
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": false,
+        "table_lines": false,
+        "counts": false,
+        "word_recall": false
+      }
+    },
+    "datasheet_pico": {
+      "real_1077fdf": {
+        "chars": 27631,
+        "lines": 328,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "table_widths": [
+          2
+        ],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 27818,
+        "lines": 338,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "table_widths": [
+          2
+        ],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        }
+      },
+      "old_46c2990": {
+        "chars": 27631,
+        "lines": 328,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "table_widths": [
+          2
+        ],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 1,
+        "table_lines": 4,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "invoice_en": {
+      "real_1077fdf": {
+        "chars": 848,
+        "lines": 31,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "table_widths": [
+          2,
+          5,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 848,
+        "lines": 31,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "table_widths": [
+          2,
+          5,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        }
+      },
+      "old_46c2990": {
+        "chars": 848,
+        "lines": 31,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "table_widths": [
+          2,
+          5,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 3,
+        "table_lines": 13,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "lab_report_cbc": {
+      "real_1077fdf": {
+        "chars": 1884,
+        "lines": 81,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 26,
+        "table_widths": [
+          4
+        ],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 1884,
+        "lines": 81,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 26,
+        "table_widths": [
+          4
+        ],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        }
+      },
+      "old_46c2990": {
+        "chars": 1630,
+        "lines": 87,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 1,
+        "table_lines": 26,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "lease_agreement": {
+      "real_1077fdf": {
+        "chars": 15733,
+        "lines": 96,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 15733,
+        "lines": 96,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        }
+      },
+      "old_46c2990": {
+        "chars": 15733,
+        "lines": 96,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 0,
+        "table_lines": 0,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "resume_brockport": {
+      "real_1077fdf": {
+        "chars": 3668,
+        "lines": 104,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 3668,
+        "lines": 104,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        }
+      },
+      "old_46c2990": {
+        "chars": 3668,
+        "lines": 104,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 0,
+        "table_lines": 0,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "resume_yorku": {
+      "real_1077fdf": {
+        "chars": 4367,
+        "lines": 62,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 4367,
+        "lines": 62,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        }
+      },
+      "old_46c2990": {
+        "chars": 4367,
+        "lines": 62,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 0,
+        "table_lines": 0,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "tax_form_w4": {
+      "real_1077fdf": {
+        "chars": 39571,
+        "lines": 544,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "table_blocks": 22,
+        "table_lines": 53,
+        "table_widths": [
+          4,
+          2,
+          2,
+          13,
+          8,
+          9,
+          8,
+          6,
+          13,
+          2,
+          13,
+          10,
+          8,
+          6,
+          5,
+          9,
+          13,
+          2,
+          13,
+          6,
+          8,
+          13
+        ],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6478,
+          "recall_%": 99.88
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 39571,
+        "lines": 544,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "table_blocks": 22,
+        "table_lines": 53,
+        "table_widths": [
+          4,
+          2,
+          2,
+          13,
+          8,
+          9,
+          8,
+          6,
+          13,
+          2,
+          13,
+          10,
+          8,
+          6,
+          5,
+          9,
+          13,
+          2,
+          13,
+          6,
+          8,
+          13
+        ],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6478,
+          "recall_%": 99.88
+        }
+      },
+      "old_46c2990": {
+        "chars": 39327,
+        "lines": 541,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 4
+        },
+        "table_blocks": 25,
+        "table_lines": 61,
+        "table_widths": [
+          4,
+          4,
+          2,
+          2,
+          13,
+          8,
+          9,
+          5,
+          8,
+          6,
+          13,
+          2,
+          13,
+          10,
+          8,
+          6,
+          5,
+          9,
+          13,
+          2,
+          13,
+          7,
+          6,
+          8,
+          13
+        ],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6479,
+          "recall_%": 99.89
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 25,
+        "table_lines": 61,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6479,
+          "recall_%": 99.89
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": false,
+        "table_lines": false,
+        "counts": true,
+        "word_recall": false
+      }
+    },
+    "tax_form_w9": {
+      "real_1077fdf": {
+        "chars": 41676,
+        "lines": 488,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "table_blocks": 5,
+        "table_lines": 18,
+        "table_widths": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6491,
+          "recall_%": 99.54
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 41676,
+        "lines": 488,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "table_blocks": 5,
+        "table_lines": 18,
+        "table_widths": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6491,
+          "recall_%": 99.54
+        }
+      },
+      "old_46c2990": {
+        "chars": 43284,
+        "lines": 471,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 2
+        },
+        "table_blocks": 3,
+        "table_lines": 17,
+        "table_widths": [
+          2,
+          2,
+          2
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 3,
+        "table_lines": 17,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 2
+        },
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        },
+        "numbered_order_page1": [
+          3,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          1983,
+          3,
+          4,
+          5,
+          1,
+          8
+        ]
+      },
+      "matches_round2_prediction": {
+        "table_blocks": false,
+        "table_lines": false,
+        "counts": false,
+        "word_recall": false
+      }
+    },
+    "vn_co_form": {
+      "real_1077fdf": {
+        "chars": 3172,
+        "lines": 47,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 3172,
+        "lines": 47,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        }
+      },
+      "old_46c2990": {
+        "chars": 3401,
+        "lines": 49,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 1,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 2,
+        "table_lines": 16,
+        "table_widths": [
+          3,
+          5
+        ],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 0,
+        "table_lines": 0,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        },
+        "numbered_order_page1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    },
+    "vn_labor_contract": {
+      "real_1077fdf": {
+        "chars": 8641,
+        "lines": 118,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        }
+      },
+      "round3_proxy_after": {
+        "chars": 8641,
+        "lines": 118,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        }
+      },
+      "old_46c2990": {
+        "chars": 8641,
+        "lines": 118,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "table_widths": [],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        }
+      },
+      "round2_proxy_prediction": {
+        "table_blocks": 0,
+        "table_lines": 0,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        },
+        "numbered_order_page1": []
+      },
+      "matches_round2_prediction": {
+        "table_blocks": true,
+        "table_lines": true,
+        "counts": true,
+        "word_recall": true
+      }
+    }
+  }
+}

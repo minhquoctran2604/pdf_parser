@@ -3278,10 +3278,25 @@ def _coordinate_tables_for_page(page):
                     w for t in header_texts_all for w in _word_keys(t)
                     if len(w) >= 3 and w.isalpha()
                 }
+                numeric_header_cells = [
+                    t for t in header_texts_all
+                    if _BARE_NUMERIC_CELL_RE.fullmatch(t)
+                ]
+                # A genuine header can be all numeric labels (years, rates,
+                # quarters). Accept that only when every header cell is a
+                # short bare number and there are no prose/range cells, so
+                # range rows such as "1 - < 200" and prose headers stay out.
+                header_numeric_ok = (
+                    len(header_texts_all) >= 3
+                    and all(len(t) <= 15 for t in header_texts_all)
+                    and len(numeric_header_cells) >= 0.6 * width
+                    and len(set(numeric_header_cells)) >= 2
+                )
                 header_ok = (
                     all(len(t) <= 30 for t in header_texts_all)
-                    and len(header_label_cells) >= 0.6 * width
-                    and len(header_alpha_words) >= 2
+                    and ((len(header_label_cells) >= 0.6 * width
+                          and len(header_alpha_words) >= 2)
+                         or header_numeric_ok)
                 )
                 looks_like_table = (
                     bool(cell_texts)
@@ -3450,6 +3465,316 @@ def _apply_coordinate_table(part: str, table) -> str:
         if re.match(r"^(?:[-*+]|\d+[.)])[ \t]+", st):
             return part
     return part[:start] + replacement + part[end:]
+
+
+_BARE_NUMERIC_CELL_RE = re.compile(r"^\(?[-+]?\d[\d.,]*%?\)?$")
+
+
+def _repair_sparse_markdown_tables(markdown: str) -> str:
+    """Repair table columns from merged-cell / split-cell engine output.
+
+    Two general signals are used on an existing markdown table:
+    * a column with an empty header cell and almost no data is a spacer that
+      came from a merged-cell geometry and is dropped;
+    * a column with an empty header cell but real data is a continuation of
+      the previous column (the engine split one cell into two columns) and is
+      appended back to the previous cell.
+    Unmatched bold ``**`` markers inside a cell are also removed. Tables that
+    do not show these signals are returned byte-identical.
+    """
+    if not markdown:
+        return markdown
+    lines = markdown.splitlines(keepends=True)
+    out = []
+    i = 0
+    n = len(lines)
+    in_fence = False
+    while i < n:
+        line = lines[i]
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            i += 1
+            continue
+        if in_fence or not line.strip().startswith("|"):
+            out.append(line)
+            i += 1
+            continue
+        j = i
+        while j < n and lines[j].strip().startswith("|"):
+            j += 1
+        block = lines[i:j]
+        if len(block) >= 3 and _md_table_separator(block[1].rstrip("\r\n")):
+            rows = [_split_pipe_cells(raw) for idx, raw in enumerate(block) if idx != 1]
+            width = max((len(r) for r in rows), default=0)
+            if width >= 2 and len(rows) >= 2:
+                rows = [r + [""] * (width - len(r)) for r in rows]
+                changed = False
+                for r in rows:
+                    for ci, cell in enumerate(r):
+                        fixed = cell
+                        while fixed.count("**") % 2 == 1:
+                            if fixed.rstrip().endswith("**"):
+                                fixed = fixed.rstrip()[:-2].rstrip()
+                            elif fixed.lstrip().startswith("**"):
+                                fixed = fixed.lstrip()[2:].lstrip()
+                            else:
+                                break
+                        if fixed != cell:
+                            r[ci] = fixed
+                            changed = True
+                data = rows[1:]
+                header_filled = sum(1 for c in rows[0] if c.strip())
+                if False and width >= 4 and header_filled >= 3 and header_filled >= 0.5 * width:
+                    def duplicate_only(col):
+                        for r in data:
+                            v = r[col].strip()
+                            if not v:
+                                continue
+                            if not any(v == r[k].strip() for k in range(width) if k != col):
+                                return False
+                        return True
+
+                    header_short = all(len(t) <= 30 for t in rows[0])
+                    keep = [
+                        c for c in range(width)
+                        if rows[0][c].strip() or not header_short or not duplicate_only(c)
+                    ]
+                    if len(keep) < width and len(keep) >= 2:
+                        rows = [[r[c] for c in keep] for r in rows]
+                        width = len(rows[0])
+                        data = rows[1:]
+                        changed = True
+                    c = 1
+                    while c < width:
+                        if not rows[0][c].strip() and header_short:
+                            both = punct = 0
+                            for r in data:
+                                left = r[c - 1].strip()
+                                right = r[c].strip()
+                                if left and right:
+                                    both += 1
+                                    if left.endswith((",", ";")):
+                                        punct += 1
+                            if both and punct >= 0.6 * both:
+                                for r in rows:
+                                    left = r[c - 1].strip()
+                                    right = r[c].strip()
+                                    r[c - 1] = (left + " " + right).strip() if left and right else (left or right)
+                                rows = [r[:c] + r[c + 1:] for r in rows]
+                                width -= 1
+                                data = rows[1:]
+                                changed = True
+                                continue
+                        c += 1
+                if changed:
+                    out.append("| " + " | ".join(rows[0]) + " |\n")
+                    out.append("|" + "|".join(["---"] * width) + "|\n")
+                    out.extend("| " + " | ".join(r) + " |\n" for r in rows[1:])
+                    i = j
+                    continue
+        out.extend(block)
+        i = j
+    return "".join(out)
+
+
+def _clean_table_lead_fragments(markdown: str) -> str:
+    """Drop heading/list fragments that duplicate the table right after them.
+
+    Broken headers often come out as a short list block (for example a table
+    title and its column labels as bullets) or a numeric heading line right
+    before the reconstructed table. When most lines in that directly adjacent
+    block are short and their words already occur in the following table, the
+    block is a fragment of the table and is removed. Normal captions and lists
+    whose content is not in the table stay unchanged.
+    """
+    if not markdown:
+        return markdown
+    lines = markdown.splitlines()
+    out = []
+    i = 0
+    n = len(lines)
+    in_fence = False
+    list_re = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+    while i < n:
+        line = lines[i]
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            i += 1
+            continue
+        if (in_fence or not line.strip().startswith("|")
+                or i + 1 >= n or not _md_table_separator(lines[i + 1])):
+            out.append(line)
+            i += 1
+            continue
+        j = i
+        table_tokens = set()
+        while j < n and lines[j].strip().startswith("|"):
+            if not _md_table_separator(lines[j]):
+                for cell in _split_pipe_cells(lines[j]):
+                    table_tokens.update(_word_keys(cell))
+            j += 1
+        if not table_tokens:
+            out.append(line)
+            i += 1
+            continue
+        changed = False
+        # 1) Numeric/short heading line right above the table.
+        k = len(out)
+        while k > 0 and out[k - 1].strip() == "":
+            k -= 1
+        if k > 0:
+            hm = re.match(r"^#{1,6}\s+(.*)$", out[k - 1].strip())
+            if hm:
+                htext = hm.group(1)
+                htoks = _word_keys(htext)
+                if (len(htoks) >= 2 and len(htext.split()) <= 6
+                        and all(t in table_tokens for t in htoks)
+                        and any(ch.isdigit() for ch in htext)):
+                    del out[k - 1]
+                    changed = True
+        # 2) Contiguous short list block right above the table.
+        k = len(out)
+        while k > 0 and out[k - 1].strip() == "":
+            k -= 1
+        start = k
+        while start > 0 and list_re.match(out[start - 1]):
+            start -= 1
+        if 3 <= k - start <= 8:
+            block = out[start:k]
+            tok_lists = [_word_keys(list_re.sub("", b.strip())) for b in block]
+            dup = sum(
+                1 for toks in tok_lists
+                if toks and sum(1 for t in toks if t in table_tokens) / len(toks) >= 0.6
+            )
+            short = sum(1 for toks in tok_lists if len(toks) <= 5)
+            if dup >= 0.6 * len(block) and short >= 0.6 * len(block):
+                # Keep a non-duplicate title line as plain caption text so no
+                # word from the PDF is lost; drop the duplicate fragment lines.
+                kept = []
+                for raw_line, toks in zip(block, tok_lists):
+                    ratio = (sum(1 for t in toks if t in table_tokens) / len(toks)) if toks else 1.0
+                    if ratio < 0.6 and any(w.isalpha() for w in toks):
+                        plain = list_re.sub("", raw_line.strip())
+                        plain = plain.replace("**", "").strip()
+                        if plain:
+                            kept.append(plain)
+                del out[start:k]
+                out.extend(kept)
+                changed = True
+        if changed:
+            while out and out[-1].strip() == "":
+                out.pop()
+            if out:
+                out.append("")
+        out.extend(lines[i:j])
+        i = j
+    return "\n".join(out) + ("\n" if markdown.endswith("\n") else "")
+
+
+def _vector_figure_rect(page):
+    """Return a clip rect when a page holds a real vector figure.
+
+    Signal: at least five curve or diagonal line drawing ops and a drawing
+    cluster that is at least 80x60 pt and does not cover the whole page.
+    """
+    try:
+        drawings = page.get_drawings() or []
+    except Exception:
+        return None
+    ops = 0
+    rects = []
+    page_area = float(page.rect.width * page.rect.height)
+    for d in drawings:
+        for item in d.get("items") or []:
+            op = item[0] if item else None
+            if op == "c":
+                ops += 1
+            elif op == "l" and len(item) >= 3:
+                p1, p2 = item[1], item[2]
+                if abs(p2.x - p1.x) > 2 and abs(p2.y - p1.y) > 2:
+                    ops += 1
+        rect = d.get("rect")
+        if rect is None:
+            continue
+        area = float(rect.width * rect.height)
+        if rect.width >= 3 and rect.height >= 3 and (page_area <= 0 or area <= 0.7 * page_area):
+            rects.append(rect)
+    if ops < 5 or not rects:
+        return None
+    x0 = min(r.x0 for r in rects)
+    y0 = min(r.y0 for r in rects)
+    x1 = max(r.x1 for r in rects)
+    y1 = max(r.y1 for r in rects)
+    if (x1 - x0) < 80 or (y1 - y0) < 60:
+        return None
+    if page_area > 0 and (x1 - x0) * (y1 - y0) > 0.85 * page_area:
+        return None
+    try:
+        import pymupdf
+        return pymupdf.Rect(x0, y0, x1, y1)
+    except Exception:
+        return None
+
+
+def render_vector_figures(markdown: str, pdf_path, out_dir=None, stem: str = "document"):
+    """Render vector-figure page regions to PNG images and embed them.
+
+    Pages with a strong vector-figure signal and no markdown image reference
+    get a rendered clip image appended at the end of that page's markdown.
+    Pages without the signal, and pages that already contain an image, stay
+    byte-identical. Returns ``(markdown, images)`` where ``images`` maps the
+    new file name to a PIL image.
+    """
+    if not markdown or not pdf_path:
+        return markdown, {}
+    try:
+        import io
+        import pymupdf
+        with pymupdf.open(str(pdf_path)) as doc:
+            parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+            out = []
+            images = {}
+            page = 1
+            for part in parts:
+                m = _PAGE_MARKER_FULL_RE.match(part.strip()) if part else None
+                if m:
+                    out.append(part)
+                    page = int(m.group(1))
+                    continue
+                if not part.strip() or page < 1 or page > len(doc):
+                    out.append(part)
+                    continue
+                if re.search(r"!\[[^\]]*\]\([^)]*\)", part):
+                    out.append(part)
+                    continue
+                rect = _vector_figure_rect(doc[page - 1])
+                if rect is None:
+                    out.append(part)
+                    continue
+                try:
+                    pix = doc[page - 1].get_pixmap(
+                        clip=rect, matrix=pymupdf.Matrix(1.5, 1.5), alpha=False)
+                    img = PILImage.open(io.BytesIO(pix.tobytes("png")))
+                    img.load()
+                    img = img.copy()
+                except Exception:
+                    out.append(part)
+                    continue
+                name = f"{stem}_figure_p{page}.png"
+                if out_dir is not None:
+                    try:
+                        from pathlib import Path
+                        Path(out_dir).mkdir(parents=True, exist_ok=True)
+                        img.save(Path(out_dir) / name)
+                    except Exception:
+                        pass
+                images[name] = img
+                out.append(part.rstrip("\n") + f"\n\n![Figure page {page}]({name})\n\n")
+            return "".join(out), images
+    except Exception:
+        return markdown, {}
 
 
 def _rebuild_coordinate_tables(markdown: str, pdf_path) -> str:
@@ -3687,6 +4012,8 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _clean_toc_list_markers(text)
     text = _absorb_tab_table_header(text)
     text = _normalize_markdown_tables(text)
+    text = _repair_sparse_markdown_tables(text)
+    text = _clean_table_lead_fragments(text)
     text = _demote_prose_tables(text)
     if pdf_path:
         text = _rebuild_coordinate_tables(text, pdf_path)

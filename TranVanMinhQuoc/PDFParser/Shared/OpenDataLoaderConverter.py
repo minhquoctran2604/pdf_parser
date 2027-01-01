@@ -433,6 +433,17 @@ class OpenDataLoaderConverter:
             logger.warning("Inline emphasis restore failed: %s", exc)
 
         markdown, images = self._extract_images(markdown, out_dir, stem)
+        try:
+            try:
+                from ..HasTextLayer import utils as has_utils
+            except Exception:
+                from HasTextLayer import utils as has_utils
+            markdown, vector_images = has_utils.render_vector_figures(
+                markdown, str(pdf_path), out_dir=out_dir, stem=stem
+            )
+            images.update(vector_images)
+        except Exception as exc:
+            logger.warning("Vector figure rendering failed: %s", exc)
         doc_meta["output_dir"] = str(out_dir)
         logger.info(
             "OpenDataLoader: %s -> %d image(s), page_count=%s, tables_repaired=%s",

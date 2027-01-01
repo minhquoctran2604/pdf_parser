@@ -93,6 +93,52 @@ def _compact_sparse_rows(cleaned: List[List[str]]) -> List[List[str]]:
             break
     while len(cleaned[0]) > 2 and all(not r[-1] for r in cleaned):
         cleaned = [r[:-1] for r in cleaned]
+    # Sparse merged-cell grids: drop an empty-header spacer column that has
+    # almost no data, then fold an empty-header continuation column back into
+    # the previous column (the extractor split one visual cell into two).
+    header_filled = sum(1 for c in cleaned[0] if str(c).strip()) if cleaned else 0
+    if (len(cleaned) > 1 and len(cleaned[0]) >= 4
+            and header_filled >= 3 and header_filled >= 0.5 * len(cleaned[0])):
+        width = len(cleaned[0])
+        data = cleaned[1:]
+
+        def duplicate_only(col):
+            for r in data:
+                v = r[col].strip()
+                if not v:
+                    continue
+                if not any(v == r[k].strip() for k in range(width) if k != col):
+                    return False
+            return True
+
+        header_short = all(len(str(t)) <= 30 for t in cleaned[0])
+        keep = [
+            c for c in range(width)
+            if str(cleaned[0][c]).strip() or not header_short or not duplicate_only(c)
+        ]
+        if len(keep) < width and len(keep) >= 2:
+            cleaned = [[r[c] for c in keep] for r in cleaned]
+        width = len(cleaned[0])
+        c = 1
+        while c < width:
+            if not str(cleaned[0][c]).strip() and header_short:
+                both = punct = 0
+                for r in cleaned[1:]:
+                    left = str(r[c - 1]).strip()
+                    right = str(r[c]).strip()
+                    if left and right:
+                        both += 1
+                        if left.endswith((",", ";")):
+                            punct += 1
+                if both and punct >= 0.6 * both:
+                    for r in cleaned:
+                        left = str(r[c - 1]).strip()
+                        right = str(r[c]).strip()
+                        r[c - 1] = (left + " " + right).strip() if left and right else (left or right)
+                    cleaned = [r[:c] + r[c + 1:] for r in cleaned]
+                    width -= 1
+                    continue
+            c += 1
     # Wrapped header: second row holds one dangling cell under a header
     # cell and nothing else -> fold it into that header cell.
     if len(cleaned) > 2:
@@ -243,6 +289,33 @@ def _is_toc_rows(rows: List[List[Any]]) -> bool:
     return dotted >= max(1, int(len(rows) * 0.4))
 
 
+def _pdf_table_quality_ok(rows: List[List[str]], ncols: int) -> bool:
+    """Reject sparse merged-cell misdetections from PyMuPDF find_tables."""
+    if not rows or ncols < 2:
+        return False
+    header = list(rows[0]) + [""] * (ncols - len(rows[0]))
+    header_filled = sum(1 for c in header if str(c).strip())
+    if header_filled < max(2, int(0.6 * ncols + 0.999)):
+        return False
+    if ncols > 4:
+        data = rows[1:]
+        if not data:
+            return False
+        filled = sum(
+            1 for r in data for c in range(ncols)
+            if c < len(r) and str(r[c]).strip()
+        )
+        if filled / float(ncols * len(data)) < 0.45:
+            return False
+        empty_cols = sum(
+            1 for c in range(ncols)
+            if all(not (c < len(r) and str(r[c]).strip()) for r in data)
+        )
+        if empty_cols > 0.25 * ncols:
+            return False
+    return True
+
+
 def _extract_pdf_tables(page) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     try:
@@ -263,10 +336,14 @@ def _extract_pdf_tables(page) -> List[Dict[str, Any]]:
         if len(rows) < 2:
             continue
         ncols = max((len(r) for r in rows), default=0)
-        # Allow wide tables (datasheets) up to 16 columns. Wider/misdetected
-        # tables are still skipped; existing correct wide markdown tables are
-        # protected below by the "already present" width check.
+        # Allow wide tables (datasheets) up to 16 columns, but only when the
+        # extraction looks like a real table: a mostly-filled header row and
+        # enough filled data cells. Merged-cell misdetections come back as a
+        # wide grid with empty header cells and sparse columns; those must not
+        # replace a coherent engine table.
         if ncols < 2 or ncols > 16:
+            continue
+        if not _pdf_table_quality_ok(rows, ncols):
             continue
         if _is_toc_rows(rows):
             continue

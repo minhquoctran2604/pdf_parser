@@ -24,11 +24,16 @@ try:  # imported as a package (pdf_parser.TranVanMinhQuoc.PDFParser.HasTextLayer
     from ..Shared import MarkerConverter, OpenDataLoaderConverter, QwenCaptioner
     from .models import ParsedOutput
     from . import utils
+    from . import formula_ocr as _formula_ocr
 except ImportError:  # run as a plain module/script from HasTextLayer/ or with PDFParser/ on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from Shared import MarkerConverter, OpenDataLoaderConverter, QwenCaptioner
     from models import ParsedOutput
     import utils
+    try:
+        import formula_ocr as _formula_ocr
+    except ImportError:
+        _formula_ocr = None
 
 logger = logging.getLogger(__name__)
 
@@ -340,6 +345,8 @@ class PDFParser:
             working_md = utils.postprocess_opendataloader_markdown(
                 working_md, json_data=json_data, pdf_path=pdf_path
             )
+        if _formula_ocr is not None and _formula_ocr.is_enabled():
+            working_md = _formula_ocr.annotate_formula_images(working_md, images)
         final_md = self._enrich_content(working_md, images)
         final_md = utils.clean_garbage_text(final_md)
 
