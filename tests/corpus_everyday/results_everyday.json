@@ -1,0 +1,4583 @@
+{
+  "corpus": null,
+  "created": null,
+  "notes": [
+    "No hand-labelled ground truth exists for these real documents. Metrics are automatic proxies from the PDF text layer and output markdown; see each part's 'method' field and CORPUS_VN_REPORT.md for definitions and quoted examples.",
+    "Qualitative cases: f_scanned has no text layer; g_legacy_tcvn3 is TCVN3 mojibake and the engine emitted no text at all."
+  ],
+  "cases": {
+    "tax_form_w9": {
+      "case": "tax_form_w9",
+      "case_label": null,
+      "doc_type": "Tax / Gov Form",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+      "output": {
+        "chars": 44507,
+        "lines": 441,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 8.79,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 6341,
+          "output_words": 7189,
+          "matched_words": 6321,
+          "word_accuracy_%": 99.68,
+          "word_precision_%": 87.93,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "br",
+              13
+            ],
+            [
+              "owner1",
+              2
+            ],
+            [
+              "14",
+              2
+            ],
+            [
+              "FormW-9",
+              1
+            ],
+            [
+              "tions",
+              1
+            ],
+            [
+              "ype",
+              1
+            ],
+            [
+              "1See",
+              1
+            ],
+            [
+              "2However",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 38188,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 14,
+          "out_headings": 19,
+          "found": 13,
+          "level_correct": 13,
+          "level_accuracy_%": 92.86,
+          "found_%": 92.86,
+          "false_output_headings_proxy": 6,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Request for Taxpayer Identification Number and Certification"
+            },
+            {
+              "level": 2,
+              "text": "Part I Taxpayer Identification Number (TIN)"
+            },
+            {
+              "level": 2,
+              "text": "Part II Certification"
+            },
+            {
+              "level": 2,
+              "text": "Line 1"
+            },
+            {
+              "level": 2,
+              "text": "Line 2"
+            },
+            {
+              "level": 2,
+              "text": "Line 4 Exemptions"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "1983. You must sign the certification or backup withholding will apply. If",
+              "expected_level": 2,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Purpose of Form"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Backup Withholding"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "What Is FATCA Reporting?"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Updating Your Information"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Penalties"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Specific Instructions"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Line 3a"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Line 3b"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Part I. Taxpayer Identification Number (TIN)"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Part II. Certification"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 50,
+        "output_items": 87,
+        "matched": 50,
+        "missing": 0,
+        "extra": 37,
+        "level_correct": 26,
+        "level_accuracy_%": 52.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "The number shown on this form is my correct taxpayer identification number (or I am waitin",
+            "level": 1
+          },
+          {
+            "text": "I am not subject to backup withholding because (a) I am exempt from backup withholding, or",
+            "level": 1
+          },
+          {
+            "text": "I am a U.S. citizen or other U.S. person (defined below); and",
+            "level": 1
+          },
+          {
+            "text": "The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA rep",
+            "level": 1
+          },
+          {
+            "text": "chapter 4 withholding, earlier.",
+            "level": 1
+          },
+          {
+            "text": "Part I of Form W-9. If you are providing Form W-9 to an FFI to document a joint account, e",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "Certify that the TIN you are giving is correct (or you are waiting for a",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Certify that you are not subject to backup withholding; or",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Claim exemption from backup withholding if you are a U.S. exempt",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Certify to your non-foreign status for purposes of withholding under",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Certify that FATCA code(s) entered on this form (if any) indicating",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "The treaty country. Generally, this must be the same treaty under",
+            "expected_level": 2,
+            "got_level": 3
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 5,
+        "output_tables": 6,
+        "output_tables_ge2cols": 6,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 5,
+        "columns_expected_total": 14,
+        "columns_matched": 14,
+        "columns_missing": 0,
+        "output_extra_tables": 1,
+        "ref_rows_total": 50,
+        "merged_cell_slots_proxy": 73,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 160,
+        "ref_column_counts": [
+          6,
+          2,
+          2,
+          2,
+          2
+        ],
+        "output_column_counts": [
+          6,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 1,
+          "output": 1,
+          "matched": 1,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 9,
+          "output": 11,
+          "matched": 9,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 3,
+          "output": 5,
+          "matched": 3,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 85,
+          "output": 85,
+          "matched": 85,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 85,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "tax_form_w4": {
+      "case": "tax_form_w4",
+      "case_label": null,
+      "doc_type": "Tax / Payroll Form",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "46313fcddfb5c3f0d842c79f9a511e1aa61f5c561f02f7f29ed8e55aa43c269f",
+      "output": {
+        "chars": 40768,
+        "lines": 515,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 10.34,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 6394,
+          "output_words": 7088,
+          "matched_words": 6384,
+          "word_accuracy_%": 99.84,
+          "word_precision_%": 90.07,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "br",
+              36
+            ],
+            [
+              "FormW-4",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 35512,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 17,
+          "out_headings": 16,
+          "found": 13,
+          "level_correct": 13,
+          "level_accuracy_%": 76.47,
+          "found_%": 76.47,
+          "false_output_headings_proxy": 3,
+          "false_examples": [
+            {
+              "level": 1,
+              "text": "For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q "
+            },
+            {
+              "level": 2,
+              "text": "CAUTION"
+            },
+            {
+              "level": 2,
+              "text": "Enter: {"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "▲ ! CAUTION",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "5 Federal scholarship tax credit (See www.irs.gov/FSTC.) a",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "8 American opportunity credit (See Pub. 970.)",
+              "expected_level": 2,
+              "kind": "numbered"
+            },
+            {
+              "text": "12 Credit for child and dependent care expenses (See Pub. 503.)",
+              "expected_level": 2,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Form W-4 (2027) (Keep for your records.) Page 3"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "General Instructions"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Future Developments"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Purpose of Form"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Specific Instructions"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "▲ ! CAUTION"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Specific Instructions (continued)"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Step 2(b)—Multiple Jobs Worksheet (Keep for your records.)"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Step 3—Credits Worksheet (Keep for your records.)"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "numbered",
+              "text": "5 Federal scholarship tax credit (See www.irs.gov/FSTC.) a"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 20,
+        "output_items": 125,
+        "matched": 20,
+        "missing": 0,
+        "extra": 105,
+        "level_correct": 5,
+        "level_accuracy_%": 25.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4",
+            "level": 1
+          },
+          {
+            "text": "Step 2:",
+            "level": 1
+          },
+          {
+            "text": "Step 3: Credits",
+            "level": 1
+          },
+          {
+            "text": "(a) Multiply the number of qualifying children under age 17 by $2,300............... 3(a) ",
+            "level": 1
+          },
+          {
+            "text": "(b) Multiply the number of other dependents by $500.. 3(b) $",
+            "level": 1
+          },
+          {
+            "text": "Step 4:",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "$8,960 if you have no qualifying children",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "$13,450 if you have one qualifying child",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "$18,880 if you have two qualifying children",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "$18,880 if you have three or more qualifying children",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "7.65% (0.0765) if you have no qualifying children",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "34% (0.34) if you have one qualifying child",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 4,
+        "output_tables": 27,
+        "output_tables_ge2cols": 27,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 4,
+        "columns_expected_total": 15,
+        "columns_matched": 15,
+        "columns_missing": 0,
+        "output_extra_tables": 23,
+        "ref_rows_total": 103,
+        "merged_cell_slots_proxy": 33,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 65,
+        "ref_column_counts": [
+          4,
+          5,
+          4,
+          2
+        ],
+        "output_column_counts": [
+          3,
+          4,
+          2,
+          4,
+          2,
+          2,
+          13,
+          8,
+          9,
+          5,
+          8,
+          6,
+          13,
+          2,
+          13,
+          10,
+          8,
+          6,
+          5,
+          9,
+          13,
+          2,
+          13,
+          7,
+          6,
+          8,
+          13
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 4,
+        "ref_raster_unique": 1,
+        "ref_raster_meaningful_unique": 1,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 1,
+        "output_image_refs": 1,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 1
+        },
+        "output_meaningful_ge32": 1,
+        "raster_recovered_est": 1,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 1,
+        "stray_examples": [
+          "Student 1 Student 2"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 5,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 20,
+          "output": 16,
+          "matched": 16,
+          "recall_%": 80.0,
+          "missing_examples": [
+            "(2027)",
+            "(2027)",
+            "(2027)",
+            "(2027)"
+          ]
+        },
+        "comma_decimal": {
+          "ref": 700,
+          "output": 696,
+          "matched": 694,
+          "recall_%": 99.14,
+          "missing_examples": [
+            "1,700",
+            "1,700",
+            "2,000",
+            "4,000",
+            "10,000",
+            "25,000"
+          ]
+        },
+        "dot_decimal": {
+          "ref": 19,
+          "output": 19,
+          "matched": 19,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 702,
+          "output": 698,
+          "matched": 696,
+          "recall_%": 99.15,
+          "missing_examples": [
+            "1,700",
+            "1,700",
+            "2,000",
+            "4,000",
+            "10,000",
+            "25,000"
+          ]
+        },
+        "tables_numeric_tokens": {
+          "ref": 231,
+          "output": 685,
+          "matched": 87,
+          "recall_%": 37.66,
+          "missing_examples": [
+            "4",
+            "4",
+            "2027",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "money_columns": {
+          "ref_columns": 1,
+          "ref_cells": 14,
+          "output_table_numeric_tokens": 685,
+          "matched_cells": 7,
+          "recall_%": 50.0,
+          "missing_examples": [
+            "8",
+            "9",
+            "10",
+            "11",
+            "13",
+            "14",
+            "15"
+          ]
+        }
+      }
+    },
+    "invoice_en": {
+      "case": "invoice_en",
+      "case_label": null,
+      "doc_type": "Invoice",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "c2de358a0974f9b047aed8e457def7d4b1b39170f44819ec3152b42db787d72e",
+      "output": {
+        "chars": 850,
+        "lines": 31,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.47,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 123,
+          "output_words": 123,
+          "matched_words": 123,
+          "word_accuracy_%": 100.0,
+          "word_precision_%": 100.0,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 678,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 1,
+          "out_headings": 1,
+          "found": 1,
+          "level_correct": 1,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Invoice"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 0,
+        "output_items": 0,
+        "matched": 0,
+        "missing": 0,
+        "extra": 0,
+        "level_correct": 0,
+        "level_accuracy_%": null,
+        "missing_examples": [],
+        "extra_examples": [],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 1,
+        "output_tables": 3,
+        "output_tables_ge2cols": 3,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 1,
+        "columns_expected_total": 2,
+        "columns_matched": 2,
+        "columns_missing": 0,
+        "output_extra_tables": 2,
+        "ref_rows_total": 5,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [
+          2
+        ],
+        "output_column_counts": [
+          2,
+          5,
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 1,
+        "ref_raster_unique": 1,
+        "ref_raster_meaningful_unique": 1,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 1,
+        "output_image_refs": 1,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 1,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 1,
+        "raster_recovered_est": 1,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 1,
+        "stray_examples": [
+          "ANZ Bank ACC # 1234 1234 BSB # 4321 432"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 8,
+          "output": 8,
+          "matched": 8,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 7,
+          "output": 14,
+          "matched": 7,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 14,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "resume_brockport": {
+      "case": "resume_brockport",
+      "case_label": null,
+      "doc_type": "Resume / CV",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "977844bd557ac4166045357d468db70812b3f75239b9554a00479eee21026f61",
+      "output": {
+        "chars": 3833,
+        "lines": 80,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.66,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 467,
+          "output_words": 486,
+          "matched_words": 467,
+          "word_accuracy_%": 100.0,
+          "word_precision_%": 96.09,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 4129,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 1,
+          "out_headings": 1,
+          "found": 1,
+          "level_correct": 1,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Andrea Welsh andreawelsh@gmail.com | Brockport, NY | 716-555-5555"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 0,
+        "output_items": 20,
+        "matched": 0,
+        "missing": 0,
+        "extra": 20,
+        "level_correct": 0,
+        "level_accuracy_%": null,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "Taught children ages 10-18 fundamentals of shooting, passing, and face-offs",
+            "level": 1
+          },
+          {
+            "text": "Communicated with parents and other coaches",
+            "level": 1
+          },
+          {
+            "text": "Provide customer service to students, faculty and community members",
+            "level": 1
+          },
+          {
+            "text": "Organize equipment throughout the office",
+            "level": 1
+          },
+          {
+            "text": "Learn new skills on a daily basis",
+            "level": 1
+          },
+          {
+            "text": "Presented at the 2019 NYS AHPERD Conference in Verona, NY",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 1,
+        "output_tables": 1,
+        "output_tables_ge2cols": 1,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 1,
+        "columns_expected_total": 2,
+        "columns_matched": 2,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 26,
+        "merged_cell_slots_proxy": 6,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 15,
+        "ref_column_counts": [
+          2
+        ],
+        "output_column_counts": [
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 18,
+          "output": 18,
+          "matched": 18,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 18,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "resume_yorku": {
+      "case": "resume_yorku",
+      "case_label": null,
+      "doc_type": "Resume / CV",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "8a5f6beffb25252130cf6eaedd23c295bf16c13a67ae0820c845555383aeff16",
+      "output": {
+        "chars": 4371,
+        "lines": 62,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.43,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 620,
+          "output_words": 587,
+          "matched_words": 574,
+          "word_accuracy_%": 92.58,
+          "word_precision_%": 97.79,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "extracurricular",
+              1
+            ],
+            [
+              "socioeconomic",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 4607,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 0,
+          "out_headings": 0,
+          "found": 0,
+          "level_correct": 0,
+          "level_accuracy_%": null,
+          "found_%": null,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": []
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 0,
+        "output_items": 15,
+        "matched": 0,
+        "missing": 0,
+        "extra": 15,
+        "level_correct": 0,
+        "level_accuracy_%": null,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "Completed 200 hours of hands-on classroom teaching experience resulting in a final perform",
+            "level": 1
+          },
+          {
+            "text": "Mentor teacher comments included: “Emily’s level of confidence and awareness of student ne",
+            "level": 1
+          },
+          {
+            "text": "Designed and instructed lessons in mathematics, language arts, science and social studies ",
+            "level": 1
+          },
+          {
+            "text": "Developed and taught a unit on ‘Communities around the World’ which encouraged children to",
+            "level": 1
+          },
+          {
+            "text": "Worked with small groups of students on developing their French reading and pronunciation ",
+            "level": 1
+          },
+          {
+            "text": "Demonstrated strong teamwork skills by organizing ‘Lunch and Learn’ meetings to share best",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 2,
+        "ref_raster_unique": 1,
+        "ref_raster_meaningful_unique": 1,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 1,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 1,
+        "stray_examples": [
+          "Toronto, ON (647) 595-5835 emartineau@gmail.com"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 1,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "lease_agreement": {
+      "case": "lease_agreement",
+      "case_label": null,
+      "doc_type": "Contract / Lease",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "96e61c29cea9e55df2696db465010c5a8eb8a76683abc5a3c609e43f57d9f73e",
+      "output": {
+        "chars": 15734,
+        "lines": 96,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 2.21,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 2401,
+          "output_words": 2391,
+          "matched_words": 2391,
+          "word_accuracy_%": 99.58,
+          "word_precision_%": 100.0,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 16031,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 0,
+          "out_headings": 0,
+          "found": 0,
+          "level_correct": 0,
+          "level_accuracy_%": null,
+          "found_%": null,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": []
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 23,
+        "output_items": 34,
+        "matched": 23,
+        "missing": 0,
+        "extra": 11,
+        "level_correct": 23,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "1) $ _______________ for the real property; and",
+            "level": 1
+          },
+          {
+            "text": "2) $ _______________ for the furnishings and personal property (see Exhibit B for list of ",
+            "level": 1
+          },
+          {
+            "text": "No pets except by written permission of Lessor.",
+            "level": 1
+          },
+          {
+            "text": "All trash and garbage are to be placed inside the proper containers.",
+            "level": 1
+          },
+          {
+            "text": "Lessee shall not alter any lock or install a new lock, knocker, peephole or other attachme",
+            "level": 1
+          },
+          {
+            "text": "No interior alterations, painting, or redecorating of a permanent nature may be done to th",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "arxiv_attention": {
+      "case": "arxiv_attention",
+      "case_label": null,
+      "doc_type": "Academic Paper",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "output": {
+        "chars": 41278,
+        "lines": 958,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 8.67,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 6262,
+          "output_words": 6262,
+          "matched_words": 6181,
+          "word_accuracy_%": 98.71,
+          "word_precision_%": 98.71,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 5,
+          "legacy_char_ratio_ref": 0.0001,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "Input-Input",
+              4
+            ],
+            [
+              "Layer5",
+              4
+            ],
+            [
+              "sequencealigned",
+              2
+            ],
+            [
+              "1d",
+              2
+            ],
+            [
+              "WO",
+              2
+            ],
+            [
+              "WiV",
+              2
+            ],
+            [
+              "v",
+              2
+            ],
+            [
+              "multiplicative",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 39512,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 11,
+          "out_headings": 30,
+          "found": 10,
+          "level_correct": 10,
+          "level_accuracy_%": 90.91,
+          "found_%": 90.91,
+          "false_output_headings_proxy": 20,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "1 Introduction"
+            },
+            {
+              "level": 2,
+              "text": "2 Background"
+            },
+            {
+              "level": 2,
+              "text": "3 Model Architecture"
+            },
+            {
+              "level": 3,
+              "text": "3.2 Attention"
+            },
+            {
+              "level": 4,
+              "text": "3.2.2 Multi-Head Attention"
+            },
+            {
+              "level": 3,
+              "text": "3.5 Positional Encoding"
+            },
+            {
+              "level": 2,
+              "text": "PE(pos,2i) = sin(pos/100002i/d"
+            },
+            {
+              "level": 2,
+              "text": ")"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Attention Visualizations",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "special",
+              "text": "Abstract"
+            },
+            {
+              "page": 3,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.1 Encoder and Decoder Stacks"
+            },
+            {
+              "page": 4,
+              "level": 4,
+              "kind": "numbered",
+              "text": "3.2.1 Scaled Dot-Product Attention"
+            },
+            {
+              "page": 5,
+              "level": 4,
+              "kind": "numbered",
+              "text": "3.2.3 Applications of Attention in our Model"
+            },
+            {
+              "page": 5,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.3 Position-wise Feed-Forward Networks"
+            },
+            {
+              "page": 5,
+              "level": 3,
+              "kind": "numbered",
+              "text": "3.4 Embeddings and Softmax"
+            },
+            {
+              "page": 7,
+              "level": 3,
+              "kind": "numbered",
+              "text": "5.1 Training Data and Batching"
+            },
+            {
+              "page": 7,
+              "level": 3,
+              "kind": "numbered",
+              "text": "5.2 Hardware and Schedule"
+            },
+            {
+              "page": 9,
+              "level": 3,
+              "kind": "numbered",
+              "text": "6.3 English Constituency Parsing"
+            },
+            {
+              "page": 10,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "References"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 3,
+        "output_items": 47,
+        "matched": 3,
+        "missing": 0,
+        "extra": 44,
+        "level_correct": 3,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "5 Training This section describes the training regime for our models.",
+            "level": 1
+          },
+          {
+            "text": "Table 2 summarizes our results and compares our translation quality and training costs to ",
+            "level": 1
+          },
+          {
+            "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value",
+            "level": 1
+          },
+          {
+            "text": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model qualit",
+            "level": 1
+          },
+          {
+            "text": "[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv prep",
+            "level": 1
+          },
+          {
+            "text": "[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by join",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 4,
+        "output_tables": 4,
+        "output_tables_ge2cols": 4,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 4,
+        "columns_expected_total": 14,
+        "columns_matched": 14,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 21,
+        "merged_cell_slots_proxy": 1,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 2,
+        "ref_column_counts": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "output_column_counts": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 3,
+        "ref_raster_unique": 3,
+        "ref_raster_meaningful_unique": 3,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 3,
+        "output_image_refs": 3,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 3
+        },
+        "output_meaningful_ge32": 3,
+        "raster_recovered_est": 3,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 3,
+        "vector_figure_pages": [
+          13,
+          14,
+          15
+        ],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 3,
+        "stray_numeric_formula_lines": 1,
+        "stray_examples": [
+          "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          },
+          {
+            "page": 4,
+            "images": 2,
+            "vector": false,
+            "output_images": 2
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 14,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 15,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 10,
+          "output": 10,
+          "matched": 10,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 121,
+          "output": 121,
+          "matched": 121,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 194,
+          "output": 194,
+          "matched": 194,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 4,
+          "ref_cells": 16,
+          "output_table_numeric_tokens": 194,
+          "matched_cells": 0,
+          "recall_%": 0.0,
+          "missing_examples": [
+            "24.625.1626.03",
+            "26.3026.36",
+            "27.328.4",
+            "39.239.9240.4640.56",
+            "40.441.1641.29",
+            "38.141.8",
+            "15125124128128163232321616",
+            "1632"
+          ]
+        }
+      }
+    },
+    "datasheet_pico": {
+      "case": "datasheet_pico",
+      "case_label": null,
+      "doc_type": "Hardware Datasheet",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb",
+      "output": {
+        "chars": 27679,
+        "lines": 328,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 7.58,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 3941,
+          "output_words": 3865,
+          "matched_words": 3864,
+          "word_accuracy_%": 98.05,
+          "word_precision_%": 99.97,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 12,
+          "legacy_char_ratio_ref": 0.0004,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 32413,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 31,
+          "out_headings": 21,
+          "found": 13,
+          "level_correct": 13,
+          "level_accuracy_%": 41.94,
+          "found_%": 41.94,
+          "false_output_headings_proxy": 6,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "1. About Raspberry Pi Pico"
+            },
+            {
+              "level": 2,
+              "text": "2. Mechanical specification"
+            },
+            {
+              "level": 3,
+              "text": "2.2. Surface-mount footprint"
+            },
+            {
+              "level": 2,
+              "text": "4. Applications information"
+            },
+            {
+              "level": 3,
+              "text": "4.4. Powerchain"
+            },
+            {
+              "level": 3,
+              "text": "4.5. Powering Pico"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Schematic",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "GPIO29",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "GPIO25",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "GPIO24",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "GPIO23",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "PIN40",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "PIN39",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "PIN37",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "Raspberry Pi Pico Datasheet An RP2040-based microcontroller board"
+            },
+            {
+              "page": 2,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Colophon"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Tip"
+            },
+            {
+              "page": 6,
+              "level": 3,
+              "kind": "numbered",
+              "text": "1.1. Raspberry Pi Pico design files"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Schematic"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Layout"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "STEP 3D"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Fritzing"
+            },
+            {
+              "page": 7,
+              "level": 3,
+              "kind": "numbered",
+              "text": "2.1. Raspberry Pi Pico pinout"
+            },
+            {
+              "page": 8,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Note"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 22,
+        "output_items": 65,
+        "matched": 21,
+        "missing": 1,
+        "extra": 44,
+        "level_correct": 2,
+        "level_accuracy_%": 9.52,
+        "missing_examples": [
+          {
+            "text": "Mechanical specification",
+            "marker": "2.",
+            "page": 7
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINES",
+            "level": 1
+          },
+          {
+            "text": "Electrical specification..................................................................",
+            "level": 1
+          },
+          {
+            "text": "2.2. Surface-mount footprint..............................................................",
+            "level": 1
+          },
+          {
+            "text": "2.3. Recommended operating conditions.....................................................",
+            "level": 1
+          },
+          {
+            "text": "4.1. Programming the flash................................................................",
+            "level": 1
+          },
+          {
+            "text": "4.2. General purpose I/O..................................................................",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "RP2040 microcontroller with 2 MB Flash",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Micro-USB B port for power and data (and for reprogramming the Flash)",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "40 pin 21×51 ‘DIP’ style 1 mm thick PCB with 0.1″ through-hole pins also with ed",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "3-pin ARM Serial Wire Debug (SWD) port",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Simple yet highly flexible power supply architecture",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "High quality, low cost, high availability",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 1,
+        "output_tables": 1,
+        "output_tables_ge2cols": 1,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 1,
+        "columns_expected_total": 2,
+        "columns_matched": 2,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 3,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [
+          2
+        ],
+        "output_column_counts": [
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 3,
+        "ref_raster_unique": 3,
+        "ref_raster_meaningful_unique": 3,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 3,
+        "output_image_refs": 3,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 3
+        },
+        "output_meaningful_ge32": 3,
+        "raster_recovered_est": 3,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 7,
+        "vector_figure_pages": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 7,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 2,
+            "vector": false,
+            "output_images": 2
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 1,
+            "vector": true,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 1,
+          "output": 1,
+          "matched": 1,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 47,
+          "output": 47,
+          "matched": 47,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 6,
+          "output": 6,
+          "matched": 6,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 6,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "datasheet_esp32": {
+      "case": "datasheet_esp32",
+      "case_label": null,
+      "doc_type": "Electronics Datasheet",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf",
+      "output": {
+        "chars": 19589,
+        "lines": 460,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 7.92,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 3257,
+          "output_words": 3128,
+          "matched_words": 3084,
+          "word_accuracy_%": 94.69,
+          "word_precision_%": 98.59,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 3,
+          "legacy_char_ratio_ref": 0.0002,
+          "legacy_tokens_ref": 1,
+          "legacy_tokens_output": 1,
+          "unknown_output_examples": [
+            [
+              "SubmitDocumentationFeedback",
+              3
+            ],
+            [
+              "kΩ",
+              2
+            ],
+            [
+              "t",
+              2
+            ],
+            [
+              "EspressifSystems14",
+              1
+            ],
+            [
+              "EspressifSystems15",
+              1
+            ],
+            [
+              "EspressifSystems16",
+              1
+            ],
+            [
+              "ESP32SeriesDatasheetv5",
+              1
+            ],
+            [
+              "tSTBL",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 17867,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 6,
+          "out_headings": 16,
+          "found": 6,
+          "level_correct": 6,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 9,
+          "false_examples": [
+            {
+              "level": 3,
+              "text": "2.2 Pin Overview"
+            },
+            {
+              "level": 3,
+              "text": "2.3 IO Pins"
+            },
+            {
+              "level": 3,
+              "text": "2.4 Analog Pins"
+            },
+            {
+              "level": 3,
+              "text": "2.5 Power Supply"
+            },
+            {
+              "level": 4,
+              "text": "2.5.1 Power Pins ESP32’s digital pins are divided into three different power dom"
+            },
+            {
+              "level": 4,
+              "text": "2.5.2 Power Scheme The power scheme is shown in Figure 2-3 ESP32 Power Scheme."
+            },
+            {
+              "level": 2,
+              "text": "tSTBL tRST"
+            },
+            {
+              "level": 2,
+              "text": "3 Boot Configurations"
+            }
+          ],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "ESP32 Series Datasheet Version 5.3"
+            },
+            {
+              "page": 1,
+              "level": 3,
+              "kind": "numbered",
+              "text": "2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE SoC"
+            },
+            {
+              "page": 4,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "List of Tables"
+            },
+            {
+              "page": 8,
+              "level": 4,
+              "kind": "numbered",
+              "text": "2.3.1 Restrictions for GPIOs and RTC_GPIOs"
+            },
+            {
+              "page": 10,
+              "level": 4,
+              "kind": "numbered",
+              "text": "2.5.3 Chip Power-up and Reset"
+            },
+            {
+              "page": 11,
+              "level": 3,
+              "kind": "numbered",
+              "text": "2.6 Pin Mapping Between Chip and Flash/PSRAM"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 25,
+        "output_items": 32,
+        "matched": 20,
+        "missing": 5,
+        "extra": 12,
+        "level_correct": 17,
+        "level_accuracy_%": 85.0,
+        "missing_examples": [
+          {
+            "text": "As the in-package flash (ESP32-U4WDH) and the in-package PSRAM (ESP32-D0WDRH2-V3) operate ",
+            "marker": "1.",
+            "page": 12
+          },
+          {
+            "text": "If GPIO16 is used to connect to PSRAM’s CE# signal, please add a pull-up resistor at the G",
+            "marker": "2.",
+            "page": 12
+          },
+          {
+            "text": "SD_CLK and GPIO17 pins are available to connect to the SCLK signal of external PSRAM.",
+            "marker": "3.",
+            "page": 12
+          },
+          {
+            "text": "If SD_CLK pin is selected, one GPIO (i.e., GPIO17) will be saved. The saved GPIO can be us",
+            "marker": "•",
+            "page": 12
+          },
+          {
+            "text": "Or GPIO17 pin is used to connect to the SCLK signal. This connection has passed relevant c",
+            "marker": "•",
+            "page": 12
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "EspressifSystems14",
+            "level": 1
+          },
+          {
+            "text": "EspressifSystems15",
+            "level": 1
+          },
+          {
+            "text": "Strapping pins – need to be at certain logic levels at startup. See Section 3 Boot Configu",
+            "level": 2
+          },
+          {
+            "text": "JTAG interface – often used for debugging.",
+            "level": 2
+          },
+          {
+            "text": "UART interface – often used for debugging.",
+            "level": 2
+          },
+          {
+            "text": "1 VDD3P3_RTC is also the input power supply for RTC and CPU.",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "Function names:",
+            "expected_level": 3,
+            "got_level": 1
+          },
+          {
+            "text": "Regarding highlighted cells, see Section 2.3.1 Restrictions for GPIOs and RTC_GP",
+            "expected_level": 4,
+            "got_level": 1
+          },
+          {
+            "text": "For a quick reference guide to using the IO_MUX, Ethernet MAC, and GPIO Matrix p",
+            "expected_level": 5,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 11,
+        "output_tables": 14,
+        "output_tables_ge2cols": 14,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 10,
+        "columns_expected_total": 36,
+        "columns_matched": 29,
+        "columns_missing": 7,
+        "output_extra_tables": 4,
+        "ref_rows_total": 161,
+        "merged_cell_slots_proxy": 19,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 65,
+        "ref_column_counts": [
+          4,
+          2,
+          2,
+          7,
+          4,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        "output_column_counts": [
+          3,
+          4,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3
+        ],
+        "unmatched_ref_examples": [
+          {
+            "page": 7,
+            "rows": 3,
+            "cols": 7
+          }
+        ]
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 3,
+        "vector_figure_pages": [
+          1,
+          9,
+          10
+        ],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 3,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 7,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 8,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 9,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 10,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 11,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 12,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 13,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 72,
+          "output": 60,
+          "matched": 60,
+          "recall_%": 83.33,
+          "missing_examples": [
+            "5.3",
+            "5.3",
+            "5.3",
+            "5.3",
+            "5.3",
+            "5.3",
+            "5.3",
+            "5.3"
+          ]
+        },
+        "money_tokens": {
+          "ref": 2,
+          "output": 2,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 322,
+          "output": 595,
+          "matched": 322,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 5,
+          "ref_cells": 140,
+          "output_table_numeric_tokens": 595,
+          "matched_cells": 140,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
+      }
+    },
+    "vn_labor_contract": {
+      "case": "vn_labor_contract",
+      "case_label": null,
+      "doc_type": "Contract (VN)",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "6903878b7324133715281375ba85cc231f1151ddd85990be678c2134cf65512c",
+      "output": {
+        "chars": 8647,
+        "lines": 118,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 2.6,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 1312,
+          "output_words": 1307,
+          "matched_words": 1307,
+          "word_accuracy_%": 99.62,
+          "word_precision_%": 100.0,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 8641,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 12,
+          "out_headings": 12,
+          "found": 7,
+          "level_correct": 7,
+          "level_accuracy_%": 58.33,
+          "found_%": 58.33,
+          "false_output_headings_proxy": 5,
+          "false_examples": [
+            {
+              "level": 1,
+              "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc"
+            },
+            {
+              "level": 2,
+              "text": "HỢP ĐỒNG LAO ĐỘNG (Số: …….../HĐLĐ)"
+            },
+            {
+              "level": 2,
+              "text": "Chúng tôi cùng thoả thuận ký kết hợp đồng lao động và cam kết làm đúng những điề"
+            },
+            {
+              "level": 2,
+              "text": "Bên A Người sử dụng lao động"
+            },
+            {
+              "level": 2,
+              "text": "Bên B Người lao động"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao",
+              "expected_level": 4,
+              "kind": "keyword"
+            },
+            {
+              "text": "Bên A",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Người sử dụng lao động",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Bên B",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Người lao động",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 1: Công việc, địa điểm làm việc và thời hạn của Hợp đồng"
+            },
+            {
+              "page": 2,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 2: Lương, phụ cấp, các khoản bổ sung khác"
+            },
+            {
+              "page": 2,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 3: Thời giờ làm việc, nghỉ ngơi, bảo hộ lao động, BHXH, BHYT, BHTN"
+            },
+            {
+              "page": 3,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao động"
+            },
+            {
+              "page": 3,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao"
+            },
+            {
+              "page": 4,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 5: Nghĩa vụ và quyền lợi của Người sử dụng lao động"
+            },
+            {
+              "page": 4,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 6: Những thỏa thuận khác"
+            },
+            {
+              "page": 4,
+              "level": 4,
+              "kind": "keyword",
+              "text": "Điều 7: Điều khoản thi hành"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Bên A"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Người sử dụng lao động"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 41,
+        "output_items": 50,
+        "matched": 41,
+        "missing": 0,
+        "extra": 9,
+        "level_correct": 37,
+        "level_accuracy_%": 90.24,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "BÊN A: Người sử dụng lao động: Công ty: ..................................................",
+            "level": 1
+          },
+          {
+            "text": "BÊN B: Người lao động Ông/bà: ............................................................",
+            "level": 1
+          },
+          {
+            "text": "Loại hợp đồng: ...........................................................................",
+            "level": 1
+          },
+          {
+            "text": "Từ ngày: ................................................. Đến ngày: ……………………………….",
+            "level": 1
+          },
+          {
+            "text": "Địa điểm làm việc: .......................................................................",
+            "level": 1
+          },
+          {
+            "text": "Bộ phận làm việc: ........................................................................",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "Buổi sáng : 8h00 - 12h00.",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Buổi chiều: 13h00 - 17h00.",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Thực hiện đầy đủ những điều kiện cần thiết đã cam kết trong HĐLĐ để Người",
+            "expected_level": 1,
+            "got_level": 2
+          },
+          {
+            "text": "Thanh toán đầy đủ, đúng hạn các chế độ và quyền lợi cho người lao động theo",
+            "expected_level": 1,
+            "got_level": 2
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 1,
+        "ref_raster_unique": 1,
+        "ref_raster_meaningful_unique": 1,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 1,
+        "output_image_refs": 1,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 1
+        },
+        "output_meaningful_ge32": 1,
+        "raster_recovered_est": 1,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 1,
+            "vector": false,
+            "output_images": 1
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "vn_co_form": {
+      "case": "vn_co_form",
+      "case_label": null,
+      "doc_type": "Admin Form (VN)",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "507798a01021e78a5fc57ee3db3aa67d0829bbe3409f481eb79c815d0f70b046",
+      "output": {
+        "chars": 3490,
+        "lines": 48,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.55,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 444,
+          "output_words": 485,
+          "matched_words": 443,
+          "word_accuracy_%": 99.77,
+          "word_precision_%": 91.34,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "br",
+              3
+            ],
+            [
+              "h",
+              2
+            ],
+            [
+              "2",
+              1
+            ],
+            [
+              "4",
+              1
+            ],
+            [
+              "5",
+              1
+            ],
+            [
+              "6",
+              1
+            ],
+            [
+              "7",
+              1
+            ],
+            [
+              "9",
+              1
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 3178,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 0,
+          "out_headings": 0,
+          "found": 0,
+          "level_correct": 0,
+          "level_accuracy_%": null,
+          "found_%": null,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": []
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 11,
+        "output_items": 4,
+        "matched": 1,
+        "missing": 10,
+        "extra": 3,
+        "level_correct": 1,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [
+          {
+            "text": "Số Invoice: ………………..",
+            "marker": "13.",
+            "page": 2
+          },
+          {
+            "text": "Nước nhập",
+            "marker": "14.",
+            "page": 2
+          },
+          {
+            "text": "Số vận đơn: ……………..……………..",
+            "marker": "15.",
+            "page": 2
+          },
+          {
+            "text": "Số và ngày Tờ khai Hải quan xuất khẩu và những",
+            "marker": "16.",
+            "page": 2
+          },
+          {
+            "text": "Ghi chú của Tổ chức cấp C/O:",
+            "marker": "17.",
+            "page": 2
+          },
+          {
+            "text": "Người kiểm tra:…….. ………..………………………………………",
+            "marker": "-",
+            "page": 2
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "Mã số thuế của doanh nghiệp ………………………………… Số C/O: ……………………………………………………………………..",
+            "level": 1
+          },
+          {
+            "text": "- - - - -",
+            "level": 1
+          },
+          {
+            "text": "Mã HS (8 số) 9. Mô tả hàng hóa 10. Tiêu chí xuất xứ và các yếu tố khác 11. Số lượng 12. Tr",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 4,
+        "output_tables_ge2cols": 4,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 4,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 20,
+        "ref_column_counts": [],
+        "output_column_counts": [
+          2,
+          2,
+          3,
+          5
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 0,
+        "ref_raster_unique": 0,
+        "ref_raster_meaningful_unique": 0,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 0,
+        "output_image_refs": 0,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 0,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 0,
+        "raster_recovered_est": 0,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 0,
+        "stray_examples": [],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 12,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 12,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "bank_stmt_cibc": {
+      "case": "bank_stmt_cibc",
+      "case_label": null,
+      "doc_type": "Bank Statement",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "59bf7377a6ade965a270a4486f4c40be27c6c3d58af2bc9849149a1ea05ece4f",
+      "output": {
+        "chars": 1514,
+        "lines": 52,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.33,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 185,
+          "output_words": 218,
+          "matched_words": 185,
+          "word_accuracy_%": 100.0,
+          "word_precision_%": 84.86,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 998,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 1,
+          "out_headings": 1,
+          "found": 1,
+          "level_correct": 1,
+          "level_accuracy_%": 100.0,
+          "found_%": 100.0,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "CIBC Account Statement"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 0,
+        "output_items": 0,
+        "matched": 0,
+        "missing": 0,
+        "extra": 0,
+        "level_correct": 0,
+        "level_accuracy_%": null,
+        "missing_examples": [],
+        "extra_examples": [],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 2,
+        "output_tables": 2,
+        "output_tables_ge2cols": 2,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 2,
+        "columns_expected_total": 9,
+        "columns_matched": 9,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 15,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 25,
+        "ref_column_counts": [
+          4,
+          5
+        ],
+        "output_column_counts": [
+          4,
+          5
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 3,
+        "ref_raster_unique": 3,
+        "ref_raster_meaningful_unique": 3,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 3,
+        "output_image_refs": 3,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 2,
+          "ge64": 1
+        },
+        "output_meaningful_ge32": 3,
+        "raster_recovered_est": 3,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 0,
+        "vector_figure_pages": [],
+        "vector_pages_with_output_images": 0,
+        "vector_figures_lost_est": 0,
+        "stray_numeric_formula_lines": 3,
+        "stray_examples": [
+          "For Dec 1 to Dec 31, 2022",
+          "1 800 465 CIBC (2422)",
+          "Page 1 of 2"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 3,
+            "vector": false,
+            "output_images": 3
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 2,
+          "output": 3,
+          "matched": 2,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 13,
+          "output": 17,
+          "matched": 13,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 33,
+          "output": 33,
+          "matched": 33,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 33,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "bank_stmt_carson": {
+      "case": "bank_stmt_carson",
+      "case_label": null,
+      "doc_type": "Bank Statement (Multi-page)",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "f1aa9c97ef0a64fec8fac14f93153d10d1e10c305287d8400db2c2288d14fe67",
+      "output": {
+        "chars": 15462,
+        "lines": 254,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 5.48,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 2408,
+          "output_words": 2384,
+          "matched_words": 2349,
+          "word_accuracy_%": 97.55,
+          "word_precision_%": 98.53,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 13546,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 6,
+          "out_headings": 4,
+          "found": 3,
+          "level_correct": 3,
+          "level_accuracy_%": 50.0,
+          "found_%": 50.0,
+          "false_output_headings_proxy": 1,
+          "false_examples": [
+            {
+              "level": 2,
+              "text": "Page 6 of 6 Account Reconciliation Form"
+            }
+          ],
+          "missing_examples": [
+            {
+              "text": "JOHN TEST Account Number: 6547",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "INTEREST CHARGE CALCULATION",
+              "expected_level": 2,
+              "kind": "bold_large"
+            },
+            {
+              "text": "Page 6 of 6 Account Reconciliation Form A. The ending balance shown on",
+              "expected_level": 2,
+              "kind": "bold_large"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "TRUE CHECKING"
+            },
+            {
+              "page": 3,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "JOHN TEST Account Number: 6547"
+            },
+            {
+              "page": 5,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "INTEREST CHARGE CALCULATION"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "Page 6 of 6 Account Reconciliation Form A. The ending balance shown on"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "In Case of Errors or Questions About Your Electronic Transfers"
+            },
+            {
+              "page": 6,
+              "level": 2,
+              "kind": "bold_large",
+              "text": "What To Do If You Think You Find A Mistake On Your Statement"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 11,
+        "output_items": 30,
+        "matched": 11,
+        "missing": 0,
+        "extra": 19,
+        "level_correct": 7,
+        "level_accuracy_%": 63.64,
+        "missing_examples": [],
+        "extra_examples": [
+          {
+            "text": "I. List deposits, transfers or interest $ ___________________ credited not already listed ",
+            "level": 1
+          },
+          {
+            "text": "J. Total of lines I $ ___________________",
+            "level": 1
+          },
+          {
+            "text": "L. List below all checks and charges not already reflected in your check register",
+            "level": 1
+          },
+          {
+            "text": "Tell us your name and account number (if any).",
+            "level": 1
+          },
+          {
+            "text": "Describe the error or the transfer you are unsure about, and explain as clearly as you can",
+            "level": 1
+          },
+          {
+            "text": "Tell us the dollar amount of the suspected error.",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": [
+          {
+            "text": "The ending balance in your check",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Add line J to line H",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Total of Column L",
+            "expected_level": 2,
+            "got_level": 1
+          },
+          {
+            "text": "Subtract line M from line K",
+            "expected_level": 2,
+            "got_level": 1
+          }
+        ]
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 10,
+        "output_tables": 11,
+        "output_tables_ge2cols": 11,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 9,
+        "columns_expected_total": 54,
+        "columns_matched": 49,
+        "columns_missing": 5,
+        "output_extra_tables": 2,
+        "ref_rows_total": 107,
+        "merged_cell_slots_proxy": 8,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 128,
+        "ref_column_counts": [
+          2,
+          5,
+          5,
+          5,
+          9,
+          7,
+          5,
+          5,
+          6,
+          5
+        ],
+        "output_column_counts": [
+          2,
+          5,
+          5,
+          5,
+          9,
+          7,
+          5,
+          2,
+          6,
+          4,
+          5
+        ],
+        "unmatched_ref_examples": [
+          {
+            "page": 5,
+            "rows": 5,
+            "cols": 5
+          }
+        ]
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 2,
+        "ref_raster_unique": 2,
+        "ref_raster_meaningful_unique": 1,
+        "ref_raster_tiny_unique": 1,
+        "output_images": 2,
+        "output_image_refs": 2,
+        "output_image_buckets": {
+          "lt32": 1,
+          "32_63": 1,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 1,
+        "raster_recovered_est": 1,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 5,
+        "vector_figure_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 5,
+        "stray_numeric_formula_lines": 1,
+        "stray_examples": [
+          "Page 1 of 6"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          },
+          {
+            "page": 2,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 3,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 4,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 5,
+            "images": 0,
+            "vector": true,
+            "output_images": 0
+          },
+          {
+            "page": 6,
+            "images": 0,
+            "vector": false,
+            "output_images": 0
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 1,
+          "output": 1,
+          "matched": 1,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 169,
+          "output": 171,
+          "matched": 169,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 496,
+          "output": 509,
+          "matched": 496,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 3,
+          "ref_cells": 8,
+          "output_table_numeric_tokens": 509,
+          "matched_cells": 8,
+          "recall_%": 100.0,
+          "missing_examples": []
+        }
+      }
+    },
+    "cc_stmt_rbc": {
+      "case": "cc_stmt_rbc",
+      "case_label": null,
+      "doc_type": "Credit Card Statement",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "2f07d78b828a4231d6f07596706ac40fe8a62c310d587b01c902d71b9d53b9cf",
+      "output": {
+        "chars": 2680,
+        "lines": 105,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.89,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 427,
+          "output_words": 438,
+          "matched_words": 358,
+          "word_accuracy_%": 83.84,
+          "word_precision_%": 81.74,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [
+            [
+              "advance",
+              4
+            ],
+            [
+              "toronto",
+              3
+            ],
+            [
+              "rBC",
+              3
+            ],
+            [
+              "rBC0151010",
+              2
+            ],
+            [
+              "HeatHer",
+              2
+            ],
+            [
+              "SmitH",
+              2
+            ],
+            [
+              "aug",
+              2
+            ],
+            [
+              "royal",
+              2
+            ]
+          ],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 2488,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 0,
+          "out_headings": 2,
+          "found": 0,
+          "level_correct": 0,
+          "level_accuracy_%": null,
+          "found_%": null,
+          "false_output_headings_proxy": 2,
+          "false_examples": [
+            {
+              "level": 1,
+              "text": "VISA Platinum Avion"
+            },
+            {
+              "level": 3,
+              "text": "1.99 $6,000.00 aug 10/09"
+            }
+          ],
+          "missing_examples": [],
+          "wrong_level_examples": [],
+          "ref_examples": []
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 7,
+        "output_items": 12,
+        "matched": 6,
+        "missing": 1,
+        "extra": 6,
+        "level_correct": 6,
+        "level_accuracy_%": 100.0,
+        "missing_examples": [
+          {
+            "text": "By mail",
+            "marker": "•",
+            "page": 1
+          }
+        ],
+        "extra_examples": [
+          {
+            "text": "INTEREST RATE CHART",
+            "level": 1
+          },
+          {
+            "text": "Remaining",
+            "level": 2
+          },
+          {
+            "text": "Balance",
+            "level": 1
+          },
+          {
+            "text": "Rate (%)",
+            "level": 2
+          },
+          {
+            "text": "Expiry Date",
+            "level": 1
+          },
+          {
+            "text": "By mail Detach and return with payment",
+            "level": 1
+          }
+        ],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 1,
+        "output_tables": 2,
+        "output_tables_ge2cols": 2,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 1,
+        "columns_expected_total": 3,
+        "columns_matched": 3,
+        "columns_missing": 0,
+        "output_extra_tables": 1,
+        "ref_rows_total": 5,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 1,
+        "ref_column_counts": [
+          3
+        ],
+        "output_column_counts": [
+          3,
+          2
+        ],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 2,
+        "ref_raster_unique": 2,
+        "ref_raster_meaningful_unique": 2,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 2,
+        "output_image_refs": 2,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 2,
+          "ge64": 0
+        },
+        "output_meaningful_ge32": 2,
+        "raster_recovered_est": 2,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 1,
+        "vector_figure_pages": [
+          1
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 1,
+        "stray_numeric_formula_lines": 4,
+        "stray_examples": [
+          "Dr. HeatHer SmitH xxx4 0900 1636 3469 STATEMENT FROM JUNE 11 TO JULY 10, 2009",
+          "1 OF 1",
+          "JUL 27, 2009",
+          "VISA Platinum Avion XXX4 0900 1636 3469 rBC0151010_370909_001-1 - 1"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 2,
+            "vector": true,
+            "output_images": 2
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 1,
+          "output": 1,
+          "matched": 1,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 40,
+          "output": 42,
+          "matched": 40,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 18,
+          "output": 18,
+          "matched": 18,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 18,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    },
+    "lab_report_cbc": {
+      "case": "lab_report_cbc",
+      "case_label": null,
+      "doc_type": "Medical Lab Report",
+      "license": null,
+      "title": null,
+      "pages": null,
+      "source_url": null,
+      "original_sha256": "77ea441d2a63ba756791e6d1ab6b2cd0bf588b55c55446fd92901384ab6a381b",
+      "output": {
+        "chars": 1634,
+        "lines": 87,
+        "engine": "opendataloader",
+        "processed_by": "opendataloader",
+        "seconds": 1.56,
+        "error": null,
+        "caption_images": false
+      },
+      "part1_structure_spelling": {
+        "spelling": {
+          "ref_words": 251,
+          "output_words": 251,
+          "matched_words": 251,
+          "word_accuracy_%": 100.0,
+          "word_precision_%": 100.0,
+          "tone_status": "measured",
+          "nfd_output_tokens": 0,
+          "nfd_tokens_matching_ref": 0,
+          "nfd_tone_error_tokens": 0,
+          "diacritic_mismatch_proxy_tokens": 0,
+          "tone_or_diacritic_error_tokens": 0,
+          "diacritic_error_examples": [],
+          "legacy_char_count_ref": 0,
+          "legacy_char_ratio_ref": 0.0,
+          "legacy_tokens_ref": 0,
+          "legacy_tokens_output": 0,
+          "unknown_output_examples": [],
+          "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+        },
+        "tone_status": "measured",
+        "text_layer_chars": 3291,
+        "headings": {
+          "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+          "ref_headings": 2,
+          "out_headings": 1,
+          "found": 1,
+          "level_correct": 1,
+          "level_accuracy_%": 50.0,
+          "found_%": 50.0,
+          "false_output_headings_proxy": 0,
+          "false_examples": [],
+          "missing_examples": [
+            {
+              "text": "105 -108, SMART VISION COMPLEX, HEALTHCARE ROAD, OPPOSITE HEALTHCARE COMPLEX. MU",
+              "expected_level": 2,
+              "kind": "numbered"
+            }
+          ],
+          "wrong_level_examples": [],
+          "ref_examples": [
+            {
+              "page": 1,
+              "level": 1,
+              "kind": "bold_large",
+              "text": "DRLOGY PATHOLOGY LAB"
+            },
+            {
+              "page": 1,
+              "level": 2,
+              "kind": "numbered",
+              "text": "105 -108, SMART VISION COMPLEX, HEALTHCARE ROAD, OPPOSITE HEALTHCARE COMPLEX. MUMBAI - 689"
+            }
+          ]
+        }
+      },
+      "part2_list_sublist": {
+        "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+        "ref_items": 0,
+        "output_items": 0,
+        "matched": 0,
+        "missing": 0,
+        "extra": 0,
+        "level_correct": 0,
+        "level_accuracy_%": null,
+        "missing_examples": [],
+        "extra_examples": [],
+        "wrong_level_examples": []
+      },
+      "part3_tables": {
+        "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+        "ref_tables": 0,
+        "output_tables": 0,
+        "output_tables_ge2cols": 0,
+        "output_one_col_blocks": 0,
+        "output_tables_missing_separator": 0,
+        "output_tables_misplaced_separator": 0,
+        "matched_same_columns": 0,
+        "columns_expected_total": 0,
+        "columns_matched": 0,
+        "columns_missing": 0,
+        "output_extra_tables": 0,
+        "ref_rows_total": 0,
+        "merged_cell_slots_proxy": 0,
+        "output_tables_with_br": 0,
+        "output_empty_cells": 0,
+        "ref_column_counts": [],
+        "output_column_counts": [],
+        "unmatched_ref_examples": []
+      },
+      "part4_images": {
+        "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+        "ref_raster_placements": 4,
+        "ref_raster_unique": 4,
+        "ref_raster_meaningful_unique": 4,
+        "ref_raster_tiny_unique": 0,
+        "output_images": 4,
+        "output_image_refs": 4,
+        "output_image_buckets": {
+          "lt32": 0,
+          "32_63": 2,
+          "ge64": 2
+        },
+        "output_meaningful_ge32": 4,
+        "raster_recovered_est": 4,
+        "raster_lost_est": 0,
+        "spurious_tiny_images_est": 0,
+        "vector_figure_pages_ref": 1,
+        "vector_figure_pages": [
+          1
+        ],
+        "vector_pages_with_output_images": 1,
+        "vector_figures_lost_est": 1,
+        "stray_numeric_formula_lines": 4,
+        "stray_examples": [
+          "0123456789 | 0912345678",
+          "MCH 27.2 27 - 32 pg",
+          "MCHC 32.8 32.5 - 34.5 g/dL",
+          "RDW 13.6 11.6 - 14.0 %"
+        ],
+        "per_page_raster": [
+          {
+            "page": 1,
+            "images": 4,
+            "vector": true,
+            "output_images": 4
+          }
+        ]
+      },
+      "part5_finance_numbers": {
+        "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+        "parenthesized_negative": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "comma_decimal": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "dot_decimal": {
+          "ref": 15,
+          "output": 15,
+          "matched": 15,
+          "recall_%": 100.0,
+          "missing_examples": []
+        },
+        "money_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "tables_numeric_tokens": {
+          "ref": 0,
+          "output": 0,
+          "matched": 0,
+          "recall_%": null,
+          "missing_examples": []
+        },
+        "money_columns": {
+          "ref_columns": 0,
+          "ref_cells": 0,
+          "output_table_numeric_tokens": 0,
+          "matched_cells": 0,
+          "recall_%": null,
+          "missing_examples": []
+        }
+      }
+    }
+  }
+}

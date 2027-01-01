@@ -1,0 +1,436 @@
+{
+  "case": "arxiv_attention",
+  "case_label": null,
+  "doc_type": "Academic Paper",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+  "output": {
+    "chars": 41278,
+    "lines": 958,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 8.67,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 6262,
+      "output_words": 6262,
+      "matched_words": 6181,
+      "word_accuracy_%": 98.71,
+      "word_precision_%": 98.71,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 5,
+      "legacy_char_ratio_ref": 0.0001,
+      "legacy_tokens_ref": 0,
+      "legacy_tokens_output": 0,
+      "unknown_output_examples": [
+        [
+          "Input-Input",
+          4
+        ],
+        [
+          "Layer5",
+          4
+        ],
+        [
+          "sequencealigned",
+          2
+        ],
+        [
+          "1d",
+          2
+        ],
+        [
+          "WO",
+          2
+        ],
+        [
+          "WiV",
+          2
+        ],
+        [
+          "v",
+          2
+        ],
+        [
+          "multiplicative",
+          1
+        ]
+      ],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 39512,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 11,
+      "out_headings": 30,
+      "found": 10,
+      "level_correct": 10,
+      "level_accuracy_%": 90.91,
+      "found_%": 90.91,
+      "false_output_headings_proxy": 20,
+      "false_examples": [
+        {
+          "level": 2,
+          "text": "1 Introduction"
+        },
+        {
+          "level": 2,
+          "text": "2 Background"
+        },
+        {
+          "level": 2,
+          "text": "3 Model Architecture"
+        },
+        {
+          "level": 3,
+          "text": "3.2 Attention"
+        },
+        {
+          "level": 4,
+          "text": "3.2.2 Multi-Head Attention"
+        },
+        {
+          "level": 3,
+          "text": "3.5 Positional Encoding"
+        },
+        {
+          "level": 2,
+          "text": "PE(pos,2i) = sin(pos/100002i/d"
+        },
+        {
+          "level": 2,
+          "text": ")"
+        }
+      ],
+      "missing_examples": [
+        {
+          "text": "Attention Visualizations",
+          "expected_level": 2,
+          "kind": "bold_large"
+        }
+      ],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 1,
+          "level": 2,
+          "kind": "special",
+          "text": "Abstract"
+        },
+        {
+          "page": 3,
+          "level": 3,
+          "kind": "numbered",
+          "text": "3.1 Encoder and Decoder Stacks"
+        },
+        {
+          "page": 4,
+          "level": 4,
+          "kind": "numbered",
+          "text": "3.2.1 Scaled Dot-Product Attention"
+        },
+        {
+          "page": 5,
+          "level": 4,
+          "kind": "numbered",
+          "text": "3.2.3 Applications of Attention in our Model"
+        },
+        {
+          "page": 5,
+          "level": 3,
+          "kind": "numbered",
+          "text": "3.3 Position-wise Feed-Forward Networks"
+        },
+        {
+          "page": 5,
+          "level": 3,
+          "kind": "numbered",
+          "text": "3.4 Embeddings and Softmax"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "kind": "numbered",
+          "text": "5.1 Training Data and Batching"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "kind": "numbered",
+          "text": "5.2 Hardware and Schedule"
+        },
+        {
+          "page": 9,
+          "level": 3,
+          "kind": "numbered",
+          "text": "6.3 English Constituency Parsing"
+        },
+        {
+          "page": 10,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "References"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 3,
+    "output_items": 47,
+    "matched": 3,
+    "missing": 0,
+    "extra": 44,
+    "level_correct": 3,
+    "level_accuracy_%": 100.0,
+    "missing_examples": [],
+    "extra_examples": [
+      {
+        "text": "5 Training This section describes the training regime for our models.",
+        "level": 1
+      },
+      {
+        "text": "Table 2 summarizes our results and compares our translation quality and training costs to ",
+        "level": 1
+      },
+      {
+        "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value",
+        "level": 1
+      },
+      {
+        "text": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model qualit",
+        "level": 1
+      },
+      {
+        "text": "[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv prep",
+        "level": 1
+      },
+      {
+        "text": "[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by join",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": []
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 4,
+    "output_tables": 4,
+    "output_tables_ge2cols": 4,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 4,
+    "columns_expected_total": 14,
+    "columns_matched": 14,
+    "columns_missing": 0,
+    "output_extra_tables": 0,
+    "ref_rows_total": 21,
+    "merged_cell_slots_proxy": 1,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 2,
+    "ref_column_counts": [
+      4,
+      4,
+      3,
+      3
+    ],
+    "output_column_counts": [
+      4,
+      4,
+      3,
+      3
+    ],
+    "unmatched_ref_examples": []
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 3,
+    "ref_raster_unique": 3,
+    "ref_raster_meaningful_unique": 3,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 3,
+    "output_image_refs": 3,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 3
+    },
+    "output_meaningful_ge32": 3,
+    "raster_recovered_est": 3,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 3,
+    "vector_figure_pages": [
+      13,
+      14,
+      15
+    ],
+    "vector_pages_with_output_images": 0,
+    "vector_figures_lost_est": 3,
+    "stray_numeric_formula_lines": 1,
+    "stray_examples": [
+      "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023"
+    ],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 1,
+        "vector": false,
+        "output_images": 1
+      },
+      {
+        "page": 4,
+        "images": 2,
+        "vector": false,
+        "output_images": 2
+      },
+      {
+        "page": 5,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 6,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 7,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 8,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 9,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 10,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 11,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 12,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 13,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 14,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 15,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 10,
+      "output": 10,
+      "matched": 10,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "comma_decimal": {
+      "ref": 2,
+      "output": 2,
+      "matched": 2,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "dot_decimal": {
+      "ref": 121,
+      "output": 121,
+      "matched": 121,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_tokens": {
+      "ref": 2,
+      "output": 2,
+      "matched": 2,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "tables_numeric_tokens": {
+      "ref": 194,
+      "output": 194,
+      "matched": 194,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_columns": {
+      "ref_columns": 4,
+      "ref_cells": 16,
+      "output_table_numeric_tokens": 194,
+      "matched_cells": 0,
+      "recall_%": 0.0,
+      "missing_examples": [
+        "24.625.1626.03",
+        "26.3026.36",
+        "27.328.4",
+        "39.239.9240.4640.56",
+        "40.441.1641.29",
+        "38.141.8",
+        "15125124128128163232321616",
+        "1632"
+      ]
+    }
+  }
+}

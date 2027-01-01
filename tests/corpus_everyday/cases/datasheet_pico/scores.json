@@ -1,0 +1,436 @@
+{
+  "case": "datasheet_pico",
+  "case_label": null,
+  "doc_type": "Hardware Datasheet",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "bc6c12c43cba947c61e76331fc6c0a9f979545ff50699b8934adcbc39d4410eb",
+  "output": {
+    "chars": 27679,
+    "lines": 328,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 7.58,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 3941,
+      "output_words": 3865,
+      "matched_words": 3864,
+      "word_accuracy_%": 98.05,
+      "word_precision_%": 99.97,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 12,
+      "legacy_char_ratio_ref": 0.0004,
+      "legacy_tokens_ref": 0,
+      "legacy_tokens_output": 0,
+      "unknown_output_examples": [],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 32413,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 31,
+      "out_headings": 21,
+      "found": 13,
+      "level_correct": 13,
+      "level_accuracy_%": 41.94,
+      "found_%": 41.94,
+      "false_output_headings_proxy": 6,
+      "false_examples": [
+        {
+          "level": 2,
+          "text": "1. About Raspberry Pi Pico"
+        },
+        {
+          "level": 2,
+          "text": "2. Mechanical specification"
+        },
+        {
+          "level": 3,
+          "text": "2.2. Surface-mount footprint"
+        },
+        {
+          "level": 2,
+          "text": "4. Applications information"
+        },
+        {
+          "level": 3,
+          "text": "4.4. Powerchain"
+        },
+        {
+          "level": 3,
+          "text": "4.5. Powering Pico"
+        }
+      ],
+      "missing_examples": [
+        {
+          "text": "Schematic",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "GPIO29",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "GPIO25",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "GPIO24",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "GPIO23",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "PIN40",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "PIN39",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "PIN37",
+          "expected_level": 2,
+          "kind": "bold_large"
+        }
+      ],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 1,
+          "level": 1,
+          "kind": "bold_large",
+          "text": "Raspberry Pi Pico Datasheet An RP2040-based microcontroller board"
+        },
+        {
+          "page": 2,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Colophon"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Tip"
+        },
+        {
+          "page": 6,
+          "level": 3,
+          "kind": "numbered",
+          "text": "1.1. Raspberry Pi Pico design files"
+        },
+        {
+          "page": 6,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Schematic"
+        },
+        {
+          "page": 6,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Layout"
+        },
+        {
+          "page": 6,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "STEP 3D"
+        },
+        {
+          "page": 6,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Fritzing"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "kind": "numbered",
+          "text": "2.1. Raspberry Pi Pico pinout"
+        },
+        {
+          "page": 8,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Note"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 22,
+    "output_items": 65,
+    "matched": 21,
+    "missing": 1,
+    "extra": 44,
+    "level_correct": 2,
+    "level_accuracy_%": 9.52,
+    "missing_examples": [
+      {
+        "text": "Mechanical specification",
+        "marker": "2.",
+        "page": 7
+      }
+    ],
+    "extra_examples": [
+      {
+        "text": "TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINES",
+        "level": 1
+      },
+      {
+        "text": "Electrical specification..................................................................",
+        "level": 1
+      },
+      {
+        "text": "2.2. Surface-mount footprint..............................................................",
+        "level": 1
+      },
+      {
+        "text": "2.3. Recommended operating conditions.....................................................",
+        "level": 1
+      },
+      {
+        "text": "4.1. Programming the flash................................................................",
+        "level": 1
+      },
+      {
+        "text": "4.2. General purpose I/O..................................................................",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": [
+      {
+        "text": "RP2040 microcontroller with 2 MB Flash",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "Micro-USB B port for power and data (and for reprogramming the Flash)",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "40 pin 21×51 ‘DIP’ style 1 mm thick PCB with 0.1″ through-hole pins also with ed",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "3-pin ARM Serial Wire Debug (SWD) port",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "Simple yet highly flexible power supply architecture",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "High quality, low cost, high availability",
+        "expected_level": 2,
+        "got_level": 1
+      }
+    ]
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 1,
+    "output_tables": 1,
+    "output_tables_ge2cols": 1,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 1,
+    "columns_expected_total": 2,
+    "columns_matched": 2,
+    "columns_missing": 0,
+    "output_extra_tables": 0,
+    "ref_rows_total": 3,
+    "merged_cell_slots_proxy": 0,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 0,
+    "ref_column_counts": [
+      2
+    ],
+    "output_column_counts": [
+      2
+    ],
+    "unmatched_ref_examples": []
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 3,
+    "ref_raster_unique": 3,
+    "ref_raster_meaningful_unique": 3,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 3,
+    "output_image_refs": 3,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 3
+    },
+    "output_meaningful_ge32": 3,
+    "raster_recovered_est": 3,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 7,
+    "vector_figure_pages": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "vector_pages_with_output_images": 1,
+    "vector_figures_lost_est": 7,
+    "stray_numeric_formula_lines": 0,
+    "stray_examples": [],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 4,
+        "images": 2,
+        "vector": false,
+        "output_images": 2
+      },
+      {
+        "page": 5,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 6,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 7,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 8,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 9,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 10,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 11,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 12,
+        "images": 1,
+        "vector": true,
+        "output_images": 1
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 1,
+      "output": 1,
+      "matched": 1,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "comma_decimal": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "dot_decimal": {
+      "ref": 47,
+      "output": 47,
+      "matched": 47,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_tokens": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "tables_numeric_tokens": {
+      "ref": 6,
+      "output": 6,
+      "matched": 6,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_columns": {
+      "ref_columns": 0,
+      "ref_cells": 0,
+      "output_table_numeric_tokens": 6,
+      "matched_cells": 0,
+      "recall_%": null,
+      "missing_examples": []
+    }
+  }
+}

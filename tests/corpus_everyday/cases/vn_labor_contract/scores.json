@@ -1,0 +1,347 @@
+{
+  "case": "vn_labor_contract",
+  "case_label": null,
+  "doc_type": "Contract (VN)",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "6903878b7324133715281375ba85cc231f1151ddd85990be678c2134cf65512c",
+  "output": {
+    "chars": 8647,
+    "lines": 118,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 2.6,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 1312,
+      "output_words": 1307,
+      "matched_words": 1307,
+      "word_accuracy_%": 99.62,
+      "word_precision_%": 100.0,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 0,
+      "legacy_char_ratio_ref": 0.0,
+      "legacy_tokens_ref": 0,
+      "legacy_tokens_output": 0,
+      "unknown_output_examples": [],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 8641,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 12,
+      "out_headings": 12,
+      "found": 7,
+      "level_correct": 7,
+      "level_accuracy_%": 58.33,
+      "found_%": 58.33,
+      "false_output_headings_proxy": 5,
+      "false_examples": [
+        {
+          "level": 1,
+          "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc"
+        },
+        {
+          "level": 2,
+          "text": "HỢP ĐỒNG LAO ĐỘNG (Số: …….../HĐLĐ)"
+        },
+        {
+          "level": 2,
+          "text": "Chúng tôi cùng thoả thuận ký kết hợp đồng lao động và cam kết làm đúng những điề"
+        },
+        {
+          "level": 2,
+          "text": "Bên A Người sử dụng lao động"
+        },
+        {
+          "level": 2,
+          "text": "Bên B Người lao động"
+        }
+      ],
+      "missing_examples": [
+        {
+          "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao",
+          "expected_level": 4,
+          "kind": "keyword"
+        },
+        {
+          "text": "Bên A",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "Người sử dụng lao động",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "Bên B",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "Người lao động",
+          "expected_level": 2,
+          "kind": "bold_large"
+        }
+      ],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 1,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 1: Công việc, địa điểm làm việc và thời hạn của Hợp đồng"
+        },
+        {
+          "page": 2,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 2: Lương, phụ cấp, các khoản bổ sung khác"
+        },
+        {
+          "page": 2,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 3: Thời giờ làm việc, nghỉ ngơi, bảo hộ lao động, BHXH, BHYT, BHTN"
+        },
+        {
+          "page": 3,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao động"
+        },
+        {
+          "page": 3,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 4: Đào tạo, bồi dưỡng, các quyền lợi và nghĩa vụ liên quan của người lao"
+        },
+        {
+          "page": 4,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 5: Nghĩa vụ và quyền lợi của Người sử dụng lao động"
+        },
+        {
+          "page": 4,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 6: Những thỏa thuận khác"
+        },
+        {
+          "page": 4,
+          "level": 4,
+          "kind": "keyword",
+          "text": "Điều 7: Điều khoản thi hành"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Bên A"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Người sử dụng lao động"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 41,
+    "output_items": 50,
+    "matched": 41,
+    "missing": 0,
+    "extra": 9,
+    "level_correct": 37,
+    "level_accuracy_%": 90.24,
+    "missing_examples": [],
+    "extra_examples": [
+      {
+        "text": "BÊN A: Người sử dụng lao động: Công ty: ..................................................",
+        "level": 1
+      },
+      {
+        "text": "BÊN B: Người lao động Ông/bà: ............................................................",
+        "level": 1
+      },
+      {
+        "text": "Loại hợp đồng: ...........................................................................",
+        "level": 1
+      },
+      {
+        "text": "Từ ngày: ................................................. Đến ngày: ……………………………….",
+        "level": 1
+      },
+      {
+        "text": "Địa điểm làm việc: .......................................................................",
+        "level": 1
+      },
+      {
+        "text": "Bộ phận làm việc: ........................................................................",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": [
+      {
+        "text": "Buổi sáng : 8h00 - 12h00.",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Buổi chiều: 13h00 - 17h00.",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Thực hiện đầy đủ những điều kiện cần thiết đã cam kết trong HĐLĐ để Người",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Thanh toán đầy đủ, đúng hạn các chế độ và quyền lợi cho người lao động theo",
+        "expected_level": 1,
+        "got_level": 2
+      }
+    ]
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 0,
+    "output_tables": 0,
+    "output_tables_ge2cols": 0,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 0,
+    "columns_expected_total": 0,
+    "columns_matched": 0,
+    "columns_missing": 0,
+    "output_extra_tables": 0,
+    "ref_rows_total": 0,
+    "merged_cell_slots_proxy": 0,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 0,
+    "ref_column_counts": [],
+    "output_column_counts": [],
+    "unmatched_ref_examples": []
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 1,
+    "ref_raster_unique": 1,
+    "ref_raster_meaningful_unique": 1,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 1,
+    "output_image_refs": 1,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 1
+    },
+    "output_meaningful_ge32": 1,
+    "raster_recovered_est": 1,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 0,
+    "vector_figure_pages": [],
+    "vector_pages_with_output_images": 0,
+    "vector_figures_lost_est": 0,
+    "stray_numeric_formula_lines": 0,
+    "stray_examples": [],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 4,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 5,
+        "images": 1,
+        "vector": false,
+        "output_images": 1
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "comma_decimal": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "dot_decimal": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "money_tokens": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "tables_numeric_tokens": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "money_columns": {
+      "ref_columns": 0,
+      "ref_cells": 0,
+      "output_table_numeric_tokens": 0,
+      "matched_cells": 0,
+      "recall_%": null,
+      "missing_examples": []
+    }
+  }
+}

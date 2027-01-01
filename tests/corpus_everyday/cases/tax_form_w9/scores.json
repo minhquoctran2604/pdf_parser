@@ -1,0 +1,393 @@
+{
+  "case": "tax_form_w9",
+  "case_label": null,
+  "doc_type": "Tax / Gov Form",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+  "output": {
+    "chars": 44507,
+    "lines": 441,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 8.79,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 6341,
+      "output_words": 7189,
+      "matched_words": 6321,
+      "word_accuracy_%": 99.68,
+      "word_precision_%": 87.93,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 0,
+      "legacy_char_ratio_ref": 0.0,
+      "legacy_tokens_ref": 0,
+      "legacy_tokens_output": 0,
+      "unknown_output_examples": [
+        [
+          "br",
+          13
+        ],
+        [
+          "owner1",
+          2
+        ],
+        [
+          "14",
+          2
+        ],
+        [
+          "FormW-9",
+          1
+        ],
+        [
+          "tions",
+          1
+        ],
+        [
+          "ype",
+          1
+        ],
+        [
+          "1See",
+          1
+        ],
+        [
+          "2However",
+          1
+        ]
+      ],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 38188,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 14,
+      "out_headings": 19,
+      "found": 13,
+      "level_correct": 13,
+      "level_accuracy_%": 92.86,
+      "found_%": 92.86,
+      "false_output_headings_proxy": 6,
+      "false_examples": [
+        {
+          "level": 2,
+          "text": "Request for Taxpayer Identification Number and Certification"
+        },
+        {
+          "level": 2,
+          "text": "Part I Taxpayer Identification Number (TIN)"
+        },
+        {
+          "level": 2,
+          "text": "Part II Certification"
+        },
+        {
+          "level": 2,
+          "text": "Line 1"
+        },
+        {
+          "level": 2,
+          "text": "Line 2"
+        },
+        {
+          "level": 2,
+          "text": "Line 4 Exemptions"
+        }
+      ],
+      "missing_examples": [
+        {
+          "text": "1983. You must sign the certification or backup withholding will apply. If",
+          "expected_level": 2,
+          "kind": "numbered"
+        }
+      ],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 1,
+          "level": 1,
+          "kind": "bold_large",
+          "text": "Purpose of Form"
+        },
+        {
+          "page": 2,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Backup Withholding"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "What Is FATCA Reporting?"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Updating Your Information"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Penalties"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Specific Instructions"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Line 3a"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Line 3b"
+        },
+        {
+          "page": 4,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Part I. Taxpayer Identification Number (TIN)"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Part II. Certification"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 50,
+    "output_items": 87,
+    "matched": 50,
+    "missing": 0,
+    "extra": 37,
+    "level_correct": 26,
+    "level_accuracy_%": 52.0,
+    "missing_examples": [],
+    "extra_examples": [
+      {
+        "text": "The number shown on this form is my correct taxpayer identification number (or I am waitin",
+        "level": 1
+      },
+      {
+        "text": "I am not subject to backup withholding because (a) I am exempt from backup withholding, or",
+        "level": 1
+      },
+      {
+        "text": "I am a U.S. citizen or other U.S. person (defined below); and",
+        "level": 1
+      },
+      {
+        "text": "The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA rep",
+        "level": 1
+      },
+      {
+        "text": "chapter 4 withholding, earlier.",
+        "level": 1
+      },
+      {
+        "text": "Part I of Form W-9. If you are providing Form W-9 to an FFI to document a joint account, e",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": [
+      {
+        "text": "Certify that the TIN you are giving is correct (or you are waiting for a",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Certify that you are not subject to backup withholding; or",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Claim exemption from backup withholding if you are a U.S. exempt",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Certify to your non-foreign status for purposes of withholding under",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "Certify that FATCA code(s) entered on this form (if any) indicating",
+        "expected_level": 1,
+        "got_level": 2
+      },
+      {
+        "text": "The treaty country. Generally, this must be the same treaty under",
+        "expected_level": 2,
+        "got_level": 3
+      }
+    ]
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 5,
+    "output_tables": 6,
+    "output_tables_ge2cols": 6,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 5,
+    "columns_expected_total": 14,
+    "columns_matched": 14,
+    "columns_missing": 0,
+    "output_extra_tables": 1,
+    "ref_rows_total": 50,
+    "merged_cell_slots_proxy": 73,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 160,
+    "ref_column_counts": [
+      6,
+      2,
+      2,
+      2,
+      2
+    ],
+    "output_column_counts": [
+      6,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "unmatched_ref_examples": []
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 0,
+    "ref_raster_unique": 0,
+    "ref_raster_meaningful_unique": 0,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 0,
+    "output_image_refs": 0,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 0
+    },
+    "output_meaningful_ge32": 0,
+    "raster_recovered_est": 0,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 0,
+    "vector_figure_pages": [],
+    "vector_pages_with_output_images": 0,
+    "vector_figures_lost_est": 0,
+    "stray_numeric_formula_lines": 0,
+    "stray_examples": [],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 4,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 5,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 6,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "comma_decimal": {
+      "ref": 1,
+      "output": 1,
+      "matched": 1,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "dot_decimal": {
+      "ref": 9,
+      "output": 11,
+      "matched": 9,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_tokens": {
+      "ref": 3,
+      "output": 5,
+      "matched": 3,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "tables_numeric_tokens": {
+      "ref": 85,
+      "output": 85,
+      "matched": 85,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_columns": {
+      "ref_columns": 0,
+      "ref_cells": 0,
+      "output_table_numeric_tokens": 85,
+      "matched_cells": 0,
+      "recall_%": null,
+      "missing_examples": []
+    }
+  }
+}

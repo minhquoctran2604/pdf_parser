@@ -1,0 +1,32 @@
+{
+  "case": "cc_stmt_rbc",
+  "file": "cc_stmt_rbc.pdf",
+  "seconds": 1.89,
+  "page_count": 1,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 2680,
+  "lines": 105,
+  "image_count": 2,
+  "image_refs": 2,
+  "image_small_lt32": 0,
+  "image_buckets": {
+    "lt32": 0,
+    "32_63": 2,
+    "ge64": 0
+  },
+  "image_sizes": [
+    [
+      "imageFile1.png",
+      60,
+      327
+    ],
+    [
+      "imageFile2.png",
+      561,
+      43
+    ]
+  ],
+  "error": null
+}

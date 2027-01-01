@@ -1,0 +1,32 @@
+{
+  "case": "bank_stmt_carson",
+  "file": "bank_stmt_carson.pdf",
+  "seconds": 5.48,
+  "page_count": 6,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 15462,
+  "lines": 254,
+  "image_count": 2,
+  "image_refs": 2,
+  "image_small_lt32": 1,
+  "image_buckets": {
+    "lt32": 1,
+    "32_63": 1,
+    "ge64": 0
+  },
+  "image_sizes": [
+    [
+      "imageFile1.png",
+      40,
+      24
+    ],
+    [
+      "imageFile2.png",
+      57,
+      58
+    ]
+  ],
+  "error": null
+}

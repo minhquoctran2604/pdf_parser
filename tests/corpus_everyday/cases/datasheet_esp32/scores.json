@@ -1,0 +1,457 @@
+{
+  "case": "datasheet_esp32",
+  "case_label": null,
+  "doc_type": "Electronics Datasheet",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf",
+  "output": {
+    "chars": 19589,
+    "lines": 460,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 7.92,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 3257,
+      "output_words": 3128,
+      "matched_words": 3084,
+      "word_accuracy_%": 94.69,
+      "word_precision_%": 98.59,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 3,
+      "legacy_char_ratio_ref": 0.0002,
+      "legacy_tokens_ref": 1,
+      "legacy_tokens_output": 1,
+      "unknown_output_examples": [
+        [
+          "SubmitDocumentationFeedback",
+          3
+        ],
+        [
+          "kΩ",
+          2
+        ],
+        [
+          "t",
+          2
+        ],
+        [
+          "EspressifSystems14",
+          1
+        ],
+        [
+          "EspressifSystems15",
+          1
+        ],
+        [
+          "EspressifSystems16",
+          1
+        ],
+        [
+          "ESP32SeriesDatasheetv5",
+          1
+        ],
+        [
+          "tSTBL",
+          1
+        ]
+      ],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 17867,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 6,
+      "out_headings": 16,
+      "found": 6,
+      "level_correct": 6,
+      "level_accuracy_%": 100.0,
+      "found_%": 100.0,
+      "false_output_headings_proxy": 9,
+      "false_examples": [
+        {
+          "level": 3,
+          "text": "2.2 Pin Overview"
+        },
+        {
+          "level": 3,
+          "text": "2.3 IO Pins"
+        },
+        {
+          "level": 3,
+          "text": "2.4 Analog Pins"
+        },
+        {
+          "level": 3,
+          "text": "2.5 Power Supply"
+        },
+        {
+          "level": 4,
+          "text": "2.5.1 Power Pins ESP32’s digital pins are divided into three different power dom"
+        },
+        {
+          "level": 4,
+          "text": "2.5.2 Power Scheme The power scheme is shown in Figure 2-3 ESP32 Power Scheme."
+        },
+        {
+          "level": 2,
+          "text": "tSTBL tRST"
+        },
+        {
+          "level": 2,
+          "text": "3 Boot Configurations"
+        }
+      ],
+      "missing_examples": [],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 1,
+          "level": 1,
+          "kind": "bold_large",
+          "text": "ESP32 Series Datasheet Version 5.3"
+        },
+        {
+          "page": 1,
+          "level": 3,
+          "kind": "numbered",
+          "text": "2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE SoC"
+        },
+        {
+          "page": 4,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "List of Tables"
+        },
+        {
+          "page": 8,
+          "level": 4,
+          "kind": "numbered",
+          "text": "2.3.1 Restrictions for GPIOs and RTC_GPIOs"
+        },
+        {
+          "page": 10,
+          "level": 4,
+          "kind": "numbered",
+          "text": "2.5.3 Chip Power-up and Reset"
+        },
+        {
+          "page": 11,
+          "level": 3,
+          "kind": "numbered",
+          "text": "2.6 Pin Mapping Between Chip and Flash/PSRAM"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 25,
+    "output_items": 32,
+    "matched": 20,
+    "missing": 5,
+    "extra": 12,
+    "level_correct": 17,
+    "level_accuracy_%": 85.0,
+    "missing_examples": [
+      {
+        "text": "As the in-package flash (ESP32-U4WDH) and the in-package PSRAM (ESP32-D0WDRH2-V3) operate ",
+        "marker": "1.",
+        "page": 12
+      },
+      {
+        "text": "If GPIO16 is used to connect to PSRAM’s CE# signal, please add a pull-up resistor at the G",
+        "marker": "2.",
+        "page": 12
+      },
+      {
+        "text": "SD_CLK and GPIO17 pins are available to connect to the SCLK signal of external PSRAM.",
+        "marker": "3.",
+        "page": 12
+      },
+      {
+        "text": "If SD_CLK pin is selected, one GPIO (i.e., GPIO17) will be saved. The saved GPIO can be us",
+        "marker": "•",
+        "page": 12
+      },
+      {
+        "text": "Or GPIO17 pin is used to connect to the SCLK signal. This connection has passed relevant c",
+        "marker": "•",
+        "page": 12
+      }
+    ],
+    "extra_examples": [
+      {
+        "text": "EspressifSystems14",
+        "level": 1
+      },
+      {
+        "text": "EspressifSystems15",
+        "level": 1
+      },
+      {
+        "text": "Strapping pins – need to be at certain logic levels at startup. See Section 3 Boot Configu",
+        "level": 2
+      },
+      {
+        "text": "JTAG interface – often used for debugging.",
+        "level": 2
+      },
+      {
+        "text": "UART interface – often used for debugging.",
+        "level": 2
+      },
+      {
+        "text": "1 VDD3P3_RTC is also the input power supply for RTC and CPU.",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": [
+      {
+        "text": "Function names:",
+        "expected_level": 3,
+        "got_level": 1
+      },
+      {
+        "text": "Regarding highlighted cells, see Section 2.3.1 Restrictions for GPIOs and RTC_GP",
+        "expected_level": 4,
+        "got_level": 1
+      },
+      {
+        "text": "For a quick reference guide to using the IO_MUX, Ethernet MAC, and GPIO Matrix p",
+        "expected_level": 5,
+        "got_level": 1
+      }
+    ]
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 11,
+    "output_tables": 14,
+    "output_tables_ge2cols": 14,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 10,
+    "columns_expected_total": 36,
+    "columns_matched": 29,
+    "columns_missing": 7,
+    "output_extra_tables": 4,
+    "ref_rows_total": 161,
+    "merged_cell_slots_proxy": 19,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 65,
+    "ref_column_counts": [
+      4,
+      2,
+      2,
+      7,
+      4,
+      5,
+      3,
+      2,
+      2,
+      2,
+      3
+    ],
+    "output_column_counts": [
+      3,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      5,
+      3,
+      2,
+      2,
+      2,
+      3
+    ],
+    "unmatched_ref_examples": [
+      {
+        "page": 7,
+        "rows": 3,
+        "cols": 7
+      }
+    ]
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 0,
+    "ref_raster_unique": 0,
+    "ref_raster_meaningful_unique": 0,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 0,
+    "output_image_refs": 0,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 0
+    },
+    "output_meaningful_ge32": 0,
+    "raster_recovered_est": 0,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 3,
+    "vector_figure_pages": [
+      1,
+      9,
+      10
+    ],
+    "vector_pages_with_output_images": 0,
+    "vector_figures_lost_est": 3,
+    "stray_numeric_formula_lines": 0,
+    "stray_examples": [],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 4,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 5,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 6,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 7,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 8,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 9,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 10,
+        "images": 0,
+        "vector": true,
+        "output_images": 0
+      },
+      {
+        "page": 11,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 12,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 13,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "comma_decimal": {
+      "ref": 0,
+      "output": 0,
+      "matched": 0,
+      "recall_%": null,
+      "missing_examples": []
+    },
+    "dot_decimal": {
+      "ref": 72,
+      "output": 60,
+      "matched": 60,
+      "recall_%": 83.33,
+      "missing_examples": [
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3"
+      ]
+    },
+    "money_tokens": {
+      "ref": 2,
+      "output": 2,
+      "matched": 2,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "tables_numeric_tokens": {
+      "ref": 322,
+      "output": 595,
+      "matched": 322,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_columns": {
+      "ref_columns": 5,
+      "ref_cells": 140,
+      "output_table_numeric_tokens": 595,
+      "matched_cells": 140,
+      "recall_%": 100.0,
+      "missing_examples": []
+    }
+  }
+}

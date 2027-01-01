@@ -1,0 +1,21 @@
+{
+  "case": "tax_form_w9",
+  "file": "tax_form_w9.pdf",
+  "seconds": 8.79,
+  "page_count": 6,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 44507,
+  "lines": 441,
+  "image_count": 0,
+  "image_refs": 0,
+  "image_small_lt32": 0,
+  "image_buckets": {
+    "lt32": 0,
+    "32_63": 0,
+    "ge64": 0
+  },
+  "image_sizes": [],
+  "error": null
+}

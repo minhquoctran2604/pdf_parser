@@ -1,0 +1,37 @@
+{
+  "case": "datasheet_pico",
+  "file": "datasheet_pico.pdf",
+  "seconds": 7.58,
+  "page_count": 12,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 27679,
+  "lines": 328,
+  "image_count": 3,
+  "image_refs": 3,
+  "image_small_lt32": 0,
+  "image_buckets": {
+    "lt32": 0,
+    "32_63": 0,
+    "ge64": 3
+  },
+  "image_sizes": [
+    [
+      "imageFile1.png",
+      800,
+      1600
+    ],
+    [
+      "imageFile2.png",
+      800,
+      1600
+    ],
+    [
+      "imageFile3.png",
+      1498,
+      634
+    ]
+  ],
+  "error": null
+}

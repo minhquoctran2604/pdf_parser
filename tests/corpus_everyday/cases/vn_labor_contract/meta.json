@@ -1,0 +1,27 @@
+{
+  "case": "vn_labor_contract",
+  "file": "vn_labor_contract.pdf",
+  "seconds": 2.6,
+  "page_count": 5,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 8647,
+  "lines": 118,
+  "image_count": 1,
+  "image_refs": 1,
+  "image_small_lt32": 0,
+  "image_buckets": {
+    "lt32": 0,
+    "32_63": 0,
+    "ge64": 1
+  },
+  "image_sizes": [
+    [
+      "imageFile1.png",
+      225,
+      209
+    ]
+  ],
+  "error": null
+}

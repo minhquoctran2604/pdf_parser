@@ -1,0 +1,442 @@
+{
+  "case": "tax_form_w4",
+  "case_label": null,
+  "doc_type": "Tax / Payroll Form",
+  "license": null,
+  "title": null,
+  "pages": null,
+  "source_url": null,
+  "original_sha256": "46313fcddfb5c3f0d842c79f9a511e1aa61f5c561f02f7f29ed8e55aa43c269f",
+  "output": {
+    "chars": 40768,
+    "lines": 515,
+    "engine": "opendataloader",
+    "processed_by": "opendataloader",
+    "seconds": 10.34,
+    "error": null,
+    "caption_images": false
+  },
+  "part1_structure_spelling": {
+    "spelling": {
+      "ref_words": 6394,
+      "output_words": 7088,
+      "matched_words": 6384,
+      "word_accuracy_%": 99.84,
+      "word_precision_%": 90.07,
+      "tone_status": "measured",
+      "nfd_output_tokens": 0,
+      "nfd_tokens_matching_ref": 0,
+      "nfd_tone_error_tokens": 0,
+      "diacritic_mismatch_proxy_tokens": 0,
+      "tone_or_diacritic_error_tokens": 0,
+      "diacritic_error_examples": [],
+      "legacy_char_count_ref": 0,
+      "legacy_char_ratio_ref": 0.0,
+      "legacy_tokens_ref": 0,
+      "legacy_tokens_output": 0,
+      "unknown_output_examples": [
+        [
+          "br",
+          36
+        ],
+        [
+          "FormW-4",
+          1
+        ]
+      ],
+      "method": "Word accuracy = multiset overlap of NFC word tokens vs PyMuPDF text layer (case-sensitive). NFD tone errors = output tokens still in NFD matching reference. Diacritic mismatch proxy = unknown output tokens whose base letters match a reference token with different diacritics (inflated by source spacing defects/homographs). Legacy detected by TCVN3 mojibake character ratio."
+    },
+    "tone_status": "measured",
+    "text_layer_chars": 35512,
+    "headings": {
+      "method": "Structural/style reference headings from PDF lines with table cells, running headers and list markers removed; exact match after whitespace and case normalization. Proxy/estimate, not hand-labelled ground truth.",
+      "ref_headings": 17,
+      "out_headings": 16,
+      "found": 13,
+      "level_correct": 13,
+      "level_accuracy_%": 76.47,
+      "found_%": 76.47,
+      "false_output_headings_proxy": 3,
+      "false_examples": [
+        {
+          "level": 1,
+          "text": "For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q "
+        },
+        {
+          "level": 2,
+          "text": "CAUTION"
+        },
+        {
+          "level": 2,
+          "text": "Enter: {"
+        }
+      ],
+      "missing_examples": [
+        {
+          "text": "▲ ! CAUTION",
+          "expected_level": 2,
+          "kind": "bold_large"
+        },
+        {
+          "text": "5 Federal scholarship tax credit (See www.irs.gov/FSTC.) a",
+          "expected_level": 2,
+          "kind": "numbered"
+        },
+        {
+          "text": "8 American opportunity credit (See Pub. 970.)",
+          "expected_level": 2,
+          "kind": "numbered"
+        },
+        {
+          "text": "12 Credit for child and dependent care expenses (See Pub. 503.)",
+          "expected_level": 2,
+          "kind": "numbered"
+        }
+      ],
+      "wrong_level_examples": [],
+      "ref_examples": [
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Form W-4 (2027) (Keep for your records.) Page 3"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "General Instructions"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Future Developments"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Purpose of Form"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Specific Instructions"
+        },
+        {
+          "page": 3,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "▲ ! CAUTION"
+        },
+        {
+          "page": 4,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Specific Instructions (continued)"
+        },
+        {
+          "page": 4,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Step 2(b)—Multiple Jobs Worksheet (Keep for your records.)"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "bold_large",
+          "text": "Step 3—Credits Worksheet (Keep for your records.)"
+        },
+        {
+          "page": 5,
+          "level": 2,
+          "kind": "numbered",
+          "text": "5 Federal scholarship tax credit (See www.irs.gov/FSTC.) a"
+        }
+      ]
+    }
+  },
+  "part2_list_sublist": {
+    "method": "Reference markers extracted from PDF lines with x-coordinate indent clustering; output items from markdown list lines with indent clustering. Match by normalized text similarity >= 0.62. Proxy/estimate.",
+    "ref_items": 20,
+    "output_items": 125,
+    "matched": 20,
+    "missing": 0,
+    "extra": 105,
+    "level_correct": 5,
+    "level_accuracy_%": 25.0,
+    "missing_examples": [],
+    "extra_examples": [
+      {
+        "text": "Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4",
+        "level": 1
+      },
+      {
+        "text": "Step 2:",
+        "level": 1
+      },
+      {
+        "text": "Step 3: Credits",
+        "level": 1
+      },
+      {
+        "text": "(a) Multiply the number of qualifying children under age 17 by $2,300............... 3(a) ",
+        "level": 1
+      },
+      {
+        "text": "(b) Multiply the number of other dependents by $500.. 3(b) $",
+        "level": 1
+      },
+      {
+        "text": "Step 4:",
+        "level": 1
+      }
+    ],
+    "wrong_level_examples": [
+      {
+        "text": "$8,960 if you have no qualifying children",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "$13,450 if you have one qualifying child",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "$18,880 if you have two qualifying children",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "$18,880 if you have three or more qualifying children",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "7.65% (0.0765) if you have no qualifying children",
+        "expected_level": 2,
+        "got_level": 1
+      },
+      {
+        "text": "34% (0.34) if you have one qualifying child",
+        "expected_level": 2,
+        "got_level": 1
+      }
+    ]
+  },
+  "part3_tables": {
+    "method": "Reference tables from PyMuPDF page.find_tables (kept 2-10 columns, >=2 rows); output pipe lines grouped across blank lines into intended tables; columns = mode cell count. Greedy match on identical column count. merged_cell_slots_proxy counts None cells in reference table rows.",
+    "ref_tables": 4,
+    "output_tables": 27,
+    "output_tables_ge2cols": 27,
+    "output_one_col_blocks": 0,
+    "output_tables_missing_separator": 0,
+    "output_tables_misplaced_separator": 0,
+    "matched_same_columns": 4,
+    "columns_expected_total": 15,
+    "columns_matched": 15,
+    "columns_missing": 0,
+    "output_extra_tables": 23,
+    "ref_rows_total": 103,
+    "merged_cell_slots_proxy": 33,
+    "output_tables_with_br": 0,
+    "output_empty_cells": 65,
+    "ref_column_counts": [
+      4,
+      5,
+      4,
+      2
+    ],
+    "output_column_counts": [
+      3,
+      4,
+      2,
+      4,
+      2,
+      2,
+      13,
+      8,
+      9,
+      5,
+      8,
+      6,
+      13,
+      2,
+      13,
+      10,
+      8,
+      6,
+      5,
+      9,
+      13,
+      2,
+      13,
+      7,
+      6,
+      8,
+      13
+    ],
+    "unmatched_ref_examples": []
+  },
+  "part4_images": {
+    "method": "Raster unique xrefs from PyMuPDF get_images/extract_image; tiny = min side <32px. Output counts from parser images/PIL and markdown image refs. Vector figure page = page with >=5 curve or diagonal line drawing ops. Stray numeric lines = non-table/non-heading lines with >=2 numeric tokens and >=40% numeric tokens. Estimates/proxies.",
+    "ref_raster_placements": 4,
+    "ref_raster_unique": 1,
+    "ref_raster_meaningful_unique": 1,
+    "ref_raster_tiny_unique": 0,
+    "output_images": 1,
+    "output_image_refs": 1,
+    "output_image_buckets": {
+      "lt32": 0,
+      "32_63": 0,
+      "ge64": 1
+    },
+    "output_meaningful_ge32": 1,
+    "raster_recovered_est": 1,
+    "raster_lost_est": 0,
+    "spurious_tiny_images_est": 0,
+    "vector_figure_pages_ref": 0,
+    "vector_figure_pages": [],
+    "vector_pages_with_output_images": 0,
+    "vector_figures_lost_est": 0,
+    "stray_numeric_formula_lines": 1,
+    "stray_examples": [
+      "Student 1 Student 2"
+    ],
+    "per_page_raster": [
+      {
+        "page": 1,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 2,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 3,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 4,
+        "images": 1,
+        "vector": false,
+        "output_images": 1
+      },
+      {
+        "page": 5,
+        "images": 1,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 6,
+        "images": 1,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 7,
+        "images": 1,
+        "vector": false,
+        "output_images": 0
+      },
+      {
+        "page": 8,
+        "images": 0,
+        "vector": false,
+        "output_images": 0
+      }
+    ]
+  },
+  "part5_finance_numbers": {
+    "method": "Finance-number proxies measured from PyMuPDF text layer vs output markdown. parenthesized_negative: (number) tokens with a separator or >=3 digits, so list markers like (1) do not count. comma_decimal: Vietnamese/European decimals such as 3,50 or 1.234,56; dot_decimal: English-style 3.50 or 1,234.56. money_tokens: thousand-grouped amounts and/or amounts with currency unit (VND, dong, ty, trieu, nghin, d). tables_numeric_tokens: numeric tokens in reference PyMuPDF tables vs numeric tokens in all output pipe-table cells (multiset recall). money_columns: reference table columns whose non-empty data cells are >=60% numeric (>=2 numeric cells) and recall of their numeric cell values among output table numeric tokens. Proxy/estimate, not hand-labelled ground truth.",
+    "parenthesized_negative": {
+      "ref": 20,
+      "output": 16,
+      "matched": 16,
+      "recall_%": 80.0,
+      "missing_examples": [
+        "(2027)",
+        "(2027)",
+        "(2027)",
+        "(2027)"
+      ]
+    },
+    "comma_decimal": {
+      "ref": 700,
+      "output": 696,
+      "matched": 694,
+      "recall_%": 99.14,
+      "missing_examples": [
+        "1,700",
+        "1,700",
+        "2,000",
+        "4,000",
+        "10,000",
+        "25,000"
+      ]
+    },
+    "dot_decimal": {
+      "ref": 19,
+      "output": 19,
+      "matched": 19,
+      "recall_%": 100.0,
+      "missing_examples": []
+    },
+    "money_tokens": {
+      "ref": 702,
+      "output": 698,
+      "matched": 696,
+      "recall_%": 99.15,
+      "missing_examples": [
+        "1,700",
+        "1,700",
+        "2,000",
+        "4,000",
+        "10,000",
+        "25,000"
+      ]
+    },
+    "tables_numeric_tokens": {
+      "ref": 231,
+      "output": 685,
+      "matched": 87,
+      "recall_%": 37.66,
+      "missing_examples": [
+        "4",
+        "4",
+        "2027",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "money_columns": {
+      "ref_columns": 1,
+      "ref_cells": 14,
+      "output_table_numeric_tokens": 685,
+      "matched_cells": 7,
+      "recall_%": 50.0,
+      "missing_examples": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "13",
+        "14",
+        "15"
+      ]
+    }
+  }
+}

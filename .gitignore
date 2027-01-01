@@ -8,3 +8,6 @@ web_ui_uploads/
 !tests/golden_suite/README.md
 !tests/golden_suite/GOLDEN_SUITE_REPORT.md
 !tests/golden_suite/ground_truth/*.md
+!tests/corpus_everyday/README.md
+!tests/corpus_everyday/cases/*/README.md
+!tests/corpus_everyday/cases/*/output.md

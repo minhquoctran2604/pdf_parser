@@ -1,0 +1,37 @@
+{
+  "case": "arxiv_attention",
+  "file": "arxiv_attention.pdf",
+  "seconds": 8.67,
+  "page_count": 15,
+  "engine": "opendataloader",
+  "processed_by": "opendataloader",
+  "caption_images": false,
+  "chars": 41278,
+  "lines": 958,
+  "image_count": 3,
+  "image_refs": 3,
+  "image_small_lt32": 0,
+  "image_buckets": {
+    "lt32": 0,
+    "32_63": 0,
+    "ge64": 3
+  },
+  "image_sizes": [
+    [
+      "imageFile1.png",
+      1520,
+      2239
+    ],
+    [
+      "imageFile2.png",
+      835,
+      1282
+    ],
+    [
+      "imageFile3.png",
+      445,
+      884
+    ]
+  ],
+  "error": null
+}
