@@ -8,54 +8,47 @@ Initial New York State Certification in Physical Education Grade PK-12, Special 
 
 EDUCATION
 
-TEACHER CERTIFICATION Initial New York State Certification in Physical Education Grade PK-12, Special education, AIG Anticipated May 2023
+Bachelor of Science in Childhood Education Minor English State University of New York (SUNY) Brockport, Brockport, NY GPA: 3.2/4.0
 
-EDUCATION Bachelor of Science in Childhood Education Minor English State University of New York (SUNY) Brockport, Brockport, NY GPA: 3.2/4.0 Anticipated May 2023
+Anticipated May 2023
 
-TEACHING RELATED EXPERIENCE Churchville-Chili School District, Churchville, NY Student Teacher in Elementary School Jan 2023- Present
+TEACHING RELATED EXPERIENCE
+
+Churchville-Chili School District, Churchville, NY Jan 2023- Present Student Teacher in Elementary School
 
 - Work with students in small groups and individually to support instructional objectives
-
 - Develop a unit plan that taught students new skills in multiplication
-
 - Utilize literacy and differentiation strategies to promote student learning
 
-Churchville-Chili School District, Churchville, NY Student Teacher in High School Aug 2022- Dec 2022
+Churchville-Chili School District, Churchville, NY Aug 2022- Dec 2022 Student Teacher in High School
 
 - Collaborated with an adapted Physical Education teacher to organize lessons to make accommodations for students with special needs in Physical Education classes
-
 - Introduced students to different international games to increase their cultural knowledge
-
 - Worked in one-on-one and small groups to help further their emotional and social skills
 
 Rochester City Schools, School #34, Rochester, NY Jan 2022- May 2022
 
 - Developed lesson plans for elementary math curriculum
-
-- Attended teaching staff and building administrator meetings to discuss holistic student support services learning outcomes and
+- Attended teaching staff and building administrator meetings to discuss learning outcomes and holistic student support services
 
 Churchville-Chili School District, High School, Churchville, NY Aug 2021- Dec 2021
 
 - Facilitated small group lessons during lessons on American classics
-
 - Adapted teaching plans to fit nees of students
-
 - Cultivated relationships with students, faculty, and parents to enact a unified learning plan
 
 Greece Central School District, Longridge Elementary, Greece, NY Jan 2021- May 2021
 
 - Observed students in both urban and suburban settings
-
 - Taught lessons in ELA, Main Idea, and Ancient Greece
-
 - Worked with students on a one-on-one basis to improve math skills
 
-COACHING EXPERIENCE SUNY Brockport’s Women’s Lacrosse Team, Brockport, NY Women’s Assistant Lacrosse Coach Aug 2019- Present
+COACHING EXPERIENCE
+
+SUNY Brockport’s Women’s Lacrosse Team, Brockport, NY Aug 2019- Present Women’s Assistant Lacrosse Coach
 
 - Direct the mandatory study hall for student athletes three days/week
-
 - Coach the offense and face-off players
-
 - Conduct recruiting calls to potential athlete
 
 Buffalo Lacrosse Academy, Buffalo, NY July 2019- July 2019

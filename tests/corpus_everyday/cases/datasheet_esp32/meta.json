@@ -2,13 +2,13 @@
   "case": "datasheet_esp32",
   "engine": "opendataloader",
   "page_count": 13,
-  "chars": 19634,
-  "image_count": 0,
-  "image_refs_in_markdown": 0,
+  "chars": 19429,
+  "image_count": 3,
+  "image_refs_in_markdown": 3,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
-    "ge64": 0
+    "ge64": 3
   },
-  "seconds": 8.01
+  "seconds": 9.64
 }

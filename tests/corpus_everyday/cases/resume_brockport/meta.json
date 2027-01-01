@@ -2,7 +2,7 @@
   "case": "resume_brockport",
   "engine": "opendataloader",
   "page_count": 2,
-  "chars": 3668,
+  "chars": 3511,
   "image_count": 0,
   "image_refs_in_markdown": 0,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 0,
     "ge64": 0
   },
-  "seconds": 1.7
+  "seconds": 1.9
 }

@@ -2,13 +2,13 @@
   "case": "datasheet_pico",
   "engine": "opendataloader",
   "page_count": 12,
-  "chars": 27631,
-  "image_count": 3,
-  "image_refs_in_markdown": 3,
+  "chars": 27828,
+  "image_count": 8,
+  "image_refs_in_markdown": 8,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
-    "ge64": 3
+    "ge64": 8
   },
-  "seconds": 8.05
+  "seconds": 9.08
 }

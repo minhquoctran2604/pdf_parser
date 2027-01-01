@@ -49,79 +49,10 @@ Other Adjustments
 
 - (c) Extra withholding. Enter any additional tax you want withheld each pay period.. 4(c) $
 
-W-4 Employee’s Withholding Certificate OMB No. 1545-0074 Form Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. 2027 Give Form W-4 to your employer. Department of the Treasury Internal Revenue Service Your withholding is subject to review by the IRS.
-
-or go to www.ssa.gov.
-
-(c) Single or Married filing separately
-
-Married filing jointly or Qualifying surviving spouse
-
-TIP: Consider using the estimator at www.irs.gov/W4App to determine the most accurate withholding for the rest of the year if you:
-
-are completing this form after the beginning of the year; expect to work only part of the year; or have changes during the year in your
-
-marital status, number of jobs for you (and/or your spouse if married filing jointly), dependents, other income (not from jobs), deductions, or credits. Have your most recent pay stub(s) from this year available when using the estimator. At the beginning of next
-
-year, use the estimator again to recheck your withholding.
-
-Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4 for more information on each step,
-
-who can claim exemption from withholding, and when to use the estimator at www.irs.gov/W4App.
-
-Step 2: Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your spouse
-
-Multiple Jobs also works. The correct amount of withholding depends on income earned from all of these jobs.
-
-or Spouse Do only one of the following.
-
-Works (a) Use the estimator at www.irs.gov/W4App for the most accurate withholding for this step (and Steps 3–4). If
-
-you or your spouse have self-employment income, use this option; or
-
-(b) Use the Multiple Jobs Worksheet on page 4 and enter the result in Step 4(c) below; or
-
-(c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This
-
-option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at
-
-the higher paying job. Otherwise, Step 2(b) is more accurate . . . . . . . . . . . . . . .
-
-Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. Leave those steps blank for the other jobs. (Your withholding will
-
-be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
-
-Step 3: Credits If your total income will be $200,000 or less ($400,000 or less if married filing jointly):
-
-(a) Multiply the number of qualifying children under age 17
-
-by $2,300 . . . . . . . . . . . . . . . 3(a) $
-
-(b) Multiply the number of other dependents by $500 . . 3(b) $
-
-If you do not expect to claim any other credits, add the amounts from Steps 3(a) and
-
-3(b) and enter the total here. Otherwise, use the Credits Worksheet on pages 5 and 6 3 $
-
-Step 4: (a) Other income (not from jobs). If you want tax withheld for other income you expect
-
-this year that won’t have withholding, enter the total expected amount of other income Other here. This may include self-employment, interest, dividends, and retirement income 4(a) $ Adjustments (b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of
-
-deductions you may claim, which will reduce your withholding. (If you skip this line,
-
-your withholding will be based on the standard deduction.) Enter the result here . . 4(b) $
-
-(c) Extra withholding. Enter any additional tax you want withheld each pay period . . 4(c) $
-
-Exempt from I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for
-
-withholding 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 .
-
-Step 5: Sign Here Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date
-
-Employers Only Employer’s name and address First date of Employer identification employment number (EIN)
-
-For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
+| Exempt from withholding | I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 . |  |  |
+|---|---|---|---|
+| Step 5: Sign Here | Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date |  |  |
+| Employers Only | Employer’s name and address | First date of employment | Employer identification number (EIN) |
 
 For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
 

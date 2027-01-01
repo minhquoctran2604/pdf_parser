@@ -24,14 +24,9 @@ Dr. HEATHER SMITH xxx4 0900 1636 3469 STATEMENT FROM JUNE 11 TO JULY 10, 2009
 | 10-Jul | Cash Advance Interest 1.99% | $0.33 |
 |  | NEW BALANCE | $13,451.31 |
 
-- **INTEREST RATE CHART**
-    - Remaining
-- **Balance**
-    - Rate (%)
-- **Expiry Date**
-### 1.99 $6,000.00 aug 10/09
+INTEREST RATE CHART
 
-| Rate (%) | Remaining Balance** | Expiry Date |
+| Rate (%) | Remaining Balance | Expiry Date |
 |---|---|---|
 | 1.99 3.99 | $6,000.00 $1,000.00 | Aug 10/09 Sep 20/09 |
 | 3.99 | $2,000.00 | Oct 30/09 |

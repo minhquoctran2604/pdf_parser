@@ -6,6 +6,8 @@
 
 Raspberry Pi Ltd
 
+![Figure page 1](input_figure_p1.png)
+
 <!-- PAGE 2 -->
 
 ## Colophon
@@ -140,6 +142,8 @@ Reprogramming the Pico Flash can be done using USB (simply drag and drop a file 
 
 The Getting started with Raspberry Pi Pico-series book walks through loading programs onto the board, and shows how to install the C/C++ SDK and build the example C programs. See the Raspberry Pi Pico-series Python SDK book to get started with MicroPython, which is the fastest way to get code running on Pico.
 
+![Figure page 5](input_figure_p5.png)
+
 <!-- PAGE 6 -->
 
 ### 1.1. Raspberry Pi Pico design files
@@ -178,6 +182,8 @@ Figure 3. The dimensions of the Raspberry Pi Pico Rev3 board.
 
 The Pico pinout has been designed to directly bring out as much of the RP2040 GPIO and internal circuitry function as possible, while also providing a suitable number of ground pins to reduce EMI (Electro Magnetic Interference) and signal crosstalk. This is important in general but especially for RP2040 which is built on a modern 40 nm silicon process and hence the digital IO edge rates are very fast.
 
+![Figure page 7](input_figure_p7.png)
+
 <!-- PAGE 8 -->
 
 Figure 4. The pin numbering of the Raspberry Pi Pico Rev3 board.
@@ -209,6 +215,8 @@ VSYS PIN37
 ADC_VREF PIN33
 
 AGND
+
+![Figure page 8](input_figure_p8.png)
 
 <!-- PAGE 9 -->
 
@@ -254,6 +262,8 @@ The footprint shows the test point locations and pad sizes as well as the 4 USB 
 For test points that are not used, it is acceptable to void any copper under these (with suitable clearance) on the carrier board.
 
 Through trials with customers, we have determined that the paste stencil must be bigger than the footprint. Over-pasting the pads ensures the best possible results when soldering. The following paste stencil (Figure 6) indicates the dimensions of solder paste zones on the Pico. We recommend paste zones 163% larger than the footprint.
+
+![Figure page 10](input_figure_p10.png)
 
 <!-- PAGE 11 -->
 

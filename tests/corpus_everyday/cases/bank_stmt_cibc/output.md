@@ -20,14 +20,7 @@ Account summary
 
 1 800 465 CIBC (2422)
 
-| Account summary |  |  | Contact information |
-|---|---|---|---|
-| Opening balance on Dec 1, 2022 |  | $33,781.82 | 1 800 465 CIBC (2422) |
-| Withdrawals | - | 7.50 | Contact us by phone for questions on this update, change of personal |
-| Deposits | + | 4.00 | information, and general inquiries, |
-| Closing balance on Dec 31, 2022 | = | $33,778.32 | 24 hours a day, 7 days a week. |
-|  |  |  | TTY hearing impaired 1 800 465 7401 |
-|  |  |  | Outside Canada and the U.S. 1 902 420 CIBC (2422) |
+Opening balance on Dec 1, 2022 $33,781.82 Withdrawals - 7.50 Deposits + 4.00 Closing balance on Dec 31, 2022 = $33,778.32
 
 ![](imageFile2.png)
 
