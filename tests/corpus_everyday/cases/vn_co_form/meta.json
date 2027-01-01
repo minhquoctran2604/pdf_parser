@@ -2,7 +2,7 @@
   "case": "vn_co_form",
   "engine": "opendataloader",
   "page_count": 2,
-  "chars": 3401,
+  "chars": 3172,
   "image_count": 0,
   "image_refs_in_markdown": 0,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 0,
     "ge64": 0
   },
-  "seconds": 1.72
+  "seconds": 1.67
 }

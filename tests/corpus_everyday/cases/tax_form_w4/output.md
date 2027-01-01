@@ -2,7 +2,7 @@
 
 FormW-4 Department of the Treasury Internal Revenue Service Employee’s Withholding Certificate Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. Give Form W-4 to your employer. Your withholding is subject to review by the IRS. OMB No. 1545-0074
 
-2027|
+2027
 
 | Step 1: Enter Personal Information | (a) First name and middle initial | Last name | (b) Social security number |
 |---|---|---|---|
@@ -18,6 +18,36 @@ TIP: Consider using the estimator at www.irs.gov/W4App to determine the most acc
   - Step 2:
 
   Multiple Jobs or Spouse Works
+
+  Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your spouse also works. The correct amount of withholding depends on income earned from all of these jobs.
+
+  Do only one of the following.
+
+  - (a) Use the estimator at www.irs.gov/W4App for the most accurate withholding for this step (and Steps 3–4). If you or your spouse have self-employment income, use this option; or
+  - (b) Use the Multiple Jobs Worksheet on page 4 and enter the result in Step 4(c) below; or
+  - (c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at the higher paying job. Otherwise, Step 2(b) is more accurate...............
+
+  **Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs.** Leave those steps blank for the other jobs. (Your withholding will be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
+
+  - Step 3: Credits
+
+  If your total income will be $200,000 or less ($400,000 or less if married filing jointly):
+
+  - (a) Multiply the number of qualifying children under age 17 by $2,300............... 3(a) $
+
+  - (b) Multiply the number of other dependents by $500.. 3(b) $
+
+  If you do not expect to claim any other credits, add the amounts from Steps 3(a) and 3(b) and enter the total here. **Otherwise, use the Credits Worksheet on pages 5 and 6** **3** $
+
+  - Step 4:
+
+Other Adjustments
+
+- (a) Other income (not from jobs). If you want tax withheld for other income you expect this year that won’t have withholding, enter the total expected amount of other income here. This may include self-employment, interest, dividends, and retirement income 4(a) $
+
+- (b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of deductions you may claim, which will reduce your withholding. (If you skip this line, your withholding will be based on the standard deduction.) Enter the result here.. 4(b) $
+
+- (c) Extra withholding. Enter any additional tax you want withheld each pay period.. 4(c) $
 
 W-4 Employee’s Withholding Certificate OMB No. 1545-0074 Form Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. 2027 Give Form W-4 to your employer. Department of the Treasury Internal Revenue Service Your withholding is subject to review by the IRS.
 
@@ -83,10 +113,7 @@ your withholding will be based on the standard deduction.) Enter the result here
 
 (c) Extra withholding. Enter any additional tax you want withheld each pay period . . 4(c) $
 
-| Exempt from withholding | I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 . |  |  |
-|---|---|---|---|
-| Step 5: Sign Here | Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date |  |  |
-| Employers Only | Employer’s name and address | First date of employment | Employer identification number (EIN) |
+Exempt from I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for
 
 withholding 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 .
 
@@ -95,28 +122,6 @@ Step 5: Sign Here Under penalties of perjury, I declare that this certificate, t
 Employers Only Employer’s name and address First date of Employer identification employment number (EIN)
 
 For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
-
-  **Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs.** Leave those steps blank for the other jobs. (Your withholding will be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
-
-  - Step 3: Credits
-
-  If your total income will be $200,000 or less ($400,000 or less if married filing jointly):
-
-  - (a) Multiply the number of qualifying children under age 17 by $2,300............... 3(a) $
-
-  - (b) Multiply the number of other dependents by $500.. 3(b) $
-
-  If you do not expect to claim any other credits, add the amounts from Steps 3(a) and 3(b) and enter the total here. **Otherwise, use the Credits Worksheet on pages 5 and 6** **3** $
-
-  - Step 4:
-
-Other Adjustments
-
-- (a) Other income (not from jobs). If you want tax withheld for other income you expect this year that won’t have withholding, enter the total expected amount of other income here. This may include self-employment, interest, dividends, and retirement income 4(a) $
-
-- (b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of deductions you may claim, which will reduce your withholding. (If you skip this line, your withholding will be based on the standard deduction.) Enter the result here.. 4(b) $
-
-- (c) Extra withholding. Enter any additional tax you want withheld each pay period.. 4(c) $
 
 For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
 
@@ -475,8 +480,7 @@ $0 - 9,999|$10,000 - 19,999|$20,000 - 29,999|$30,000 - 39,999|$40,000 - 49,999|$
 | $60,000 - 69,999 $70,000 - 79,999 $80,000 - 99,999 | 1,020 1,020 1,020 | 2,220 2,220 2,220 | 3,420 3,420 3,420 | 4,090 4,090 4,090 | 4,290 4,290 5,110 | 4,490 4,490 6,310 | 4,500 5,470 7,320 | 5,470 6,470 |
 |---|---|---|---|---|---|---|---|---|
 
-| 8,320 | 6,470 7,470 9,320 | 7,470 8,470 10,320 | 8,470 9,470 11,320 | 9,470 10,470 12,320 |
-|---|---|---|---|---|
+8,320|6,470 7,470 9,320|7,470 8,470 10,320|8,470 9,470 11,320|9,470 10,470 12,320
 
 | $100,000 - 149,999 $150,000 - 239,999 $240,000 - 319,999 | 1,870 1,870 2,040 | 4,070 4,070 4,440 | 6,270 6,340 6,840 | 7,940 8,210 8,710 | 9,140 9,610 10,110 | 10,340 11,010 11,510 | 11,350 12,220 |
 |---|---|---|---|---|---|---|---|
@@ -528,8 +532,7 @@ $0 - 9,999|$10,000 - 19,999|$20,000 - 29,999|$30,000 - 39,999|$40,000 - 49,999|$
 | $30,000 - 39,999 $40,000 - 59,999 $60,000 - 79,999 | 930 1,020 1,020 | 2,130 2,220 2,310 | 2,970 3,060 4,150 | 3,170 3,350 5,350 | 3,260 4,450 6,450 | 3,500 5,450 7,480 | 4,500 6,450 8,680 | 5,500 7,480 9,880 | 6,500 8,680 11,080 | 7,170 9,490 11,890 | 7,370 9,690 12,090 | 7,570 9,890 12,290 |
 | $80,000 - 99,999 $100,000 - 124,999 $125,000 - 149,999 | 1,870 1,870 2,040 | 4,070 4,180 4,440 | 5,910 6,230 6,480 | 7,140 7,630 7,880 | 8,440 8,920 9,180 | 9,640 10,120 |  |  |  |  |  |  |
 
-| 10,380 | 10,840 11,320 11,580 | 12,040 12,520 12,780 | 13,240 13,720 14,100 | 14,040 14,530 15,710 | 14,240 14,730 16,710 | 14,440 15,450 17,710 |
-|---|---|---|---|---|---|---|
+10,380|10,840 11,320 11,580|12,040 12,520 12,780|13,240 13,720 14,100|14,040 14,530 15,710|14,240 14,730 16,710|14,440 15,450 17,710
 
 | $150,000 - 174,999 $175,000 - 199,999 $200,000 - 249,999 | 2,040 2,040 2,720 | 4,440 4,440 5,920 | 6,480 6,480 8,760 | 7,880 8,000 10,960 | 9,180 10,100 |
 |---|---|---|---|---|---|

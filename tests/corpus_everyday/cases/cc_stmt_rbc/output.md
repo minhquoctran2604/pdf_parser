@@ -10,19 +10,23 @@ Dr. HEATHER SMITH xxx4 0900 1636 3469 STATEMENT FROM JUNE 11 TO JULY 10, 2009
 
 1 OF 1
 
-Date ACTIVITY DESCRIPTION AMOUNT ($)
-
-PREVIOUS STATEMENT BALANCE $0.00
-
-DR HEATHER SMITH – XXX4 0900 1636 3469
-
-10-Jul ABC Purchase $450.00 10-Jul C3.99 Cheque ACL Se 9 toronto Ont $1,000.00 10-Jul C3.99 Cheque ACE AU 9 toronto Ont $2,000.00 10-Jul C5.9 Cheque Dm mr 10 toronto Ont $4,000.00 10-Jul Cash advance $6,000.00 10-Jul Cash advance interest 3.99% $0.33 10-Jul Cash advance interest 5.90% $0.65 10-Jul Cash advance interest 1.99% $0.33
-
-NEW BALANCE $13,451.31
+| DATE | ACTIVITY DESCRIPTION | AMOUNT ($) |
+|---|---|---|
+| PREVIOUS STATEMENT BALANCE |  | $0.00 |
+| DR HEATHER SMITH – XXX4 0900 1636 3469 |  |  |
+| 10-Jul | ABC Purchase | $450.00 |
+| 10-Jul | C3.99 Cheque ACL SE 9 Toronto Ont | $1,000.00 |
+| 10-Jul | C3.99 Cheque ACE AU 9 Toronto Ont | $2,000.00 |
+| 10-Jul | C5.9 Cheque DM MR 10 Toronto Ont | $4,000.00 |
+| 10-Jul | Cash Advance | $6,000.00 |
+| 10-Jul | Cash Advance Interest 3.99% | $0.33 |
+| 10-Jul | Cash Advance Interest 5.90% | $0.65 |
+| 10-Jul | Cash Advance Interest 1.99% | $0.33 |
+|  | NEW BALANCE | $13,451.31 |
 
 - **INTEREST RATE CHART**
     - Remaining
-- **Balance****
+- **Balance**
     - Rate (%)
 - **Expiry Date**
 ### 1.99 $6,000.00 aug 10/09

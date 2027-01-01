@@ -128,10 +128,19 @@ CHECKS
 
 <!-- PAGE 4 -->
 
-| READY RESERVE | Account Number: 3216 |
-|---|---|
-| Closing Date 07/31/2019 | Statement Date 07/31/2019 |
-| Last Closing Date 06/30/2019 | Last Statement Date 06/28/2019 |
+| READY RESERVE |  |  | Account Number: 3216 |
+|---|---|---|---|
+| Closing Date | 07/31/2019 | Statement Date | 07/31/2019 |
+| Last Closing Date | 06/30/2019 | Last Statement Date | 06/28/2019 |
+| Summary Of Account Activity |  | Payment Information |  |
+| Principal Summary: Previous Balance | 926.18 | New Balance Current Payment Due Date | 913.01 08/26/2019 |
+| Advances & Debits Payments & Credits New Balance | 0.00 13.17 913.01 | Current payment due Amount Past Due Late Charges Due | 0.00 0.00 0.54 |
+| Interest Summary: Paid This Period | 12.91 | Total Due | 26.29 |
+| Paid Year-To-Date Charged This Period | 100.60 14.09 | Your Payment Will Be Debited On 08/26/2019 |  |
+| Fee Summary: Fees Financed | 0.00 | Loan Is Past Maturity |  |
+| Other Fees A&H/Credit Life Insurance | 0.00 0.00 |  |  |
+| Credit Limit Available Credit | 1,000.00 86.99 |  |  |
+| Average Daily Balance Days In Billing Cycle | 921.93 31 |  |  |
 
 | TRANSACTIONS |  |  |  |  |
 |---|---|---|---|---|
@@ -146,20 +155,6 @@ CHECKS
 |  | Total Interest For This Period: 14.09 |  |  |  |
 |  |  | 2019 Totals Year-to-date |  |  |
 |  | Total Fees Charged In 2019 $0.54 Total Interest Charged In 2019 $99.90 |  |  |  |
-
-| READY RESERVE |  |  | Account Number: 3216 |
-|---|---|---|---|
-| Closing Date | 07/31/2019 | Statement Date | 07/31/2019 |
-| Last Closing Date | 06/30/2019 | Last Statement Date | 06/28/2019 |
-| Summary Of Account Activity |  | Payment Information |  |
-| Principal Summary: Previous Balance | 926.18 | New Balance Current Payment Due Date | 913.01 08/26/2019 |
-| Advances & Debits Payments & Credits New Balance | 0.00 13.17 913.01 | Current payment due Amount Past Due Late Charges Due | 0.00 0.00 0.54 |
-| Interest Summary: Paid This Period | 12.91 | Total Due | 26.29 |
-| Paid Year-To-Date Charged This Period | 100.60 14.09 | Your Payment Will Be Debited On 08/26/2019 |  |
-| Fee Summary: Fees Financed | 0.00 | Loan Is Past Maturity |  |
-| Other Fees A&H/Credit Life Insurance | 0.00 0.00 |  |  |
-| Credit Limit Available Credit | 1,000.00 86.99 |  |  |
-| Average Daily Balance Days In Billing Cycle | 921.93 31 |  |  |
 
 <!-- PAGE 5 -->
 

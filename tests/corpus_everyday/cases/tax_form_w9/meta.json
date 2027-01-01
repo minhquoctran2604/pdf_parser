@@ -2,7 +2,7 @@
   "case": "tax_form_w9",
   "engine": "opendataloader",
   "page_count": 6,
-  "chars": 43284,
+  "chars": 41676,
   "image_count": 0,
   "image_refs_in_markdown": 0,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 0,
     "ge64": 0
   },
-  "seconds": 9.95
+  "seconds": 11.58
 }

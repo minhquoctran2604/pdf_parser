@@ -2,7 +2,7 @@
   "case": "cc_stmt_rbc",
   "engine": "opendataloader",
   "page_count": 1,
-  "chars": 2676,
+  "chars": 2784,
   "image_count": 2,
   "image_refs_in_markdown": 2,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 2,
     "ge64": 0
   },
-  "seconds": 1.62
+  "seconds": 1.59
 }

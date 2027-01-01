@@ -267,7 +267,7 @@ To evaluate the importance of different components of the Transformer, we varied
 
 Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.
 
-|  | train N d d h d d P ϵ model ff k v drop ls steps | PPL BLEU params (dev) (dev) ×106 |
+|  | N dmodel dff h dk dv Pdrop ϵls train steps | PPL BLEU params (dev) (dev) ×106 |
 |---|---|---|
 | base | 6 512 2048 8 64 64 0.1 0.1 100K | 4.92 25.8 65 |
 | (A) | 1 512 512 4 128 128 16 32 32 32 16 16 | 5.29 24.9 5.00 25.5 4.91 25.8 5.01 25.4 |

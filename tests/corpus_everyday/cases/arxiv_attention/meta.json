@@ -2,7 +2,7 @@
   "case": "arxiv_attention",
   "engine": "opendataloader",
   "page_count": 15,
-  "chars": 40928,
+  "chars": 40922,
   "image_count": 3,
   "image_refs_in_markdown": 3,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 0,
     "ge64": 3
   },
-  "seconds": 9.34
+  "seconds": 9.13
 }

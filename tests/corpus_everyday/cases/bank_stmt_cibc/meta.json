@@ -2,7 +2,7 @@
   "case": "bank_stmt_cibc",
   "engine": "opendataloader",
   "page_count": 1,
-  "chars": 1391,
+  "chars": 1613,
   "image_count": 3,
   "image_refs_in_markdown": 3,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 2,
     "ge64": 1
   },
-  "seconds": 1.47
+  "seconds": 1.4
 }

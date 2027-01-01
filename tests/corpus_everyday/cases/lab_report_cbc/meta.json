@@ -2,7 +2,7 @@
   "case": "lab_report_cbc",
   "engine": "opendataloader",
   "page_count": 1,
-  "chars": 1630,
+  "chars": 1884,
   "image_count": 4,
   "image_refs_in_markdown": 4,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 2,
     "ge64": 2
   },
-  "seconds": 1.49
+  "seconds": 1.48
 }

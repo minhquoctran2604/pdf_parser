@@ -31,7 +31,7 @@ Account summary
 
 ![](imageFile2.png)
 
-www.cibc.com
+Contact us by phone for questions on this update, change of personal information, and general inquiries, 24 hours a day, 7 days a week. TTY hearing impaired 1 800 465 7401 Outside Canada and the U.S. 1 902 420 CIBC (2422) www.cibc.com
 
 ![](imageFile3.png)
 

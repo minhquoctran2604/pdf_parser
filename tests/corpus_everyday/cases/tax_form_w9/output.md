@@ -259,9 +259,10 @@ Check the appropriate box on line 3a for the U.S. federal tax classification of 
 |---|---|
 | • Corporation | Corporation. |
 | • Individual or • Sole proprietorship | Individual/sole proprietor. |
-| • LLC classified as a partnership for U.S. federal tax purposes or • LLC that has filed Form 8832 or 2553 electing to be taxed as a corporation | Limited liability company and enter the appropriate tax classification: P = Partnership, C = C corporation, or S = S corporation. |
-| • Partnership | Partnership. |
-| • Trust/estate | Trust/estate. |
+
+for U.S. federal tax purposes or • LLC that has filed Form 8832 or
+2553 electing to be taxed as a
+corporation|Limited liability company and enter the appropriate tax classification: P = Partnership, C = C corporation, or S = S corporation.|
 
 | • Partnership | Partnership. |
 |---|---|
@@ -416,17 +417,33 @@ secured property, cancellation of debt, qualified tuition program payments (unde
 
 ## What Name and Number To Give the Requester
 
-For this type of account: Give name and SSN of:
+| For this type of account: | Give name and SSN of: |
+|---|---|
 
-1. Individual 2. Two or more individuals (joint account) other than an account maintained by an FFI 3. Two or more U.S. persons (joint account maintained by an FFI) 4. Custodial account of a minor (Uniform Gift to Minors Act) 5. a. The usual revocable savings trust (grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded entity owned by an individual 7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))** The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor*
+other than an account maintained by
+an FFI 3. Two or more U.S. persons
+(joint account maintained by an FFI) 4. Custodial account of a minor
+(Uniform Gift to Minors Act) 5. a. The usual revocable savings trust
+(grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded
+entity owned by an individual 7. Grantor trust filing under Optional
+Filing Method 1 (see Regulations
+section 1.671-4(b)(2)(i)(A))**|The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor*|
 
-other than an account maintained by an FFI 3. Two or more U.S. persons (joint account maintained by an FFI) 4. Custodial account of a minor (Uniform Gift to Minors Act) 5. a. The usual revocable savings trust (grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded entity owned by an individual 7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))**|The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor*|
+| For this type of account: | Give name and EIN of: |
+|---|---|
 
-For this type of account: Give name and EIN of:
-
-8. Disregarded entity not owned by an individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate status on Form 8832 or Form 2553 11. Association, club, religious, charitable, educational, or other tax-exempt organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments 15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))** The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust
-
-individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate status on Form 8832 or Form 2553 11. Association, club, religious, charitable, educational, or other tax-exempt organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments 15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))**|The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust|
+individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate
+status on Form 8832 or Form 2553 11. Association, club, religious, charitable,
+educational, or other tax-exempt
+organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of
+Agriculture in the name of a public
+entity (such as a state or local
+government, school district, or prison)
+that receives agricultural program
+payments 15. Grantor trust filing Form 1041 or
+under the Optional Filing Method 2,
+requiring Form 1099 (see Regulations
+section 1.671-4(b)(2)(i)(B))**|The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust|
 
 - 1List first and circle the name of the person whose number you furnish. If only one person on a joint account has an SSN, that person’s number must be furnished.
 - 2Circle the minor’s name and furnish the minor’s SSN. 3You must show your individual name on line 1, and enter your business or DBA name, if any, on line 2. You may use either your SSN or EIN (if you have one), but the IRS encourages you to use your SSN.
