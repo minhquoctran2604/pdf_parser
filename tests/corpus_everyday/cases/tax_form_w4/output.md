@@ -1,7 +1,6 @@
 <!-- PAGE 1 -->
 
-| FormW-4 Department of the Treasury Internal Revenue Service | Employee’s Withholding Certificate Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. Give Form W-4 to your employer. Your withholding is subject to review by the IRS. | OMB No. 1545-0074 |
-|---|---|---|
+FormW-4 Department of the Treasury Internal Revenue Service Employee’s Withholding Certificate Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. Give Form W-4 to your employer. Your withholding is subject to review by the IRS. OMB No. 1545-0074
 
 2027|
 
@@ -20,50 +19,82 @@ TIP: Consider using the estimator at www.irs.gov/W4App to determine the most acc
 
   Multiple Jobs or Spouse Works
 
-| W-4 Employee’s Withholding Certificate OMB No. 1545-0074 Form Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. 2027 Give Form W-4 to your employer. Department of the Treasury |  |
-|---|---|
-| Internal Revenue Service Your withholding is subject to review by the IRS. |  |
-| Step 1: Enter Personal | (a) First name and middle initial Last name (b) Social security number Address Does your name match the name on your social security |
-| Information | card? If not, to ensure you get City or town, state, and ZIP code credit for your earnings, contact SSA at 800-772-1213 |
-|  | or go to www.ssa.gov. |
-|  | (c) Single or Married filing separately |
-|  | Married filing jointly or Qualifying surviving spouse |
-|  | Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.) |
-|  | Caution: To claim certain credits or deductions on your tax return, you (and/or your spouse if married filing jointly) are required to have a social security |
-|  | number valid for employment. See pages 3 and 4 for more information. |
-| TIP: Consider | using the estimator at www.irs.gov/W4App to determine the most accurate withholding for the rest of the year if you: |
-| are completing this form after the beginning of the year; expect to work only part of the year; or have changes during the year in your |  |
-| marital status, number of jobs for you (and/or your spouse if married filing jointly), dependents, other income (not from jobs), deductions, or credits. Have your most recent pay stub(s) from this year available when using the estimator. At the beginning of next |  |
-| year, use the estimator again to recheck your withholding. |  |
-| Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4 for more information on each step, |  |
-| who can claim exemption from withholding, and when to use the estimator at www.irs.gov/W4App. |  |
-| Step 2: | Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your spouse |
-| Multiple Jobs also works. The correct amount of withholding depends on income earned from all of these jobs. |  |
-| or Spouse | Do only one of the following. |
-| Works | (a) Use the estimator at www.irs.gov/W4App for the most accurate withholding for this step (and Steps 3–4). If |
-|  | you or your spouse have self-employment income, use this option; or |
-|  | (b) Use the Multiple Jobs Worksheet on page 4 and enter the result in Step 4(c) below; or |
-|  | (c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This |
-|  | option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at |
-|  | the higher paying job. Otherwise, Step 2(b) is more accurate . . . . . . . . . . . . . . . |
-| Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. Leave those steps blank for the other jobs. (Your withholding will |  |
-| be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.) |  |
-| Step 3: Credits | If your total income will be $200,000 or less ($400,000 or less if married filing jointly): |
-|  | (a) Multiply the number of qualifying children under age 17 |
-|  | by $2,300 . . . . . . . . . . . . . . . 3(a) $ |
-|  | (b) Multiply the number of other dependents by $500 . . 3(b) $ |
-|  | If you do not expect to claim any other credits, add the amounts from Steps 3(a) and |
-|  | 3(b) and enter the total here. Otherwise, use the Credits Worksheet on pages 5 and 6 3 $ |
-| Step 4: | (a) Other income (not from jobs). If you want tax withheld for other income you expect |
-| this year that won’t have withholding, enter the total expected amount of other income Other here. This may include self-employment, interest, dividends, and retirement income 4(a) $ Adjustments (b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of |  |
-|  | deductions you may claim, which will reduce your withholding. (If you skip this line, |
-|  | your withholding will be based on the standard deduction.) Enter the result here . . 4(b) $ |
-|  | (c) Extra withholding. Enter any additional tax you want withheld each pay period . . 4(c) $ |
-| Exempt from | I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for |
-| withholding | 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 . |
-| Step 5: Sign Here | Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date |
-| Employers Only | Employer’s name and address First date of Employer identification employment number (EIN) |
-| For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26 |  |
+W-4 Employee’s Withholding Certificate OMB No. 1545-0074 Form Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay. 2027 Give Form W-4 to your employer. Department of the Treasury Internal Revenue Service Your withholding is subject to review by the IRS.
+
+or go to www.ssa.gov.
+
+(c) Single or Married filing separately
+
+Married filing jointly or Qualifying surviving spouse
+
+TIP: Consider using the estimator at www.irs.gov/W4App to determine the most accurate withholding for the rest of the year if you:
+
+are completing this form after the beginning of the year; expect to work only part of the year; or have changes during the year in your
+
+marital status, number of jobs for you (and/or your spouse if married filing jointly), dependents, other income (not from jobs), deductions, or credits. Have your most recent pay stub(s) from this year available when using the estimator. At the beginning of next
+
+year, use the estimator again to recheck your withholding.
+
+Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4 for more information on each step,
+
+who can claim exemption from withholding, and when to use the estimator at www.irs.gov/W4App.
+
+Step 2: Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your spouse
+
+Multiple Jobs also works. The correct amount of withholding depends on income earned from all of these jobs.
+
+or Spouse Do only one of the following.
+
+Works (a) Use the estimator at www.irs.gov/W4App for the most accurate withholding for this step (and Steps 3–4). If
+
+you or your spouse have self-employment income, use this option; or
+
+(b) Use the Multiple Jobs Worksheet on page 4 and enter the result in Step 4(c) below; or
+
+(c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job. This
+
+option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of the pay at
+
+the higher paying job. Otherwise, Step 2(b) is more accurate . . . . . . . . . . . . . . .
+
+Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. Leave those steps blank for the other jobs. (Your withholding will
+
+be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
+
+Step 3: Credits If your total income will be $200,000 or less ($400,000 or less if married filing jointly):
+
+(a) Multiply the number of qualifying children under age 17
+
+by $2,300 . . . . . . . . . . . . . . . 3(a) $
+
+(b) Multiply the number of other dependents by $500 . . 3(b) $
+
+If you do not expect to claim any other credits, add the amounts from Steps 3(a) and
+
+3(b) and enter the total here. Otherwise, use the Credits Worksheet on pages 5 and 6 3 $
+
+Step 4: (a) Other income (not from jobs). If you want tax withheld for other income you expect
+
+this year that won’t have withholding, enter the total expected amount of other income Other here. This may include self-employment, interest, dividends, and retirement income 4(a) $ Adjustments (b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of
+
+deductions you may claim, which will reduce your withholding. (If you skip this line,
+
+your withholding will be based on the standard deduction.) Enter the result here . . 4(b) $
+
+(c) Extra withholding. Enter any additional tax you want withheld each pay period . . 4(c) $
+
+| Exempt from withholding | I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 . |  |  |
+|---|---|---|---|
+| Step 5: Sign Here | Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date |  |  |
+| Employers Only | Employer’s name and address | First date of employment | Employer identification number (EIN) |
+
+withholding 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 .
+
+Step 5: Sign Here Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date
+
+Employers Only Employer’s name and address First date of Employer identification employment number (EIN)
+
+For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
 
   **Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs.** Leave those steps blank for the other jobs. (Your withholding will be most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)
 
@@ -87,12 +118,7 @@ Other Adjustments
 
 - (c) Extra withholding. Enter any additional tax you want withheld each pay period.. 4(c) $
 
-| Exempt from withholding | I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for 2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 . |  |  |
-|---|---|---|---|
-| Step 5: Sign Here | Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true, correct, and complete. Employee’s signature (This form is not valid unless you sign it.) Date |  |  |
-| Employers Only | Employer’s name and address | First date of employment | Employer identification number (EIN) |
-
-# For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
+For Privacy Act and Paperwork Reduction Act Notice, see page 7. Cat. No. 10220Q Form W-4 (2027) Created 12/17/26
 
 <!-- PAGE 2 -->
 
@@ -126,7 +152,7 @@ Complete Form W-4 so that your employer can withhold the correct federal income 
 4. Receive dividends, capital gains, social security, bonuses, or business income, or are subject to the Additional Medicare Tax or Net Investment Income Tax; or
 5. Prefer the most accurate withholding for multiple job situations.
 
-**TIP: ** Have your most recent pay stub(s) from this year available when using the estimator to account for federal income tax that has already been withheld this year. At the beginning of next year, use the estimator again to recheck your withholding.
+**TIP:** Have your most recent pay stub(s) from this year available when using the estimator to account for federal income tax that has already been withheld this year. At the beginning of next year, use the estimator again to recheck your withholding.
 
 **Self-employment.** Generally, you will owe both income and self-employment taxes on any self-employment income you receive separate from the wages you receive as an employee. If you want to pay these taxes through withholding from your wages, using the estimator at *www.irs.gov/W4App* is the most accurate way to figure the amount to have withheld.
 
@@ -178,7 +204,7 @@ income. If you complete Step 4(a), you likely won’t have to make estimated tax
 
 If you choose the option in Step 2(b) on Form W-4, complete this worksheet (which calculates the total extra tax for all jobs) on **only** **ONE** Form W-4. Withholding will be most accurate if you complete the worksheet and enter the result on the Form W-4 for the highest paying job. To be accurate, submit a new Form W-4 for all other jobs if you have not updated your withholding since 2019.
 
-**Note: ** If more than one job has annual wages of more than $120,000 or there are more than three jobs, see Pub. 505 for additional tables; or, you can use the online withholding estimator at *www.irs.gov/W4App*.
+**Note:** If more than one job has annual wages of more than $120,000 or there are more than three jobs, see Pub. 505 for additional tables; or, you can use the online withholding estimator at *www.irs.gov/W4App*.
 
 - 1 Two jobs. If you have two jobs or you’re married filing jointly and you and your spouse each have one job, find the amount from the appropriate table on page 8. Using the “Higher Paying Job” row and the “Lower Paying Job” column, find the value at the intersection of the two household salaries and enter that value on line 1. Then, skip to line 3..................... 1 $
 
@@ -190,7 +216,7 @@ If you choose the option in Step 2(b) on Form W-4, complete this worksheet (whic
 
   - c Add lines 2a and 2b and enter the result on line 2c................ 2c $
 
-- 3 Enter the number of pay periods per year for the highest paying job. For example, if that job pays weekly, enter 52; if it pays every other week, enter 26; if it pays monthly, enter 12, etc...... 3
+3 Enter the number of pay periods per year for the highest paying job. For example, if that job pays weekly, enter 52; if it pays every other week, enter 26; if it pays monthly, enter 12, etc...... 3
 
 - 4 Divide the annual amount on line 1 or line 2c by the number of pay periods on line 3. Enter this amount here and in Step 4(c) of Form W-4 for the highest paying job (plus any other additional amount you want withheld)......................... 4 $
 
@@ -406,7 +432,7 @@ See the Instructions for Schedule 1-A (Form 1040) to find out if you qualify for
 
 - 11 Standard deduction.
 
-## Enter: {
+Enter: {
 
 - $33,200 if you’re married filing jointly or a qualifying surviving spouse
 - $24,925 if you’re head of household
@@ -437,7 +463,7 @@ If you have suggestions for making this form simpler, we would be happy to hear 
 | Higher Paying Job Annual Taxable Wage & Salary | Lower Paying Job Annual Taxable Wage & Salary |
 |---|---|
 
-$0 -&lt; br&gt;9,999|$10,000 -&lt; br&gt;19,999|$20,000 -&lt; br&gt;29,999|$30,000 -&lt; br&gt;39,999|$40,000 -&lt; br&gt;49,999|$50,000 -&lt; br&gt;59,999|$60,000 -&lt; br&gt;69,999|$70,000 -&lt; br&gt;79,999|$80,000 -&lt; br&gt;89,999|$90,000 -&lt; br&gt;99,999|$100,000 -&lt; br&gt;109,999|$110,000 -&lt; br&gt;120,000|
+$0 - 9,999|$10,000 - 19,999|$20,000 - 29,999|$30,000 - 39,999|$40,000 - 49,999|$50,000 - 59,999|$60,000 - 69,999|$70,000 - 79,999|$80,000 - 89,999|$90,000 - 99,999|$100,000 - 109,999|$110,000 - 120,000|
 
 | $0 - 9,999 $10,000 - 19,999 $20,000 - 29,999 | $0 0 380 | $0 380 1,380 | $380 1,380 2,380 | $850 1,850 3,010 | $850 2,010 3,210 | $1,010 2,210 3,410 | $1,020 2,220 3,420 | $1,020 2,220 3,420 | $1,020 2,220 3,420 | $1,020 2,220 3,420 | $1,020 2,220 3,420 | $1,020 2,220 4,390 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -466,7 +492,7 @@ $0 -&lt; br&gt;9,999|$10,000 -&lt; br&gt;19,999|$20,000 -&lt; br&gt;29,999|$30,0
 | Higher Paying Job Annual Taxable Wage & Salary | Lower Paying Job Annual Taxable Wage & Salary |
 |---|---|
 
-$0 -&lt; br&gt;9,999|$10,000 -&lt; br&gt;19,999|$20,000 -&lt; br&gt;29,999|$30,000 -&lt; br&gt;39,999|$40,000 -&lt; br&gt;49,999|$50,000 -&lt; br&gt;59,999|$60,000 -&lt; br&gt;69,999|$70,000 -&lt; br&gt;79,999|$80,000 -&lt; br&gt;89,999|$90,000 -&lt; br&gt;99,999|$100,000 -&lt; br&gt;109,999|$110,000 -&lt; br&gt;120,000|
+$0 - 9,999|$10,000 - 19,999|$20,000 - 29,999|$30,000 - 39,999|$40,000 - 49,999|$50,000 - 59,999|$60,000 - 69,999|$70,000 - 79,999|$80,000 - 89,999|$90,000 - 99,999|$100,000 - 109,999|$110,000 - 120,000|
 
 | $0 - 9,999 $10,000 - 19,999 $20,000 - 29,999 | $40 850 1,000 | $850 1,810 2,010 | $1,000 2,010 2,210 | $1,020 2,030 2,230 | $1,020 2,030 3,070 | $1,020 2,870 4,070 | $1,860 3,870 5,070 | $1,870 3,880 5,080 | $1,870 3,880 5,080 | $1,870 3,880 5,110 | $1,870 3,910 5,310 | $1,900 4,110 5,510 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -495,7 +521,7 @@ $0 -&lt; br&gt;9,999|$10,000 -&lt; br&gt;19,999|$20,000 -&lt; br&gt;29,999|$30,0
 | Higher Paying Job Annual Taxable Wage & Salary | Lower Paying Job Annual Taxable Wage & Salary |
 |---|---|
 
-$0 -&lt; br&gt;9,999|$10,000 -&lt; br&gt;19,999|$20,000 -&lt; br&gt;29,999|$30,000 -&lt; br&gt;39,999|$40,000 -&lt; br&gt;49,999|$50,000 -&lt; br&gt;59,999|$60,000 -&lt; br&gt;69,999|$70,000 -&lt; br&gt;79,999|$80,000 -&lt; br&gt;89,999|$90,000 -&lt; br&gt;99,999|$100,000 -&lt; br&gt;109,999|$110,000 -&lt; br&gt;120,000|
+$0 - 9,999|$10,000 - 19,999|$20,000 - 29,999|$30,000 - 39,999|$40,000 - 49,999|$50,000 - 59,999|$60,000 - 69,999|$70,000 - 79,999|$80,000 - 89,999|$90,000 - 99,999|$100,000 - 109,999|$110,000 - 120,000|
 
 | $0 - 9,999 $10,000 - 19,999 $20,000 - 29,999 | $0 210 850 | $210 1,210 1,930 | $850 1,930 2,770 | $930 2,130 2,970 | $1,020 2,220 3,060 | $1,020 2,220 3,060 | $1,020 2,220 3,300 | $1,020 2,460 4,300 | $1,260 3,460 5,300 | $1,870 4,070 5,910 | $1,870 4,070 5,970 | $1,870 4,130 6,170 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

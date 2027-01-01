@@ -20,7 +20,7 @@ Relevant Course: Urban Education
 
 • Developed an appreciation and understanding of how diversity issues such as socioeconomic status, ethnicity, race, culture and citizenship can affect learning and how to foster an environment of mutual respect and inclusivity in the classroom.
 
-Bachelor of Arts, Psychology &amp; Sociology 2015 York University, Toronto
+Bachelor of Arts, Psychology & Sociology 2015 York University, Toronto
 
 PRACTICUM EXPERIENCE
 

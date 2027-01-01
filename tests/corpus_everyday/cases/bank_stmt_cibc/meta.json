@@ -1,37 +1,14 @@
 {
   "case": "bank_stmt_cibc",
-  "file": "bank_stmt_cibc.pdf",
-  "seconds": 1.33,
-  "page_count": 1,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 1514,
-  "lines": 52,
+  "page_count": 1,
+  "chars": 1391,
   "image_count": 3,
-  "image_refs": 3,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 3,
   "image_buckets": {
     "lt32": 0,
     "32_63": 2,
     "ge64": 1
   },
-  "image_sizes": [
-    [
-      "imageFile1.png",
-      252,
-      65
-    ],
-    [
-      "imageFile2.png",
-      50,
-      50
-    ],
-    [
-      "imageFile3.png",
-      50,
-      50
-    ]
-  ],
-  "error": null
+  "seconds": 1.47
 }

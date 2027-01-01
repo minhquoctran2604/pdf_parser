@@ -2,16 +2,17 @@
 
 **PHỤ LỤC 3** ĐƠN ĐỀ NGHỊ CẤP C/O (*Ban hành kèm theo Thông tư số 06/2011/TT-BCT ngày 21 tháng 3 năm 2011 của Bộ Công thương quy định thủ tục cấp Giấy chứng nhận xuất xứ hàng hóa ưu đãi*)
 
-| 2. Kính gửi: (Tổ chức cấp C/O)……………………….. ………… ………………………..………………………..…………. ………… | ĐƠN ĐỀ NGHỊ CẤP C/O Mẫu…… Đã đăng ký Hồ sơ thương nhân tại …………………………………….. ………………………..……………………….. vào ngày……………….. |
-|---|---|
-| 3. Hình thức cấp (đánh (Ö) vào ô thích hợp) £ Cấp C/O £ Cấp lại C/O (do mất cắp, thất lạc hoặc hư hỏng) £ C/O giáp lưng £ C/O có hóa đơn do nước thứ ba phát hành |  |
-| 4. Bộ hồ sơ đề nghị cấp C/O: Mẫu C/O đã khai hoàn chỉnh Tờ khai hải quan Hóa đơn thương mại Vận tải đơn/chứng từ tương đương Tờ khai hải quan nhập khẩu nguyên liệu Giấy phép xuất khẩu £ £ £ £ £ £ | - Hóa đơn mua bán nguyên liệu trong nước - Hợp đồng mua bán - Bảng tính toán hàm lượng giá trị khu vực - Bản mô tả quy trình sản xuất ra sản phẩm - Các chứng từ khác………………………. |
+2. Kính gửi: (Tổ chức cấp C/O)……………………….. ………… ………………………..………………………..…………. ………… ĐƠN ĐỀ NGHỊ CẤP C/O Mẫu…… Đã đăng ký Hồ sơ thương nhân tại …………………………………….. ………………………..……………………….. vào ngày………………..
 
-……………………….……………………….<br><br>£&lt; br&gt; £&lt; br&gt; £&lt; br&gt; £|
+3. Hình thức cấp (đánh (☐) vào ô thích hợp) ☐ Cấp C/O ☐ Cấp lại C/O (do mất cắp, thất lạc hoặc hư hỏng) ☐ C/O giáp lưng ☐ C/O có hóa đơn do nước thứ ba phát hành
 
-| 5. Người xuất khẩu (tên tiếng Việt)…….. ………..……………………… - Tên tiếng Anh: ………………………..………………………..…………. - Địa chỉ: ………………………..………………………..…………………. - Điện thoại: ……………., Fax: …………….. Email:……………………. | 6. Người sản xuất (tên tiếng Việt)…….. ………..……………………… - Tên tiếng Anh: ………………………..………………………..…………. - Địa chỉ: ………………………..………………………..…………………. - Điện thoại: ……………., Fax: …………….. Email:……………………. |
-|---|---|
-| 7. Người nhập khẩu/Người mua (tên tiếng Việt)…….. ………..………………………………………………..………………………..……………. - Tên tiếng Anh: ………………………..………………………..…………. ………………………..………………………..………………………….. - Địa chỉ: ………………………..………………………..………………….………………………..………………………..………………………….. - Điện thoại: …………….……..…………………., Fax: ……………..……..…………………. Email:……………………. ……..…………………. |  |
+4. Bộ hồ sơ đề nghị cấp C/O: Mẫu C/O đã khai hoàn chỉnh Tờ khai hải quan Hóa đơn thương mại Vận tải đơn/chứng từ tương đương Tờ khai hải quan nhập khẩu nguyên liệu Giấy phép xuất khẩu ☐ ☐ ☐ ☐ ☐ ☐ - Hóa đơn mua bán nguyên liệu trong nước - Hợp đồng mua bán - Bảng tính toán hàm lượng giá trị khu vực - Bản mô tả quy trình sản xuất ra sản phẩm - Các chứng từ khác……………………….
+
+……………………….………………………. ☐ ☐ ☐ ☐|
+
+5. Người xuất khẩu (tên tiếng Việt)…….. ………..……………………… - Tên tiếng Anh: ………………………..………………………..…………. - Địa chỉ: ………………………..………………………..…………………. - Điện thoại: ……………., Fax: …………….. Email:……………………. 6. Người sản xuất (tên tiếng Việt)…….. ………..……………………… - Tên tiếng Anh: ………………………..………………………..…………. - Địa chỉ: ………………………..………………………..…………………. - Điện thoại: ……………., Fax: …………….. Email:…………………….
+
+7. Người nhập khẩu/Người mua (tên tiếng Việt)…….. ………..………………………………………………..………………………..……………. - Tên tiếng Anh: ………………………..………………………..…………. ………………………..………………………..………………………….. - Địa chỉ: ………………………..………………………..………………….………………………..………………………..………………………….. - Điện thoại: …………….……..…………………., Fax: ……………..……..…………………. Email:……………………. ……..………………….
 
 1. Mã số thuế của doanh nghiệp ………………………………… Số C/O: ……………………………………………………………………..
 
@@ -37,9 +38,9 @@
 | - Người ký: ………………………..…………… | ……………..………… | … | Làm tại ……… | …………… ngày ….. tháng ….. năm ……… |
 | - Người trả: …………………..……………… | ………..…………… | … | (Ký | ý tên, ghi rõ chức vụ và đóng dấu) |
 | - Đề nghị đóng: |  |  |  |  |
-| ¡ Đóng dấu (đồng ý cấp) |  | £ |  |  |
-| ¡ Đóng dấu “Issued retroactively” |  | £ |  |  |
-| ¡ Đóng dấu “Certified true copy” |  | £ |  |  |
+| ☐ Đóng dấu (đồng ý cấp) |  | ☐ |  |  |
+| ☐ Đóng dấu “Issued retroactively” |  | ☐ |  |  |
+| ☐ Đóng dấu “Certified true copy” |  | ☐ |  |  |
 
 (tiếng Việt và tiếng Anh)
 

@@ -1,21 +1,14 @@
 {
   "case": "datasheet_esp32",
-  "file": "datasheet_esp32.pdf",
-  "seconds": 7.92,
-  "page_count": 13,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 19589,
-  "lines": 460,
+  "page_count": 13,
+  "chars": 19320,
   "image_count": 0,
-  "image_refs": 0,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 0,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
     "ge64": 0
   },
-  "image_sizes": [],
-  "error": null
+  "seconds": 8.56
 }

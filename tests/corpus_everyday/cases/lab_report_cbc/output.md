@@ -64,7 +64,7 @@ Neutrophils 60 50 - 62 % Lymphocytes 31 20 - 40 % Eosinophils 1 00 - 06 % Monocy
 
 Instruments: Fully automated cell counter - Mindray 300 Interpretation: Further confirm for Anemia
 
-Thanks for Reference ****End of Report****
+Thanks for Reference **End of Report**
 
 ![](imageFile3.png)
 

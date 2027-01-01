@@ -12,41 +12,73 @@ Department of the Treasury Internal Revenue Service Go to www.irs.gov/FormW9 for
 
 **Before you begin.** For guidance related to the purpose of Form W-9, see *Purpose of Form*, below.
 
-| W-9 Request for Taxpayer Form Give form to the Identification Number and Certification (Rev. March 2024) requester. Do not |  |  |  |  |  |
-|---|---|---|---|---|---|
-| Department of the Treasury send Go to www.irs.gov/FormW9 for instructions and the latest information. Internal Revenue Service |  | to the |  | IRS. |  |
-| Before you begin. For guidance related to the purpose of Form W-9, see Purpose of Form, below. |  |  |  |  |  |
-| 1 Name of entity/individual. An entry is required. (For a sole proprietor or disregarded entity, enter the owner’s name on line 1, and enter the | business/disregarded |  |  |  |  |
-| entity’s name on line 2.) |  |  |  |  |  |
-| 2 Business name/disregarded entity name, if different from above. |  |  |  |  |  |
-| 3. 3a Check the appropriate box for federal tax classification of the entity/individual whose name is entered on line 1. Check 4 Exemptions (codes apply only to page only one of the following seven boxes. certain entities, not individuals; see instructions on page 3): Individual/sole proprietor C corporation S corporation Partnership Trust/estate on LLC. Enter the tax classification (C = C corporation, S = S corporation, P = Partnership) . . . . Exempt payee code (if any) type. Instructions Note: Check the “LLC” box above and, in the entry space, enter the appropriate code (C, S, or P) for the tax classification of the LLC, unless it is a disregarded entity. A disregarded entity should instead check the appropriate Exemption from Foreign Account Tax or box for the tax classification of its owner. Compliance Act (FATCA) reporting Print Other (see instructions) code (if any) Specific 3b If on line 3a you checked “Partnership” or “Trust/estate,” or checked “LLC” and entered “P” as its tax classification, (Applies to accounts maintained and you are providing this form to a partnership, trust, or estate in which you have an ownership interest, check outside the United States.) this box if you have any foreign partners, owners, or beneficiaries. See instructions . . . . . . . . . See 5 Address (number, street, and apt. or suite no.). See instructions. Requester’s name and address (optional) |  |  |  |  |  |
-| 6 City, state, and ZIP code |  |  |  |  |  |
-| 7 List account number(s) here (optional) |  |  |  |  |  |
-| Part I Taxpayer Identification Number (TIN) |  |  |  |  |  |
-| Social security number Enter your TIN in the appropriate box. The TIN provided must match the name given on line 1 to avoid |  |  |  |  |  |
-| backup withholding. For individuals, this is generally your social security number (SSN). However, for a |  |  |  |  |  |
-| – – resident alien, sole proprietor, or disregarded entity, see the instructions for Part I, later. For other entities, it is your employer identification number (EIN). If you do not have a number, see How to get a or TIN, later. Employer identification number |  |  |  |  |  |
-| Note: If the account is in more than one name, see the instructions for line 1. See also What Name and |  |  |  |  |  |
-| Number To Give the Requester for guidelines on whose number to enter. – |  |  |  |  |  |
-| Part II Certification |  |  |  |  |  |
-| Under penalties of perjury, I certify that: |  |  |  |  |  |
-| 1. The number shown on this form is my correct taxpayer identification number (or I am waiting for a number to be issued to me); and |  |  |  |  |  |
-| 2. I am not subject to backup withholding because (a) I am exempt from backup withholding, or (b) I have not been notified by the Internal Revenue |  |  |  |  |  |
-| Service (IRS) that I am subject to backup withholding as a result of a failure to report all interest or dividends, or (c) the IRS has notified me that I am |  |  |  |  |  |
-| no longer subject to backup withholding; and |  |  |  |  |  |
-| 3. I am a U.S. citizen or other U.S. person (defined below); and |  |  |  |  |  |
-| 4. The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA reporting is correct. |  |  |  |  |  |
-| Certification instructions. You must cross out item 2 above if you have been notified by the IRS that you are currently subject to backup withholding |  |  |  |  |  |
-| because you have failed to report all interest and dividends on your tax return. For real estate transactions, item 2 does not apply. For mortgage interest paid, |  |  |  |  |  |
-| acquisition or abandonment of secured property, cancellation of debt, contributions to an individual retirement arrangement (IRA), and, generally, |  |  | payments |  |  |
-| other than interest and dividends, you are not required to sign the certification, but you must provide your correct TIN. See the instructions for Part II, |  |  |  | later. |  |
-| Sign Signature of Here U.S. person Date |  |  |  |  |  |
-| General Instructions New line 3b has been added to this form. A flow-through entity is required to complete this line to indicate that it has direct or indirect |  |  |  |  |  |
-| Section references are to the Internal Revenue Code unless otherwise foreign partners, owners, or beneficiaries when it provides the Form W-9 |  |  |  |  |  |
-| noted. to another flow-through entity in which it has an ownership interest. This |  |  |  |  |  |
-| Future developments. For the latest information about developments change is intended to provide a flow-through entity with information related to Form W-9 and its instructions, such as legislation enacted regarding the status of its indirect foreign partners, owners, or after they were published, go to www.irs.gov/FormW9. beneficiaries, so that it can satisfy any applicable reporting requirements. For example, a partnership that has any indirect foreign |  |  |  |  |  |
-| What’s New partners may be required to complete Schedules K-2 and K-3. See the |  |  |  |  |  |
-| Partnership Instructions for Schedules K-2 and K-3 (Form 1065). |  |  |  |  |  |
+W-9 Request for Taxpayer Form Give form to the Identification Number and Certification (Rev. March 2024) requester. Do not
+
+Department of the Treasury send Go to www.irs.gov/FormW9 for instructions and the latest information. Internal Revenue Service to the IRS.
+
+Before you begin. For guidance related to the purpose of Form W-9, see Purpose of Form, below.
+
+1 Name of entity/individual. An entry is required. (For a sole proprietor or disregarded entity, enter the owner’s name on line 1, and enter the business/disregarded
+
+entity’s name on line 2.)
+
+2 Business name/disregarded entity name, if different from above.
+
+3. 3a Check the appropriate box for federal tax classification of the entity/individual whose name is entered on line 1. Check 4 Exemptions (codes apply only to page only one of the following seven boxes. certain entities, not individuals; see instructions on page 3): Individual/sole proprietor C corporation S corporation Partnership Trust/estate on LLC. Enter the tax classification (C = C corporation, S = S corporation, P = Partnership) . . . . Exempt payee code (if any) type. Instructions Note: Check the “LLC” box above and, in the entry space, enter the appropriate code (C, S, or P) for the tax classification of the LLC, unless it is a disregarded entity. A disregarded entity should instead check the appropriate Exemption from Foreign Account Tax or box for the tax classification of its owner. Compliance Act (FATCA) reporting Print Other (see instructions) code (if any) Specific 3b If on line 3a you checked “Partnership” or “Trust/estate,” or checked “LLC” and entered “P” as its tax classification, (Applies to accounts maintained and you are providing this form to a partnership, trust, or estate in which you have an ownership interest, check outside the United States.) this box if you have any foreign partners, owners, or beneficiaries. See instructions . . . . . . . . . See 5 Address (number, street, and apt. or suite no.). See instructions. Requester’s name and address (optional)
+
+6 City, state, and ZIP code
+
+7 List account number(s) here (optional)
+
+Part I Taxpayer Identification Number (TIN)
+
+Social security number Enter your TIN in the appropriate box. The TIN provided must match the name given on line 1 to avoid
+
+backup withholding. For individuals, this is generally your social security number (SSN). However, for a
+
+– – resident alien, sole proprietor, or disregarded entity, see the instructions for Part I, later. For other entities, it is your employer identification number (EIN). If you do not have a number, see How to get a or TIN, later. Employer identification number
+
+Note: If the account is in more than one name, see the instructions for line 1. See also What Name and
+
+Number To Give the Requester for guidelines on whose number to enter. –
+
+Part II Certification
+
+Under penalties of perjury, I certify that:
+
+1. The number shown on this form is my correct taxpayer identification number (or I am waiting for a number to be issued to me); and
+
+2. I am not subject to backup withholding because (a) I am exempt from backup withholding, or (b) I have not been notified by the Internal Revenue
+
+Service (IRS) that I am subject to backup withholding as a result of a failure to report all interest or dividends, or (c) the IRS has notified me that I am
+
+no longer subject to backup withholding; and
+
+3. I am a U.S. citizen or other U.S. person (defined below); and
+
+4. The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA reporting is correct.
+
+Certification instructions. You must cross out item 2 above if you have been notified by the IRS that you are currently subject to backup withholding
+
+because you have failed to report all interest and dividends on your tax return. For real estate transactions, item 2 does not apply. For mortgage interest paid,
+
+acquisition or abandonment of secured property, cancellation of debt, contributions to an individual retirement arrangement (IRA), and, generally, payments
+
+other than interest and dividends, you are not required to sign the certification, but you must provide your correct TIN. See the instructions for Part II, later.
+
+Sign Signature of Here U.S. person Date
+
+General Instructions New line 3b has been added to this form. A flow-through entity is required to complete this line to indicate that it has direct or indirect
+
+Section references are to the Internal Revenue Code unless otherwise foreign partners, owners, or beneficiaries when it provides the Form W-9
+
+noted. to another flow-through entity in which it has an ownership interest. This
+
+Future developments. For the latest information about developments change is intended to provide a flow-through entity with information related to Form W-9 and its instructions, such as legislation enacted regarding the status of its indirect foreign partners, owners, or after they were published, go to www.irs.gov/FormW9. beneficiaries, so that it can satisfy any applicable reporting requirements. For example, a partnership that has any indirect foreign
+
+What’s New partners may be required to complete Schedules K-2 and K-3. See the
+
+Partnership Instructions for Schedules K-2 and K-3 (Form 1065).
 
 tions on page 3.
 
@@ -62,7 +94,7 @@ Enter your TIN in the appropriate box. The TIN provided must match the name give
 
 or
 
-**Note: ** If the account is in more than one name, see the instructions for line 1. See also *What Name and* *Number To Give the Requester* for guidelines on whose number to enter.
+**Note:** If the account is in more than one name, see the instructions for line 1. See also *What Name and* *Number To Give the Requester* for guidelines on whose number to enter.
 
 –
 
@@ -161,7 +193,7 @@ If you are a nonresident alien or a foreign entity, give the requester the appro
 
 ## Backup Withholding
 
-**What is backup withholding? ** Persons making certain payments to you must under certain conditions withhold and pay to the IRS 24% of such payments. This is called “backup withholding.” Payments that may be subject to backup withholding include, but are not limited to, interest, tax-exempt interest, dividends, broker and barter exchange transactions, rents, royalties, nonemployee pay, payments made in settlement of payment card and third-party network transactions, and certain payments from fishing boat operators. Real estate transactions are not subject to backup withholding.
+**What is backup withholding?** Persons making certain payments to you must under certain conditions withhold and pay to the IRS 24% of such payments. This is called “backup withholding.” Payments that may be subject to backup withholding include, but are not limited to, interest, tax-exempt interest, dividends, broker and barter exchange transactions, rents, royalties, nonemployee pay, payments made in settlement of payment card and third-party network transactions, and certain payments from fishing boat operators. Real estate transactions are not subject to backup withholding.
 
 You will not be subject to backup withholding on payments you receive if you give the requester your correct TIN, make the proper certifications, and report all your taxable interest and dividends on your tax return.
 
@@ -230,8 +262,6 @@ Check the appropriate box on line 3a for the U.S. federal tax classification of 
 | • LLC classified as a partnership for U.S. federal tax purposes or • LLC that has filed Form 8832 or 2553 electing to be taxed as a corporation | Limited liability company and enter the appropriate tax classification: P = Partnership, C = C corporation, or S = S corporation. |
 | • Partnership | Partnership. |
 | • Trust/estate | Trust/estate. |
-
-for U.S. federal tax purposes or<br>• LLC that has filed Form 8832 or 2553 electing to be taxed as a corporation|Limited liability company and&lt; br&gt; enter the appropriate tax&lt; br&gt; classification: &lt; br&gt; P = Partnership, &lt; br&gt; C = C corporation, or&lt; br&gt; S = S corporation.|
 
 | • Partnership | Partnership. |
 |---|---|
@@ -386,17 +416,17 @@ secured property, cancellation of debt, qualified tuition program payments (unde
 
 ## What Name and Number To Give the Requester
 
-| For this type of account: | Give name and SSN of: |
-|---|---|
-| 1. Individual 2. Two or more individuals (joint account) other than an account maintained by an FFI 3. Two or more U.S. persons (joint account maintained by an FFI) 4. Custodial account of a minor (Uniform Gift to Minors Act) 5. a. The usual revocable savings trust (grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded entity owned by an individual 7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))** | The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor* |
+For this type of account: Give name and SSN of:
 
-other than an account maintained by an FFI<br><br>3. Two or more U.S. persons (joint account maintained by an FFI)<br><br>4. Custodial account of a minor (Uniform Gift to Minors Act)<br><br>5. a. The usual revocable savings trust (grantor is also trustee)<br><br>b. So-called trust account that is not&lt; br&gt; a legal or valid trust under state law<br><br>6. Sole proprietorship or disregarded entity owned by an individual<br><br>7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))**|The individual&lt; br&gt; The actual owner of the account or, &lt; br&gt; if combined funds, the first individual&lt; br&gt; on the account1&lt; br&gt; Each holder of the account<br><br>The minor2<br><br>The grantor-trustee1<br><br>The actual owner1<br><br>The owner3<br><br>The grantor*|
+1. Individual 2. Two or more individuals (joint account) other than an account maintained by an FFI 3. Two or more U.S. persons (joint account maintained by an FFI) 4. Custodial account of a minor (Uniform Gift to Minors Act) 5. a. The usual revocable savings trust (grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded entity owned by an individual 7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))** The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor*
 
-| For this type of account: | Give name and EIN of: |
-|---|---|
-| 8. Disregarded entity not owned by an individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate status on Form 8832 or Form 2553 11. Association, club, religious, charitable, educational, or other tax-exempt organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments 15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))** | The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust |
+other than an account maintained by an FFI 3. Two or more U.S. persons (joint account maintained by an FFI) 4. Custodial account of a minor (Uniform Gift to Minors Act) 5. a. The usual revocable savings trust (grantor is also trustee) b. So-called trust account that is not a legal or valid trust under state law 6. Sole proprietorship or disregarded entity owned by an individual 7. Grantor trust filing under Optional Filing Method 1 (see Regulations section 1.671-4(b)(2)(i)(A))**|The individual The actual owner of the account or, if combined funds, the first individual on the account1 Each holder of the account The minor2 The grantor-trustee1 The actual owner1 The owner3 The grantor*|
 
-individual<br><br>9. A valid trust, estate, or pension trust<br><br>10. Corporation or LLC electing corporate status on Form 8832 or Form 2553<br><br>11. Association, club, religious, charitable, educational, or other tax-exempt organization<br><br>12. Partnership or multi-member LLC<br><br>13. A broker or registered nominee<br><br>14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments<br><br>15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))**|The owner<br><br>Legal entity4&lt; br&gt; The corporation<br><br>The organization<br><br>The partnership&lt; br&gt; The broker or nominee&lt; br&gt; The public entity<br><br>The trust|
+For this type of account: Give name and EIN of:
+
+8. Disregarded entity not owned by an individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate status on Form 8832 or Form 2553 11. Association, club, religious, charitable, educational, or other tax-exempt organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments 15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))** The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust
+
+individual 9. A valid trust, estate, or pension trust 10. Corporation or LLC electing corporate status on Form 8832 or Form 2553 11. Association, club, religious, charitable, educational, or other tax-exempt organization 12. Partnership or multi-member LLC 13. A broker or registered nominee 14. Account with the Department of Agriculture in the name of a public entity (such as a state or local government, school district, or prison) that receives agricultural program payments 15. Grantor trust filing Form 1041 or under the Optional Filing Method 2, requiring Form 1099 (see Regulations section 1.671-4(b)(2)(i)(B))**|The owner Legal entity4 The corporation The organization The partnership The broker or nominee The public entity The trust|
 
 - 1List first and circle the name of the person whose number you furnish. If only one person on a joint account has an SSN, that person’s number must be furnished.
 - 2Circle the minor’s name and furnish the minor’s SSN. 3You must show your individual name on line 1, and enter your business or DBA name, if any, on line 2. You may use either your SSN or EIN (if you have one), but the IRS encourages you to use your SSN.

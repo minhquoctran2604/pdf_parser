@@ -6,7 +6,7 @@ Contact us:
 
 ![](imageFile1.png)
 
-**Visit our web site at: ** www.carsonbank.com
+**Visit our web site at:** www.carsonbank.com
 
 ![](imageFile2.png)
 
@@ -133,19 +133,19 @@ CHECKS
 | Closing Date 07/31/2019 | Statement Date 07/31/2019 |
 | Last Closing Date 06/30/2019 | Last Statement Date 06/28/2019 |
 
-| TRANSACTIONS |  |  |  |  |  |
-|---|---|---|---|---|---|
-| Tran Date Post Date |  | Transaction Amount | Principal Interest | Fees Late Fees | Credit Life Accident & Health |
-| OVB LOAN PAYMENT 07/22/2019 07/22/2019 |  | 26.08 - | 13.17 - 12.91 - | 0.00 0.00 | 0.00 0.00 |
-|  |  |  | Fees |  |  |
-| Tran Date |  | Post Date | Amount Description |  |  |
-|  |  |  | *** No Fees This Period *** |  |  |
-|  |  |  | Interest Charged |  |  |
-|  | Interest Charge On |  | Outstanding Balance: 14.09 |  |  |
-|  |  |  | _____________ |  |  |
-|  |  | Total Interest For This Period: 14.09 |  |  |  |
-|  |  |  | 2019 Totals Year-to-date |  |  |
-|  |  | Total Fees Charged In 2019 $0.54 Total Interest Charged In 2019 $99.90 |  |  |  |
+| TRANSACTIONS |  |  |  |  |
+|---|---|---|---|---|
+| Tran Date Post Date | Transaction Amount | Principal Interest | Fees Late Fees | Credit Life Accident & Health |
+| OVB LOAN PAYMENT 07/22/2019 07/22/2019 | 26.08 - | 13.17 - 12.91 - | 0.00 0.00 | 0.00 0.00 |
+|  |  | Fees |  |  |
+| Tran Date | Post Date | Amount Description |  |  |
+|  |  | *** No Fees This Period *** |  |  |
+|  |  | Interest Charged |  |  |
+| Interest Charge On |  | Outstanding Balance: 14.09 |  |  |
+|  |  | _____________ |  |  |
+|  | Total Interest For This Period: 14.09 |  |  |  |
+|  |  | 2019 Totals Year-to-date |  |  |
+|  | Total Fees Charged In 2019 $0.54 Total Interest Charged In 2019 $99.90 |  |  |  |
 
 | READY RESERVE |  |  | Account Number: 3216 |
 |---|---|---|---|
@@ -172,7 +172,7 @@ CHECKS
 
 <!-- PAGE 6 -->
 
-## Page 6 of 6 Account Reconciliation Form
+Page 6 of 6 Account Reconciliation Form
 
 - A. The ending balance shown on statement $ ____________________
 - B. List deposits not shown on $ ____________________ statement $ ____________________

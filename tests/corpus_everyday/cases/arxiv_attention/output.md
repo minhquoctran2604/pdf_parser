@@ -80,9 +80,9 @@ The Transformer follows this overall architecture using stacked self-attention a
 
 ### 3.1 Encoder and Decoder Stacks
 
-**Encoder: ** The encoder is composed of a stack of *N* = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(*x* + Sublayer(*x*)), where Sublayer(*x*) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension *d*model = 512.
+**Encoder:** The encoder is composed of a stack of *N* = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position- wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(*x* + Sublayer(*x*)), where Sublayer(*x*) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension *d*model = 512.
 
-**Decoder: ** The decoder is also composed of a stack of *N* = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position *i* can depend only on the known outputs at positions less than *i*.
+**Decoder:** The decoder is also composed of a stack of *N* = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position *i* can depend only on the known outputs at positions less than *i*.
 
 ### 3.2 Attention
 
@@ -166,8 +166,6 @@ Similarly to other sequence transduction models, we use learned embeddings to co
 
 Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.
 
-Layer Type Complexity per Layer Sequential Maximum Path Length Operations Self-Attention O(n2 · d) O(1) O(1)
-
 | Layer Type | Complexity per Layer | Sequential Operations | Maximum Path Length |
 |---|---|---|---|
 | Self-Attention Recurrent Convolutional Self-Attention (restricted) | O(n2 · d) O(n · d2) O(k · n · d2) O(r · n · d) | O(1) O(n) O(1) O(1) | O(1) O(n) O(log (n)) k O(n/r) |
@@ -178,7 +176,7 @@ Since our model contains no recurrence and no convolution, in order for the mode
 
 In this work, we use sine and cosine functions of different frequencies:
 
-## PE(pos,2i) = sin(pos/100002i/d
+PE(pos,2i) = sin(pos/100002i/d
 
 model
 
@@ -186,7 +184,7 @@ model
 
 model
 
-## )
+)
 
 where *pos* is the position and *i* is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2*π* to 10000 *·* 2*π*. We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset *k*, *PE**pos*+*k* can be represented as a linear function of *PE**pos*.
 
@@ -202,7 +200,7 @@ The third is the path length between long-range dependencies in the network. Lea
 
 As noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires *O*(*n*) sequential operations. In terms of computational complexity, self-attention layers are faster than recurrent layers when the sequence length *n* is smaller than the representation dimensionality *d*, which is most often the case with sentence representations used by state-of-the-art models in machine translations, such as word-piece [38] and byte-pair [31] representations. To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size *r* in the input sequence centered around the respective output position. This would increase the maximum path length to *O*(*n/r*). We plan to investigate this approach further in future work.
 
-A single convolutional layer with kernel width k &lt; n does not connect all pairs of input and output positions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels, or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths between any two positions in the network. Convolutional layers are generally more expensive than recurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity considerably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model.
+A single convolutional layer with kernel width k < n does not connect all pairs of input and output positions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels, or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths between any two positions in the network. Convolutional layers are generally more expensive than recurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity considerably, to O(k · n · d + n · d2). Even with k = n, however, the complexity of a separable convolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer, the approach we take in our model.
 
 As side benefit, self-attention could yield more interpretable models. We inspect attention distributions from our models and present and discuss examples in the appendix. Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences.
 
@@ -366,14 +364,14 @@ The code we used to train and evaluate our models is available at https://github
 - [34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory networks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors, Advances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates, Inc., 2015.
 - [35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural networks. In Advances in Neural Information Processing Systems, pages 3104–3112, 2014.
 - [36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna. Rethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.
-- [37] Vinyals &amp; Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In Advances in Neural Information Processing Systems, 2015.
+- [37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In Advances in Neural Information Processing Systems, 2015.
 - [38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang Macherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google’s neural machine translation system: Bridging the gap between human and machine translation. arXiv preprint arXiv:1609.08144, 2016.
 - [39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with fast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.
 - [40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate shift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume 1: Long Papers), pages 434–443. ACL, August 2013.
 
 <!-- PAGE 13 -->
 
-## AttentionInput-InputVisualizationsLayer5
+AttentionInput-InputVisualizationsLayer5
 
 governments
 
@@ -435,23 +433,23 @@ registration
 
 process
 
-&lt; EOS&gt;
+<EOS>
 
 making
 
 difficult
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
 voting
 
@@ -471,7 +469,7 @@ or
 
 .
 
-&lt; EOS&gt;
+<EOS>
 
 or
 
@@ -481,25 +479,25 @@ difficult
 
 more
 
-&lt; pad&gt;
+<pad>
 
 process
 
 since
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
-&lt; pad&gt;
+<pad>
 
 laws
 
 voting
 
-&lt; pad&gt;
+<pad>
 
 2009
 
@@ -511,13 +509,13 @@ Figure 3: An example of the attention mechanism following long-distance dependen
 
 <!-- PAGE 14 -->
 
-## Input-Input Layer5
+Input-Input Layer5
 
 application
 
 missing
 
-&lt; EOS&gt;
+<EOS>
 
 opinion
 
@@ -525,7 +523,7 @@ perfect
 
 should
 
-&lt; pad&gt;
+<pad>
 
 never
 
@@ -569,7 +567,7 @@ is
 
 .
 
-&lt; EOS&gt;
+<EOS>
 
 ,
 
@@ -609,7 +607,7 @@ Law
 
 never
 
-&lt; pad&gt;
+<pad>
 
 missing
 
@@ -621,13 +619,13 @@ opinion
 
 application
 
-## Input-Input Layer5
+Input-Input Layer5
 
 application
 
 missing
 
-&lt; EOS&gt;
+<EOS>
 
 opinion
 
@@ -635,7 +633,7 @@ perfect
 
 should
 
-&lt; pad&gt;
+<pad>
 
 never
 
@@ -679,7 +677,7 @@ is
 
 .
 
-&lt; EOS&gt;
+<EOS>
 
 ,
 
@@ -719,7 +717,7 @@ never
 
 Law
 
-&lt; pad&gt;
+<pad>
 
 missing
 
@@ -735,13 +733,13 @@ Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anap
 
 <!-- PAGE 15 -->
 
-## Input-Input Layer5
+Input-Input Layer5
 
 application
 
 missing
 
-&lt; EOS&gt;
+<EOS>
 
 opinion
 
@@ -749,7 +747,7 @@ perfect
 
 should
 
-&lt; pad&gt;
+<pad>
 
 never
 
@@ -793,7 +791,7 @@ is
 
 .
 
-&lt; EOS&gt;
+<EOS>
 
 ,
 
@@ -833,7 +831,7 @@ never
 
 Law
 
-&lt; pad&gt;
+<pad>
 
 missing
 
@@ -845,13 +843,13 @@ opinion
 
 application
 
-## Input-Input Layer5
+Input-Input Layer5
 
 application
 
 missing
 
-&lt; EOS&gt;
+<EOS>
 
 opinion
 
@@ -859,7 +857,7 @@ perfect
 
 should
 
-&lt; pad&gt;
+<pad>
 
 never
 
@@ -903,7 +901,7 @@ is
 
 .
 
-&lt; EOS&gt;
+<EOS>
 
 ,
 
@@ -943,7 +941,7 @@ Law
 
 never
 
-&lt; pad&gt;
+<pad>
 
 missing
 

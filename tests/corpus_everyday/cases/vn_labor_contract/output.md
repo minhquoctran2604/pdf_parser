@@ -109,9 +109,9 @@ Nếu sau khi kết thúc khóa đào tạo mà nhân viên không tiếp tục 
 - Hợp đồng này được lập thành 2 bản có giá trị pháp lý như nhau, mỗi bên giữ 1 bản và có hiệu lực kể từ ngày ký.
 - Khi ký kết các phụ lục hợp đồng lao động thì nội dung của phụ lục cũng có giá trị như các nội dung cuả bản hợp đồng này.
 
-## Bên A Người sử dụng lao động
+Bên A Người sử dụng lao động
 
-## Bên B Người lao động
+Bên B Người lao động
 
 ![](imageFile1.png)
 

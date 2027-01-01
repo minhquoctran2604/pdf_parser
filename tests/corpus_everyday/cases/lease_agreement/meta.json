@@ -1,21 +1,14 @@
 {
   "case": "lease_agreement",
-  "file": "lease_agreement.pdf",
-  "seconds": 2.21,
-  "page_count": 6,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 15734,
-  "lines": 96,
+  "page_count": 6,
+  "chars": 15733,
   "image_count": 0,
-  "image_refs": 0,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 0,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
     "ge64": 0
   },
-  "image_sizes": [],
-  "error": null
+  "seconds": 2.34
 }

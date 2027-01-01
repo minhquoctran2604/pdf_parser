@@ -6,17 +6,17 @@ Hri - 00 - 2 - 2 - V - 2 - D rBC0151010_370909_001-1 - 1
 
 # VISA Platinum Avion
 
-Dr. HeatHer SmitH xxx4 0900 1636 3469 STATEMENT FROM JUNE 11 TO JULY 10, 2009
+Dr. HEATHER SMITH xxx4 0900 1636 3469 STATEMENT FROM JUNE 11 TO JULY 10, 2009
 
 1 OF 1
 
-Date aCtiVitY DeSCriPtiON amOUNt ($)
+Date ACTIVITY DESCRIPTION AMOUNT ($)
 
 PREVIOUS STATEMENT BALANCE $0.00
 
 DR HEATHER SMITH – XXX4 0900 1636 3469
 
-10-Jul aBC Purchase $450.00 10-Jul C3.99 Cheque aCL Se 9 toronto Ont $1,000.00 10-Jul C3.99 Cheque aCe aU 9 toronto Ont $2,000.00 10-Jul C5.9 Cheque Dm mr 10 toronto Ont $4,000.00 10-Jul Cash advance $6,000.00 10-Jul Cash advance interest 3.99% $0.33 10-Jul Cash advance interest 5.90% $0.65 10-Jul Cash advance interest 1.99% $0.33
+10-Jul ABC Purchase $450.00 10-Jul C3.99 Cheque ACL Se 9 toronto Ont $1,000.00 10-Jul C3.99 Cheque ACE AU 9 toronto Ont $2,000.00 10-Jul C5.9 Cheque Dm mr 10 toronto Ont $4,000.00 10-Jul Cash advance $6,000.00 10-Jul Cash advance interest 3.99% $0.33 10-Jul Cash advance interest 5.90% $0.65 10-Jul Cash advance interest 1.99% $0.33
 
 NEW BALANCE $13,451.31
 
@@ -48,7 +48,7 @@ New Points balance 450
 
 CONTACT US
 
-Customer Service / lost &amp; stolen 1-888-769-2597 Collect outside North america (416) 974-7780
+Customer Service / lost & stolen 1-888-769-2597 Collect outside North america (416) 974-7780
 
 | Web Site | www.rbcrewards.com |
 |---|---|
@@ -74,7 +74,7 @@ Fees $0.00
 
 NEW BALANCE $13,451.31
 
-001 0018 4514090016363469 000000000000 0001100 0001345131 rBC rOYaL BaNK CreDit CarD PaYmeNt CeNtre P.O. BOx 4016, StatiON “a” tOrONtO, ONtariO m5W 2e6
+001 0018 4514090016363469 000000000000 0001100 0001345131 RBC Royal Bank Credit Card Payment Centre P.O. BOX 4016, STATION “a” Toronto, ONTARIO m5W 2e6
 
 NEW BALANCE
 
@@ -90,14 +90,14 @@ JUL 27, 2009
 
 VISA Platinum Avion XXX4 0900 1636 3469 rBC0151010_370909_001-1 - 1
 
-Dr. HeatHer SmitH 2020 maiN Street VaNCOUVer BC V5t 3C2
+Dr. HEATHER SMITH 2020 MAIN Street VANCOUVER BC V5t 3C2
 
 Payment options
 
 - telephone banking 1-800-769-2511
 - Online banking www.rbcroyalbank.com
-- rBC royal Bank atm
-- rBC royal Bank Branch
+- RBC royal Bank atm
+- RBC royal Bank Branch
 - By mail Detach and return with payment
 - Please do not send cash through the mail
 - Please do not staple or damage this form

@@ -4,7 +4,7 @@
 
 # Invoice
 
-**From: ** DEMO - Sliced Invoices Suite 5A-1204 123 Somewhere Street Your City AZ 12345 admin@slicedinvoices.com
+**From:** DEMO - Sliced Invoices Suite 5A-1204 123 Somewhere Street Your City AZ 12345 admin@slicedinvoices.com
 
 | Invoice Number | INV-3337 |
 |---|---|
@@ -13,7 +13,7 @@
 | Due Date | January 31, 2016 |
 | Total Due | $93.50 |
 
-**To: ** Test Business 123 Somewhere St Melbourne, VIC 3000 test@test.com
+**To:** Test Business 123 Somewhere St Melbourne, VIC 3000 test@test.com
 
 Paid
 

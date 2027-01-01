@@ -1,42 +1,14 @@
 {
   "case": "lab_report_cbc",
-  "file": "lab_report_cbc.pdf",
-  "seconds": 1.56,
-  "page_count": 1,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 1634,
-  "lines": 87,
+  "page_count": 1,
+  "chars": 1630,
   "image_count": 4,
-  "image_refs": 4,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 4,
   "image_buckets": {
     "lt32": 0,
     "32_63": 2,
     "ge64": 2
   },
-  "image_sizes": [
-    [
-      "imageFile1.png",
-      59,
-      59
-    ],
-    [
-      "imageFile2.png",
-      76,
-      72
-    ],
-    [
-      "imageFile3.png",
-      80,
-      60
-    ],
-    [
-      "imageFile4.png",
-      103,
-      103
-    ]
-  ],
-  "error": null
+  "seconds": 1.49
 }

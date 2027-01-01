@@ -1,27 +1,14 @@
 {
   "case": "invoice_en",
-  "file": "invoice_en.pdf",
-  "seconds": 1.47,
-  "page_count": 1,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 850,
-  "lines": 31,
+  "page_count": 1,
+  "chars": 848,
   "image_count": 1,
-  "image_refs": 1,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 1,
   "image_buckets": {
     "lt32": 0,
     "32_63": 1,
     "ge64": 0
   },
-  "image_sizes": [
-    [
-      "imageFile1.png",
-      300,
-      45
-    ]
-  ],
-  "error": null
+  "seconds": 1.33
 }

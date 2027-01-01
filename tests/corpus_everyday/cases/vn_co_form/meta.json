@@ -1,21 +1,14 @@
 {
   "case": "vn_co_form",
-  "file": "vn_co_form.pdf",
-  "seconds": 1.55,
-  "page_count": 2,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 3490,
-  "lines": 48,
+  "page_count": 2,
+  "chars": 3401,
   "image_count": 0,
-  "image_refs": 0,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 0,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
     "ge64": 0
   },
-  "image_sizes": [],
-  "error": null
+  "seconds": 1.72
 }

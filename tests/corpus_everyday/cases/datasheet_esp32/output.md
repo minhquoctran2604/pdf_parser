@@ -86,8 +86,6 @@ ESP32-D0WD-V3 ESP32-U4WDH ESP32-S0WD – Not Recommended for New Designs (NRND) 
 
 ## List of Tables
 
-## List of Tables
-
 | 1-1 ESP32 Series Comparison | 11 |
 |---|---|
 | 2-1 Pin Overview | 14 |
@@ -216,8 +214,6 @@ SubmitDocumentationFeedback
 
 Notes for Table 2-1 Pin Overview:
 
-GPIO… General-purpose input/output with signals routed via the GPIO matrix. For more details on the GPIO matrix, see ESP32 Technical Reference Manual &gt; Chapter IO MUX and GPIO Matrix。
-
 <!-- PAGE 8 -->
 
 ### 2.3 IO Pins
@@ -311,7 +307,7 @@ The internal LDO can be configured as having 1.8 V, or the same voltage as VDD3P
 
 Once the power is supplied to the chip, its power rails need a short time to stabilize. After that, CHIP_PU – the pin used for power-up and reset – is pulled high to activate the chip. For information on CHIP_PU as well as power-up and reset timing, see Figure 2-4 and Table 2-4.
 
-## tSTBL tRST
+tSTBL tRST
 
 VDD3P3_RTC Min
 
@@ -406,14 +402,12 @@ Table 2-6 – cont’d from previous page
 | GND | VSS |
 | VDD_SDIO | VDD |
 
-VDD_SDIO must be powered by VDD3P3_RTC via a 6 Ω resistor. See Figure 2-3 ESP32 Power Scheme.<br>2. If GPIO16 is used to connect to PSRAM’s CE# signal, please add a pull-up resistor at the GPIO16 pin. See
-ESP32-WROVER-E Datasheet &gt; Figure Schematics of ESP32-WROVER-E.<br><br>3. SD_CLK and GPIO17 pins are available to connect to the SCLK signal of external PSRAM.<br><br>• If SD_CLK pin is selected, one GPIO (i.e., GPIO17) will be saved. The saved GPIO can be used for other
-purposes. This connection has passed internal tests, but relevant certification has not been completed.<br>• Or GPIO17 pin is used to connect to the SCLK signal. This connection has passed relevant certification,
-see certificates for ESP32-WROVER-E.<br><br>Please select the proper pin for your specific applications.|
+VDD_SDIO must be powered by VDD3P3_RTC via a 6 Ω resistor. See Figure 2-3 ESP32 Power Scheme. 2. If GPIO16 is used to connect to PSRAM’s CE# signal, please add a pull-up resistor at the GPIO16 pin. See
+ESP32-WROVER-E Datasheet > Figure Schematics of ESP32-WROVER-E. 3. SD_CLK and GPIO17 pins are available to connect to the SCLK signal of external PSRAM. • If SD_CLK pin is selected, one GPIO (i.e., GPIO17) will be saved. The saved GPIO can be used for other
+purposes. This connection has passed internal tests, but relevant certification has not been completed. • Or GPIO17 pin is used to connect to the SCLK signal. This connection has passed relevant certification,
+see certificates for ESP32-WROVER-E. Please select the proper pin for your specific applications.|
 
 <!-- PAGE 13 -->
-
-## 3 Boot Configurations
 
 ## 3 Boot Configurations
 
@@ -439,7 +433,7 @@ The chip allows for configuring the following boot parameters through strapping 
 
 – eFuse bit: EFUSE_DISABLE_JTAG
 
-The default values of all the above eFuse bits are 0, which means that they are not burnt. Given that eFuse is one-time programmable, once an eFuse bit is programmed to 1, it can never be reverted to 0. For how to program eFuse bits, please refer to ESP32 Technical Reference Manual &gt; Chapter eFuse Controller.
+The default values of all the above eFuse bits are 0, which means that they are not burnt. Given that eFuse is one-time programmable, once an eFuse bit is programmed to 1, it can never be reverted to 0. For how to program eFuse bits, please refer to ESP32 Technical Reference Manual > Chapter eFuse Controller.
 
 The default values of the strapping pins, namely the logic levels, are determined by pins’internal weak pull-up/pull-down resistors at reset if the pins are not connected to any circuit, or connected to an external high-impedance circuit.
 

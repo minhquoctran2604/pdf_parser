@@ -1,27 +1,14 @@
 {
   "case": "tax_form_w4",
-  "file": "tax_form_w4.pdf",
-  "seconds": 10.34,
-  "page_count": 8,
   "engine": "opendataloader",
-  "processed_by": "opendataloader",
-  "caption_images": false,
-  "chars": 40768,
-  "lines": 515,
+  "page_count": 8,
+  "chars": 39327,
   "image_count": 1,
-  "image_refs": 1,
-  "image_small_lt32": 0,
+  "image_refs_in_markdown": 1,
   "image_buckets": {
     "lt32": 0,
     "32_63": 0,
     "ge64": 1
   },
-  "image_sizes": [
-    [
-      "imageFile1.png",
-      424,
-      421
-    ]
-  ],
-  "error": null
+  "seconds": 10.51
 }

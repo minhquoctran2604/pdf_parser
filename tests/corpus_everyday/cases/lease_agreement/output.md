@@ -2,7 +2,7 @@
 
 LEASE AGREEMENT
 
-BY THIS LEASE AGREEMENT, made and entered into on ______________, _______ between _______(home owner)______________, whose address is ____________________________________, (herein referred to as “Lessor”) and _______(service provider)______________, whose address is ____________________________________, (herein referred to as “Lessee”). Lessor leases and lets to Lessee the premises situated at ________________________________________ in the City of ____________________ and County of _______________, State of Minnesota, (herein referred to as the “premises”) and more particularly described as follows:
+BY THIS LEASE AGREEMENT, made and entered into on ______________,_______ between _______(home owner)______________, whose address is ____________________________________, (herein referred to as “Lessor”) and _______(service provider)______________, whose address is ____________________________________, (herein referred to as “Lessee”). Lessor leases and lets to Lessee the premises situated at ________________________________________ in the City of ____________________ and County of _______________, State of Minnesota, (herein referred to as the “premises”) and more particularly described as follows:
 
 Together with all appurtenances, for a term of one (1) year to commence on _______________, 2000, and to end on _______________, 2001, at ________ o’clock.m, on the following terms and conditions.
 
