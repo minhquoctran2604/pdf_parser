@@ -11,3 +11,5 @@ web_ui_uploads/
 !tests/corpus_everyday/README.md
 !tests/corpus_everyday/cases/*/README.md
 !tests/corpus_everyday/cases/*/output.md
+!tests/xiaomi_ocr_trial/README.md
+!tests/xiaomi_ocr_trial/outputs/*.md

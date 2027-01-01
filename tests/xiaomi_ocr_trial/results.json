@@ -1,0 +1,59 @@
+{
+  "model": "xiaomi-research/Xiaomi-OCR-0",
+  "gguf_repo": "prithivMLmods/Xiaomi-OCR-0-GGUF",
+  "weights": {
+    "main": "Xiaomi-OCR-0.Q8_0.gguf",
+    "mmproj": "Xiaomi-OCR-0.mmproj-q8_0.gguf"
+  },
+  "runtime": "llama.cpp b13880 (ubuntu-x64 CPU)",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i5-14400 (10 cores / 16 threads, AVX2, AVX_VNNI)",
+    "ram_total_gib": 15,
+    "gpu": null
+  },
+  "dpi": 150,
+  "server_flags": ["-c", "8192", "-t", "10", "--jinja", "--reasoning", "off"],
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "server_boot_seconds": 1.53,
+  "server_boot_rss_mb": 1232.3,
+  "peak_rss_mb": 2066.5,
+  "pages": [
+    {
+      "name": "lab_report_cbc_p1",
+      "image_size": "1241x1755",
+      "seconds": 64.62,
+      "prompt_tokens": 2124,
+      "completion_tokens": 774,
+      "rss_mb": 1555.0,
+      "output_chars": 1678
+    },
+    {
+      "name": "cc_stmt_rbc_p1",
+      "image_size": "1275x1650",
+      "seconds": 90.30,
+      "prompt_tokens": 2152,
+      "completion_tokens": 1256,
+      "rss_mb": 1740.6,
+      "output_chars": 2937
+    },
+    {
+      "name": "vn_co_form_p1",
+      "image_size": "1754x1241",
+      "seconds": 77.79,
+      "prompt_tokens": 2124,
+      "completion_tokens": 1045,
+      "rss_mb": 1916.7,
+      "output_chars": 1936
+    },
+    {
+      "name": "vn_co_form_p2",
+      "image_size": "1754x1241",
+      "seconds": 56.39,
+      "prompt_tokens": 2124,
+      "completion_tokens": 661,
+      "rss_mb": 2066.5,
+      "output_chars": 1254
+    }
+  ]
+}
