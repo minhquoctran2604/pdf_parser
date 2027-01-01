@@ -1,0 +1,28 @@
+{
+  "note": "Proxy on recorded 46c2990 outputs after follow-up header-label tightening; apply only new FIX-2 helpers, not engine re-run.",
+  "finance_changes": {
+    "n1_tcb_annual_report": {
+      "before": [
+        14938,
+        99.75,
+        94.1,
+        62,
+        37,
+        0
+      ],
+      "after": [
+        14939,
+        99.75,
+        94.12,
+        62,
+        36,
+        0
+      ]
+    }
+  },
+  "vn_changes": {},
+  "acb_diff_lines": 0,
+  "acb_wide_tables_identical": true,
+  "acb_widest_columns": 15,
+  "acb_wide_table_count": 3
+}

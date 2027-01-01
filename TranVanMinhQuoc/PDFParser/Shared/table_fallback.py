@@ -263,7 +263,10 @@ def _extract_pdf_tables(page) -> List[Dict[str, Any]]:
         if len(rows) < 2:
             continue
         ncols = max((len(r) for r in rows), default=0)
-        if ncols < 2 or ncols > 10:
+        # Allow wide tables (datasheets) up to 16 columns. Wider/misdetected
+        # tables are still skipped; existing correct wide markdown tables are
+        # protected below by the "already present" width check.
+        if ncols < 2 or ncols > 16:
             continue
         if _is_toc_rows(rows):
             continue
@@ -565,19 +568,39 @@ def _do_page_tables(
             iou = bbox_in_pdf(node, bbox)
             if iou > best_iou:
                 best_iou, odl_match = iou, (idx, node)
+        if odl_match is None:
+            # Bounding boxes can differ when the engine merges/splits a table.
+            # Fall back to row-token overlap so the table can still match.
+            best_overlap = 0.0
+            for idx, node in enumerate(odl_nodes):
+                if idx in odl_used:
+                    continue
+                odl_rows = _odl_table_to_rows(node)
+                if not odl_rows:
+                    continue
+                overlap = _block_overlap_score(rows, odl_rows)
+                if overlap > best_overlap:
+                    best_overlap, odl_match = overlap, (idx, node)
+            if best_overlap < 0.5:
+                odl_match = None
         use_odl = None
         if odl_match is not None:
             idx, node = odl_match
             odl_rows = _odl_table_to_rows(node)
             odl_cols = int(node.get("number of columns") or 0) or max((len(r) for r in odl_rows), default=0)
             odl_nrows = int(node.get("number of rows") or len(odl_rows))
-            # Replace if PDF preserves columns, has more columns/rows, or the
-            # engine's table lost rows / looks malformed.
-            if (len(rows) >= 2 and (pdf_table["ncols"] >= odl_cols
-                                    or len(rows) >= max(1, odl_nrows - 2))):
+            # Replace only when the PDF table recovers columns/rows that the
+            # engine lost. If the engine table already has as many columns
+            # (for example the wide ACB rate tables), keep it untouched.
+            needs_pdf = (
+                pdf_table["ncols"] > odl_cols
+                or len(rows) > max(1, odl_nrows + 1)
+            )
+            if needs_pdf:
                 use_odl = (idx, node, odl_rows)
             else:
-                use_odl = (idx, node, odl_rows)
+                odl_used.add(idx)
+                continue
         if use_odl is not None:
             idx, node, odl_rows = use_odl
             odl_used.add(idx)
@@ -594,6 +617,22 @@ def _do_page_tables(
                     repaired += 1
                     continue
         # Missing ODL node (engine dropped the table) or unmatched node.
+        # If a markdown table with these rows already exists and already has
+        # as many columns as the PDF table, do not replace or duplicate it.
+        existing = _find_block_for_rows(blocks, rows)
+        if existing is not None and id(existing) not in used_blocks:
+            existing_cols = max((len(r) for r in existing["rows"]), default=0)
+            if pdf_table["ncols"] <= existing_cols:
+                used_blocks.add(id(existing))
+                continue
+            md = _markdown_table(rows)
+            if md:
+                md = with_lost_images(md, existing["raw"])
+                used_blocks.add(id(existing))
+                edits.append({"start": existing["start"], "end": existing["end"],
+                              "replacement": "\n" + md, "y": bbox[1]})
+                repaired += 1
+                continue
         span = _find_text_run(page_text, rows)
         if span is not None:
             start, end = span

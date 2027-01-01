@@ -3,6 +3,7 @@ import html
 import re
 import statistics
 import unicodedata
+from collections import Counter
 
 from PIL import Image as PILImage
 
@@ -525,10 +526,14 @@ def _clean_inline_formatting(markdown: str) -> str:
       inline code (``&amp;``, ``&lt;``, ``&gt;``, ``&nbsp;``).
     * Turn leaked ``<br>`` / ``&lt; br&gt;`` tags into spaces.
     * Repair malformed bold delimiters: ``****Text****`` -> ``**Text**``,
-      ``**Text****`` -> ``**Text**`` and ``**Label: **`` -> ``**Label:**``.
+      ``**Text****`` -> ``**Text**``, ``**Label: **`` -> ``**Label:**``, and
+      drop leftover empty ``****`` runs (nested/empty bold artifacts).
     * Map Wingdings checkbox glyphs to ``☐`` only in checkbox positions: a
-      standalone ``£`` not followed by a digit, ``(Ö)``, a standalone ``Ö``
-      cell, or a leading ``¡ `` in a cell/line.
+      standalone ``£`` not followed by a digit, a standalone ``Ö`` cell, or a
+      leading ``¡ `` in a cell/line. A parenthesized glyph ``(Ö)``/``(☐)``
+      inside an instructional sentence (prose on both sides plus an
+      instruction verb such as mark/tick/check/select/đánh/chọn) is a check
+      mark and becomes ``✓``; standalone/table checkboxes stay ``☐``.
     """
     out = []
     in_fence = False
@@ -548,15 +553,74 @@ def _clean_inline_formatting(markdown: str) -> str:
             seg = html.unescape(seg)
             seg = seg.replace("\u00a0", " ")
             seg = re.sub(r"<\s*br\s*/?\s*>", " ", seg, flags=re.IGNORECASE)
-            seg = re.sub(r"\*{4,}([^*\n]+?)\*{4,}", r"**\1**", seg)
-            seg = re.sub(r"(\*\*[^*\n]+?)\*{4,}", r"\1**", seg)
+            seg = _clean_nested_bold(seg)
             seg = re.sub(r"(\*\*(?!\s)[^*\n]+?[^\s*])\s+(\*\*)", r"\1\2", seg)
-            seg = seg.replace("(Ö)", "(☐)")
+            seg = _map_parenthesized_checkboxes(seg)
             seg = re.sub(r"(?<![A-Za-z0-9])£(?=\s*[^\d\s|]|\s*\||\s*$)", "☐", seg)
             seg = re.sub(r"(^|\|\s*)¡(?=\s+\S)", r"\1☐", seg)
             seg = re.sub(r"(^|\|\s*)Ö(?=\s*(?:\||$))", r"\1☐", seg)
             segments[i] = seg
         out.append("`".join(segments))
+    return "\n".join(out)
+
+
+def _clean_nested_bold(seg: str) -> str:
+    """Normalize nested/empty bold ``****`` artifacts to a single bold run."""
+    seg = re.sub(r"\*{4,}([^*\n]+?)\*{4,}", r"**\1**", seg)
+    seg = re.sub(r"(\*\*[^*\n]+?)\*{4,}", r"\1**", seg)
+    seg = re.sub(r"\*{4,}(\*\*[^*\n]+?\*\*)", r"\1", seg)
+    seg = re.sub(r"\*{4,}", "", seg)
+    return seg
+
+
+_INSTRUCTION_VERB_RE = re.compile(
+    r"(?:\b(?:mark|tick|check|select|choose|indicate)\b|(?:đánh|chọn|khoanh|ghi))",
+    re.IGNORECASE,
+)
+
+
+def _map_parenthesized_checkboxes(seg: str) -> str:
+    """Map parenthesized Wingdings box glyphs by context.
+
+    A glyph in parentheses that sits inside prose (text on both sides) and a
+    nearby instruction verb is a check mark (``✓``). Everything else keeps the
+    empty checkbox ``☐`` so real checkboxes and form cells do not change.
+    """
+    def repl(m: re.Match) -> str:
+        start, end = m.span()
+        before = seg[max(0, start - 80):start]
+        after = seg[end:end + 80]
+        ctx = seg[max(0, start - 70):min(len(seg), end + 70)]
+        has_left = bool(re.search(r"[A-Za-zÀ-ỹ]{2,}", before[-35:]))
+        has_right = bool(re.search(r"[A-Za-zÀ-ỹ]{2,}", after[:35]))
+        if has_left and has_right and _INSTRUCTION_VERB_RE.search(ctx):
+            return "(✓)"
+        return "(☐)"
+
+    return re.sub(r"\((?:Ö|☐)\)", repl, seg)
+
+
+def _clean_orphan_pipes(markdown: str) -> str:
+    """Remove a single orphan trailing pipe outside real markdown tables.
+
+    A line that does not start with ``|`` and has exactly one ``|`` at its end
+    is broken table/layout residue (for example a stray checkbox line). Real
+    table rows start with ``|``; inline ``A | B`` text has two pipes, so both
+    stay unchanged.
+    """
+    out = []
+    in_fence = False
+    for line in (markdown or "").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence or line.lstrip().startswith("|"):
+            out.append(line)
+            continue
+        if line.count("|") == 1 and line.rstrip().endswith("|"):
+            line = re.sub(r"[ \t]*\|[ \t]*$", "", line)
+        out.append(line)
     return "\n".join(out)
 
 
@@ -2886,6 +2950,675 @@ def _repair_headings_with_pdf(markdown: str, pdf_path) -> str:
     return "".join(out)
 
 
+def _word_keys(text: str):
+    """Normalized case-folded word keys (NFC, letters/digits only)."""
+    s = unicodedata.normalize("NFC", text or "").casefold()
+    return re.findall(r"[^\W_]+", s)
+
+
+def _split_pipe_cells(line: str):
+    body = line.strip()
+    if body.startswith("|"):
+        body = body[1:]
+    if body.endswith("|"):
+        body = body[:-1]
+    return [c.strip() for c in re.split(r"(?<!\\)\|", body)]
+
+
+def _join_cut_fragments(left: str, right: str, pdf_keys):
+    """Join two adjacent table cells when they split one PDF word.
+
+    Returns (joined_text, was_cut). A split is accepted only when the merged
+    token exists in the PDF page word set and at least one fragment is not a
+    word by itself (including a one-to-three character overlap that ODL cell
+    boxes sometimes duplicate).
+    """
+    if not left.strip() or not right.strip():
+        return left + (" " if left and right else "") + right, False
+    ltok = left.rstrip().split()[-1]
+    rtok = right.lstrip().split()[0]
+    lkeys = _word_keys(ltok)
+    rkeys = _word_keys(rtok)
+    if not lkeys or not rkeys:
+        return left + " " + right, False
+    lkey, rkey = lkeys[-1], rkeys[0]
+    # Word cuts are alphabetic words only. Numeric/currency boundaries such as
+    # "131 | $1,845.80" can concatenate into another number by chance and must
+    # never trigger table demotion.
+    if not (lkey.isalpha() and rkey.isalpha()):
+        return left + " " + right, False
+    if len(lkey) + len(rkey) < 3:
+        return left + " " + right, False
+    strong = lkey not in pdf_keys or rkey not in pdf_keys
+    if not strong:
+        return left + " " + right, False
+    merged = lkey + rkey
+    if merged.isalpha() and merged in pdf_keys:
+        return left + right, True
+    for k in range(1, min(3, len(lkey), len(rkey)) + 1):
+        if lkey[-k:] == rkey[:k] and (lkey + rkey[k:]) in pdf_keys:
+            return left + right[k:], True
+    return left + " " + right, False
+
+
+def _demote_word_cut_tables(markdown: str, pdf_path) -> str:
+    """Demote pipe tables that cut words across cell boundaries to text.
+
+    Uses the PDF page word set as the signal: a row boundary is cut when the
+    last token of a cell and the first token of the next cell merge into a PDF
+    word while at least one fragment is not a word. Such tables are demoted to
+    plain text with the fragments rejoined, so no content is lost. Tables with
+    normal cell boundaries are left unchanged.
+    """
+    if not markdown or not pdf_path:
+        return markdown
+    try:
+        import pymupdf
+        with pymupdf.open(str(pdf_path)) as doc:
+            page_keys = {}
+
+            def keys_for(page_no: int):
+                if page_no not in page_keys:
+                    idx = max(0, min(page_no - 1, len(doc) - 1))
+                    page_keys[page_no] = set(
+                        _word_keys(doc[idx].get_text("text") or "")
+                    )
+                return page_keys[page_no]
+
+            parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+            out = []
+            page = 1
+            for part in parts:
+                m = _PAGE_MARKER_FULL_RE.match(part.strip()) if part else None
+                if m:
+                    out.append(part)
+                    page = int(m.group(1))
+                    continue
+                if not part.strip():
+                    out.append(part)
+                    continue
+                keys = keys_for(page)
+                lines = part.splitlines()
+                new_lines = []
+                changed = False
+                i = 0
+                in_fence = False
+                while i < len(lines):
+                    line = lines[i]
+                    if line.strip().startswith("```"):
+                        in_fence = not in_fence
+                        new_lines.append(line)
+                        i += 1
+                        continue
+                    if in_fence or not line.strip().startswith("|"):
+                        new_lines.append(line)
+                        i += 1
+                        continue
+                    block = []
+                    while i < len(lines) and lines[i].strip().startswith("|"):
+                        block.append(lines[i])
+                        i += 1
+                    rows = [_split_pipe_cells(ln) for ln in block
+                            if not _md_table_separator(ln)]
+                    cut_count = 0
+                    joined_rows = []
+                    for cells in rows:
+                        nonempty = [c for c in cells if c]
+                        if not nonempty:
+                            continue
+                        acc = nonempty[0]
+                        row_cut = False
+                        for cell in nonempty[1:]:
+                            acc, cut = _join_cut_fragments(acc, cell, keys)
+                            row_cut = row_cut or cut
+                        if row_cut:
+                            cut_count += 1
+                        joined_rows.append(acc)
+                    if cut_count and joined_rows:
+                        new_lines.extend(joined_rows)
+                        changed = True
+                    else:
+                        new_lines.extend(block)
+                if not changed:
+                    out.append(part)
+                    continue
+                joined = "\n".join(new_lines)
+                if part.endswith("\n") and not joined.endswith("\n"):
+                    joined += "\n"
+                out.append(joined)
+            result = "".join(out)
+            if markdown.endswith("\n") and not result.endswith("\n"):
+                result += "\n"
+            return result
+    except Exception:
+        return markdown
+
+
+def _extract_lane_rows(page):
+    """Group PyMuPDF words into text rows inside horizontal layout lanes."""
+    words = [w for w in (page.get_text("words") or [])
+             if str(w[4]).strip()]
+    if not words:
+        return [], 12.0
+    heights = sorted(float(w[3]) - float(w[1]) for w in words)
+    med_h = heights[len(heights) // 2] or 12.0
+
+    # Group words by their PDF block number; drop very tall (watermark) blocks.
+    blocks = {}
+    for w in words:
+        bid = w[5] if len(w) > 5 else 0
+        blocks.setdefault(bid, []).append(w)
+    block_info = []
+    for bid, ws in blocks.items():
+        x0 = min(float(w[0]) for w in ws)
+        x1 = max(float(w[2]) for w in ws)
+        y0 = min(float(w[1]) for w in ws)
+        y1 = max(float(w[3]) for w in ws)
+        # Drop giant-font watermark/signature words; multi-line table blocks
+        # keep normal-height words so their tall bbox is not mistaken for one.
+        wh = sorted(float(w[3]) - float(w[1]) for w in ws)
+        if wh[len(wh) // 2] > 2.2 * med_h:
+            continue
+        block_info.append({"bid": bid, "x0": x0, "x1": x1, "y0": y0, "y1": y1,
+                           "words": ws})
+
+    # Merge blocks that overlap horizontally AND are vertically adjacent into
+    # one lane. Vertical adjacency stops a far-away spanning footer from
+    # bridging two side-by-side columns into a single lane.
+    lanes = []
+    for blk in sorted(block_info, key=lambda b: b["y0"]):
+        placed = False
+        for lane in lanes:
+            overlap = min(lane["x1"], blk["x1"]) - max(lane["x0"], blk["x0"])
+            width = max(1.0, min(lane["x1"] - lane["x0"], blk["x1"] - blk["x0"]))
+            vgap = max(0.0, blk["y0"] - lane["y1"], lane["y0"] - blk["y1"])
+            if overlap >= 0.3 * width and vgap <= 3.0 * med_h:
+                lane["x0"] = min(lane["x0"], blk["x0"])
+                lane["x1"] = max(lane["x1"], blk["x1"])
+                lane["y0"] = min(lane["y0"], blk["y0"])
+                lane["y1"] = max(lane["y1"], blk["y1"])
+                lane["blocks"].append(blk)
+                placed = True
+                break
+        if not placed:
+            lanes.append({"x0": blk["x0"], "x1": blk["x1"],
+                          "y0": blk["y0"], "y1": blk["y1"], "blocks": [blk]})
+
+    lane_rows = []
+    for lane in lanes:
+        lane_words = [w for blk in lane["blocks"] for w in blk["words"]]
+        if not lane_words:
+            continue
+        # Column gap: the median small intra-row word gap, inflated a little.
+        # Words in one row come from a block's own lines; gaps are measured
+        # after sorting by y/x below.
+        lane_rows.append(lane_words)
+    return lane_rows, med_h
+
+
+def _rows_from_words(words, med_h):
+    """Cluster words into y-rows and split rows into x-gap cells."""
+    ws = sorted(words, key=lambda w: ((float(w[1]) + float(w[3])) / 2.0, float(w[0])))
+    rows = []
+    for w in ws:
+        yc = (float(w[1]) + float(w[3])) / 2.0
+        if rows and abs(yc - rows[-1]["y"]) <= med_h * 0.6:
+            rows[-1]["words"].append(w)
+            rows[-1]["y"] = (rows[-1]["y"] * (len(rows[-1]["words"]) - 1) + yc) / len(rows[-1]["words"])
+        else:
+            rows.append({"y": yc, "words": [w]})
+    for row in rows:
+        row["words"].sort(key=lambda w: float(w[0]))
+    all_gaps = []
+    for row in rows:
+        ws2 = row["words"]
+        for a, b in zip(ws2, ws2[1:]):
+            gap = float(b[0]) - float(a[2])
+            if 0.5 < gap < 18.0:
+                all_gaps.append(gap)
+    all_gaps.sort()
+    med_gap = all_gaps[len(all_gaps) // 2] if all_gaps else 2.5
+    col_gap = max(6.0, 1.8 * med_gap)
+    for row in rows:
+        cells = []
+        for w in row["words"]:
+            if cells and float(w[0]) - cells[-1]["x1"] <= col_gap:
+                cells[-1]["words"].append(w)
+                cells[-1]["x1"] = float(w[2])
+            else:
+                cells.append({"x0": float(w[0]), "x1": float(w[2]), "words": [w]})
+        row["cells"] = [
+            {"x0": c["x0"], "x1": c["x1"],
+             "text": " ".join(str(w[4]).strip() for w in c["words"])}
+            for c in cells
+        ]
+    return rows
+
+
+def _render_coord_table(header_cells, data_rows):
+    width = len(header_cells)
+    if width < 3:
+        return ""
+    def esc(value):
+        value = _clean_inline_formatting(value or "")
+        return re.sub(r"\s+", " ", value).strip().replace("|", "\\|")
+    lines = ["| " + " | ".join(esc(c) for c in header_cells) + " |",
+             "|" + "|".join(["---"] * width) + "|"]
+    nrows = 0
+    for row in data_rows:
+        if any(row):
+            lines.append("| " + " | ".join(esc(c) for c in row) + " |")
+            nrows += 1
+    if nrows < 1:
+        return ""
+    return "\n".join(lines)
+
+
+def _coordinate_tables_for_page(page):
+    """Build tables from whitespace-gap column/row bands on one PDF page."""
+    lanes, med_h = _extract_lane_rows(page)
+    tables = []
+    for lane_words in lanes:
+        rows = _rows_from_words(lane_words, med_h)
+        i = 0
+        n = len(rows)
+        while i < n:
+            if len(rows[i]["cells"]) < 3:
+                i += 1
+                continue
+            start = i
+            j = i + 1
+            while j < n:
+                gap = rows[j]["y"] - rows[j - 1]["y"]
+                cells = rows[j]["cells"]
+                if len(cells) >= 2:
+                    if gap <= 4.0 * med_h:
+                        j += 1
+                        continue
+                    break
+                if (len(cells) == 1 and gap <= 2.6 * med_h
+                        and len(rows[j]["cells"][0]["text"].strip()) <= 45):
+                    j += 1
+                    continue
+                break
+            if j - start >= 3:
+                header = rows[start]["cells"]
+                width = len(header)
+                data_rows = rows[start + 1:j]
+                multi_data = [r for r in data_rows if len(r["cells"]) >= 2]
+                full_rows = [r for r in data_rows if len(r["cells"]) >= width]
+                numeric_tokens = sum(
+                    1 for r in data_rows for c in r["cells"]
+                    if any(ch.isdigit() for ch in c["text"])
+                )
+                cell_texts = [c["text"].strip() for r in data_rows for c in r["cells"]]
+                lengths = sorted(len(t) for t in cell_texts)
+                med_len = lengths[len(lengths) // 2] if lengths else 0
+                long_cells = sum(1 for n in lengths if n > 60)
+                punct_cells = sum(
+                    1 for t in cell_texts
+                    if t and not any(ch.isalnum() for ch in t)
+                )
+                # Prose columns and dotted-leader form lines can align into x-bands
+                # by accident; real table cells are short and mostly alphanumeric.
+                fill_ratio = (
+                    sum(len(r["cells"]) for r in data_rows)
+                    / float(width * len(data_rows))
+                    if data_rows else 0.0
+                )
+                # The first row must look like a header: short label cells,
+                # mostly alphabetic words, not a data row of numbers or a
+                # wrapped prose sentence that happened to align into bands.
+                header_texts_all = [c["text"].strip() for c in header]
+                header_label_cells = [
+                    t for t in header_texts_all
+                    if any(len(w) >= 3 and w.isalpha() for w in _word_keys(t))
+                ]
+                header_alpha_words = {
+                    w for t in header_texts_all for w in _word_keys(t)
+                    if len(w) >= 3 and w.isalpha()
+                }
+                header_ok = (
+                    all(len(t) <= 30 for t in header_texts_all)
+                    and len(header_label_cells) >= 0.6 * width
+                    and len(header_alpha_words) >= 2
+                )
+                looks_like_table = (
+                    bool(cell_texts)
+                    and fill_ratio >= 0.7
+                    and header_ok
+                    and med_len <= 30
+                    and long_cells <= 0.1 * len(cell_texts)
+                    and punct_cells <= 0.25 * len(cell_texts)
+                )
+                if (width >= 3 and len(multi_data) >= 2
+                        and len(full_rows) >= 0.5 * len(data_rows)
+                        and numeric_tokens >= 2 and looks_like_table):
+                    anchors = [c["x0"] for c in header]
+                    header_texts = [c["text"] for c in header]
+                    data = []
+                    for row in data_rows:
+                        vals = [""] * width
+                        for cell in row["cells"]:
+                            col = min(range(width),
+                                      key=lambda k: abs(cell["x0"] - anchors[k]))
+                            vals[col] = (vals[col] + " " + cell["text"]).strip()
+                        data.append(vals)
+                    table_md = _render_coord_table(header_texts, data)
+                    if table_md:
+                        toks = []
+                        for line in table_md.splitlines():
+                            if _md_table_separator(line):
+                                continue
+                            for cell in _split_pipe_cells(line):
+                                toks.extend(_word_keys(cell))
+                        tables.append({"y": rows[start]["y"], "md": table_md,
+                                       "header": header_texts,
+                                       "tokens": set(toks), "counter": dict(Counter(toks))})
+            i = max(j, start + 1)
+    tables.sort(key=lambda t: t["y"])
+    return tables
+
+
+def _apply_coordinate_table(part: str, table) -> str:
+    lines = part.splitlines(keepends=True)
+    offsets = []
+    pos = 0
+    for ln in lines:
+        offsets.append(pos)
+        pos += len(ln)
+
+    def alpha_tokens(tokens):
+        return {t for t in tokens if len(t) >= 2 and any(ch.isalpha() for ch in t)}
+
+    existing = set()
+    for ln in lines:
+        if ln.strip().startswith("|"):
+            for cell in _split_pipe_cells(ln):
+                existing.update(_word_keys(cell))
+    existing_alpha = alpha_tokens(existing)
+    table_alpha = alpha_tokens(table["tokens"])
+    if existing_alpha and table_alpha:
+        if len(existing_alpha & table_alpha) / len(table_alpha) >= 0.6:
+            return part
+    if existing and table["tokens"]:
+        if len(existing & table["tokens"]) / len(table["tokens"]) >= 0.6:
+            return part
+
+    def match_line(ln: str):
+        s = ln.strip()
+        if not s or s.startswith(("|", "#", "![", "```", "<!--")):
+            return False, 0
+        if re.match(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+", ln):
+            return False, 0
+        toks = _word_keys(s)
+        if len(toks) < 2:
+            return False, 0
+        matched = [t for t in toks if t in table["tokens"]]
+        ratio = len(matched) / len(toks)
+        numeric = any(ch.isdigit() for t in matched for ch in t)
+        ok = ratio >= 0.7 and (numeric or ratio >= 0.85)
+        return ok, len(matched)
+
+    runs = []
+    cur = None
+    gap_lines = 0
+    for idx, ln in enumerate(lines):
+        ok, score = match_line(ln)
+        if ok:
+            if cur is None:
+                cur = {"start": idx, "end": idx, "score": score}
+            else:
+                cur["end"] = idx
+                cur["score"] += score
+            gap_lines = 0
+        elif ln.strip() == "":
+            continue
+        elif cur is not None:
+            gap_lines += 1
+            if gap_lines > 3:
+                runs.append(cur)
+                cur = None
+                gap_lines = 0
+    if cur is not None:
+        runs.append(cur)
+    if not runs:
+        return part
+    # The markdown must contain a line that matches this table's header row;
+    # otherwise the table is a different region that merely shares words with
+    # surrounding prose, and replacing the prose would corrupt it.
+    header_alpha = alpha_tokens({t for c in table.get("header", [])
+                                 for t in _word_keys(c)})
+    header_idxs = set()
+    if header_alpha:
+        for idx, ln in enumerate(lines):
+            ok, _ = match_line(ln)
+            if not ok:
+                continue
+            ltoks = set(_word_keys(ln))
+            if len(header_alpha & ltoks) / len(header_alpha) >= 0.8:
+                header_idxs.add(idx)
+        if not header_idxs:
+            return part
+        runs = [r for r in runs if any(r["start"] <= i <= r["end"] for i in header_idxs)]
+        if not runs:
+            return part
+    best = max(runs, key=lambda r: (r["score"], r["end"] - r["start"]))
+    if best["end"] - best["start"] < 1:
+        return part
+    # Keep unmatched lines inside the span (for example a watermark) so the
+    # rebuild does not lose words; drop only short duplicate labels already in
+    # the table (for example a "Calculated" line).
+    extra_lines = []
+    for idx in range(best["start"], best["end"] + 1):
+        ok, _ = match_line(lines[idx])
+        if ok or not lines[idx].strip():
+            continue
+        toks = _word_keys(lines[idx])
+        if toks and all(t in table["tokens"] for t in toks):
+            continue
+        if lines[idx].strip().startswith(("#", "![", "```", "<!--")):
+            extra_lines.append(lines[idx].strip())
+        else:
+            extra_lines.append(lines[idx].strip())
+    replacement = table["md"] + "\n"
+    if extra_lines:
+        replacement += "\n".join(extra_lines) + "\n"
+    # Safety: the replacement must keep (almost) all words of the replaced
+    # text and must not import a large unrelated PDF region.
+    span_text = "".join(lines[best["start"]:best["end"] + 1])
+    span_count = Counter(_word_keys(span_text))
+    repl_count = Counter(_word_keys(replacement))
+    table_count = table.get("counter") or Counter(table["tokens"])
+    span_total = sum(span_count.values())
+    table_total = sum(table_count.values())
+    if span_total and table_total:
+        kept = sum(min(c, repl_count.get(t, 0)) for t, c in span_count.items())
+        covered = sum(min(c, span_count.get(t, 0)) for t, c in table_count.items())
+        if kept / span_total < 0.97 or covered / table_total < 0.6:
+            return part
+    start = offsets[best["start"]]
+    end = offsets[best["end"]] + len(lines[best["end"]])
+    # Never swallow a structural markdown line (heading, list item, existing
+    # table/image) into a rebuilt table span.
+    for idx in range(best["start"], best["end"] + 1):
+        st = lines[idx].strip()
+        if not st:
+            continue
+        if st.startswith(("#", "|", "![", "```", "<!--")):
+            return part
+        if re.match(r"^(?:[-*+]|\d+[.)])[ \t]+", st):
+            return part
+    return part[:start] + replacement + part[end:]
+
+
+def _rebuild_coordinate_tables(markdown: str, pdf_path) -> str:
+    """Rebuild borderless tables from PyMuPDF coordinate whitespace gaps.
+
+    A table needs at least three consistent x-band columns and at least two
+    consecutive y-band rows; existing markdown tables with the same tokens are
+    left alone. Flat text matching the table cells is replaced by a markdown
+    table. Pages with no sufficient coordinate signal stay unchanged.
+    """
+    if not markdown or not pdf_path:
+        return markdown
+    try:
+        import pymupdf
+        with pymupdf.open(str(pdf_path)) as doc:
+            parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+            out = []
+            page = 1
+            for part in parts:
+                m = _PAGE_MARKER_FULL_RE.match(part.strip()) if part else None
+                if m:
+                    out.append(part)
+                    page = int(m.group(1))
+                    continue
+                if not part.strip() or page < 1 or page > len(doc):
+                    out.append(part)
+                    continue
+                tables = _coordinate_tables_for_page(doc[page - 1])
+                new_part = part
+                for table in reversed(tables):
+                    new_part = _apply_coordinate_table(new_part, table)
+                out.append(new_part)
+            return "".join(out)
+    except Exception:
+        return markdown
+
+
+def _json_numbered_coords(json_data, page_no: int):
+    coords = {}
+    if not isinstance(json_data, dict):
+        return coords
+
+    def walk(node, page_hint=None):
+        if not isinstance(node, dict):
+            return
+        try:
+            pno = int(node.get("page number", page_hint or 1))
+        except (TypeError, ValueError):
+            pno = page_hint or 1
+        content = str(node.get("content") or "").strip()
+        if pno == page_no and content:
+            first = content.splitlines()[0].strip()
+            m = re.match(r"^(\d+)[.)]\s+\S", first)
+            if m:
+                bbox = _node_bbox(node)
+                if bbox[3] or bbox[1]:
+                    # Engine JSON y grows upward (larger top = earlier line).
+                    coords.setdefault(int(m.group(1)), -bbox[1])
+        for kid in node.get("kids") or []:
+            walk(kid, pno)
+        for item in node.get("list items") or []:
+            walk(item, pno)
+        for row in node.get("rows") or []:
+            for cell in row.get("cells") or []:
+                walk(cell, pno)
+
+    walk(json_data)
+    return coords
+
+
+def _pdf_numbered_coords(pdf_path, page_no: int):
+    coords = {}
+    try:
+        import pymupdf
+        with pymupdf.open(str(pdf_path)) as doc:
+            if page_no < 1 or page_no > len(doc):
+                return coords
+            data = doc[page_no - 1].get_text("dict") or {}
+            for block in data.get("blocks", []):
+                if block.get("type") != 0:
+                    continue
+                for line in block.get("lines", []):
+                    text = "".join(s.get("text") or "" for s in line.get("spans", [])).strip()
+                    m = re.match(r"^(\d+)[.)]\s+\S", text)
+                    if m:
+                        coords.setdefault(int(m.group(1)), float(line["bbox"][1]))
+    except Exception:
+        return {}
+    return coords
+
+
+def _reorder_numbered_paragraphs(markdown: str, json_data=None, pdf_path=None) -> str:
+    """Reorder out-of-order numbered paragraphs when coordinate signal is clear.
+
+    Coordinates come from engine JSON nodes when present, otherwise from the
+    PDF text layer. A page is reordered only when at least three numbered
+    paragraph blocks are present, every one maps to a unique y coordinate, the
+    geometry-only order is strictly increasing by number, and the markdown
+    order differs. Insufficient signal leaves the text unchanged.
+    """
+    if not markdown or (json_data is None and not pdf_path):
+        return markdown
+    try:
+        parts = _PAGE_MARKER_SPLIT_RE.split(markdown or "")
+        out = []
+        page = 1
+        for part in parts:
+            m = _PAGE_MARKER_FULL_RE.match(part.strip()) if part else None
+            if m:
+                out.append(part)
+                page = int(m.group(1))
+                continue
+            if not part.strip():
+                out.append(part)
+                continue
+            coords = _json_numbered_coords(json_data, page)
+            if not coords and pdf_path:
+                coords = _pdf_numbered_coords(pdf_path, page)
+            if len(coords) < 3:
+                out.append(part)
+                continue
+            lines = part.splitlines(keepends=True)
+            blocks = []
+            i = 0
+            while i < len(lines):
+                if not lines[i].strip():
+                    i += 1
+                    continue
+                start = i
+                while i < len(lines) and lines[i].strip():
+                    i += 1
+                end = i - 1
+                first = lines[start].strip()
+                nm = re.match(r"^(\d+)[.)]\s+\S", first)
+                if nm and not first.startswith(("|", "#", "- ", "* ", "+ ", "```")):
+                    num = int(nm.group(1))
+                    if num in coords:
+                        blocks.append({"start": start, "end": end, "num": num,
+                                       "y": coords[num],
+                                       "raw": "".join(lines[start:end + 1])})
+            if len(blocks) < 3:
+                out.append(part)
+                continue
+            by_y = sorted(blocks, key=lambda b: b["y"])
+            nums_by_y = [b["num"] for b in by_y]
+            if any(nums_by_y[k] >= nums_by_y[k + 1] for k in range(len(nums_by_y) - 1)):
+                out.append(part)
+                continue
+            if [b["num"] for b in blocks] == nums_by_y:
+                out.append(part)
+                continue
+            new_lines = list(lines)
+            for slot, src in zip(blocks, by_y):
+                old = lines[slot["start"]:slot["end"] + 1]
+                new_chunk = src["raw"].splitlines(keepends=True)
+                new_lines[slot["start"]:slot["end"] + 1] = new_chunk
+                # Adjust following slot spans if line counts differ.
+                delta = len(new_chunk) - len(old)
+                if delta:
+                    for later in blocks:
+                        if later["start"] > slot["start"]:
+                            later["start"] += delta
+                            later["end"] += delta
+            out.append("".join(new_lines))
+        return "".join(out)
+    except Exception:
+        return markdown
+
+
 def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=None) -> str:
     """Clean up OpenDataLoader markdown without removing real content.
 
@@ -2932,8 +3665,12 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _code_table_to_fence(text)
     text = _EMPTY_MD_TABLE_RE.sub("", text)
     text = _clean_inline_formatting(text)
+    text = _clean_orphan_pipes(text)
     if json_data is not None:
         text = _repair_opendataloader_lists(text, json_data)
+        # The list renderer can re-emit bold markers coming from engine JSON.
+        text = _clean_inline_formatting(text)
+        text = _clean_orphan_pipes(text)
     text = _strip_repeated_headers_footers(text)
     text = _rejoin_soft_wrapped_paragraphs(text)
     text = _rejoin_continuation_paragraphs(text)
@@ -2951,6 +3688,11 @@ def postprocess_opendataloader_markdown(markdown: str, json_data=None, pdf_path=
     text = _absorb_tab_table_header(text)
     text = _normalize_markdown_tables(text)
     text = _demote_prose_tables(text)
+    if pdf_path:
+        text = _rebuild_coordinate_tables(text, pdf_path)
+        text = _demote_word_cut_tables(text, pdf_path)
+    if json_data is not None or pdf_path:
+        text = _reorder_numbered_paragraphs(text, json_data=json_data, pdf_path=pdf_path)
     text = _drop_duplicate_blocks(text)
     if pdf_path:
         text = _align_case_with_pdf(text, pdf_path)

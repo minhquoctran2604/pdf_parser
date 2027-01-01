@@ -1,0 +1,659 @@
+{
+  "method": "Measure FIX-2 repair rules on the recorded 46c2990 corpus_everyday outputs.\n\nJava is not available in this environment, so OpenDataLoader cannot be\nre-run. This script takes each recorded `cases/<id>/output.md` (the latest\nreal output in the base ZIP) and applies only the new FIX-2 repair functions\nfrom `utils.py`, then compares measurable proxies before/after:\n\n* quadruple-star bold artifacts (`****`)\n* Wingdings checkbox glyphs (`£`, `¡`, `Ö`) and empty parenthesized boxes `(☐)`\n* orphan trailing pipe lines outside tables\n* table blocks / table lines and word recall against the PyMuPDF text layer\n* numbered paragraph order on the first page\n\nNo number in `results_everyday_fix2.json` comes from a re-run of the engine.",
+  "base": "pdf_parser_current.zip commit 46c2990 (hash/byte verified)",
+  "engine_rerun": false,
+  "cases": {
+    "arxiv_attention": {
+      "before": {
+        "chars": 40928,
+        "lines": 956,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6361,
+          "recall_%": 98.57
+        }
+      },
+      "after": {
+        "chars": 40927,
+        "lines": 956,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 4,
+        "table_lines": 25,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 6453,
+          "matched_words": 6361,
+          "recall_%": 98.57
+        }
+      }
+    },
+    "bank_stmt_carson": {
+      "before": {
+        "chars": 15418,
+        "lines": 254,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 11,
+        "table_lines": 121,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        }
+      },
+      "after": {
+        "chars": 15417,
+        "lines": 254,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 11,
+        "table_lines": 121,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 2477,
+          "matched_words": 2432,
+          "recall_%": 98.18
+        }
+      }
+    },
+    "bank_stmt_cibc": {
+      "before": {
+        "chars": 1391,
+        "lines": 50,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        }
+      },
+      "after": {
+        "chars": 1390,
+        "lines": 50,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 17,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 185,
+          "matched_words": 185,
+          "recall_%": 100.0
+        }
+      }
+    },
+    "cc_stmt_rbc": {
+      "before": {
+        "chars": 2676,
+        "lines": 105,
+        "counts": {
+          "quadruple_stars": 1,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 2,
+        "table_lines": 9,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 394,
+          "recall_%": 89.55
+        }
+      },
+      "after": {
+        "chars": 2783,
+        "lines": 109,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 22,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 440,
+          "matched_words": 407,
+          "recall_%": 92.5
+        }
+      }
+    },
+    "datasheet_esp32": {
+      "before": {
+        "chars": 19320,
+        "lines": 454,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 15,
+        "table_lines": 230,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3003,
+          "recall_%": 94.2
+        }
+      },
+      "after": {
+        "chars": 19318,
+        "lines": 454,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 15,
+        "table_lines": 230,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 3188,
+          "matched_words": 3003,
+          "recall_%": 94.2
+        }
+      }
+    },
+    "datasheet_pico": {
+      "before": {
+        "chars": 27631,
+        "lines": 328,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        }
+      },
+      "after": {
+        "chars": 27630,
+        "lines": 328,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 4,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 4027,
+          "matched_words": 3957,
+          "recall_%": 98.26
+        }
+      }
+    },
+    "invoice_en": {
+      "before": {
+        "chars": 848,
+        "lines": 31,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        }
+      },
+      "after": {
+        "chars": 847,
+        "lines": 31,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 3,
+        "table_lines": 13,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 125,
+          "matched_words": 125,
+          "recall_%": 100.0
+        }
+      }
+    },
+    "lab_report_cbc": {
+      "before": {
+        "chars": 1630,
+        "lines": 87,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        }
+      },
+      "after": {
+        "chars": 1883,
+        "lines": 81,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 1,
+        "table_lines": 26,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 252,
+          "matched_words": 252,
+          "recall_%": 100.0
+        }
+      }
+    },
+    "lease_agreement": {
+      "before": {
+        "chars": 15733,
+        "lines": 96,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        }
+      },
+      "after": {
+        "chars": 15732,
+        "lines": 96,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 2470,
+          "matched_words": 2467,
+          "recall_%": 99.88
+        }
+      }
+    },
+    "resume_brockport": {
+      "before": {
+        "chars": 3668,
+        "lines": 104,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        }
+      },
+      "after": {
+        "chars": 3667,
+        "lines": 104,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 484,
+          "matched_words": 484,
+          "recall_%": 100.0
+        }
+      }
+    },
+    "resume_yorku": {
+      "before": {
+        "chars": 4367,
+        "lines": 62,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        }
+      },
+      "after": {
+        "chars": 4366,
+        "lines": 62,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 633,
+          "matched_words": 589,
+          "recall_%": 93.05
+        }
+      }
+    },
+    "tax_form_w4": {
+      "before": {
+        "chars": 39327,
+        "lines": 541,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 4
+        },
+        "table_blocks": 25,
+        "table_lines": 61,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6479,
+          "recall_%": 99.89
+        }
+      },
+      "after": {
+        "chars": 39325,
+        "lines": 541,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 3
+        },
+        "table_blocks": 25,
+        "table_lines": 61,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 6486,
+          "matched_words": 6479,
+          "recall_%": 99.89
+        }
+      }
+    },
+    "tax_form_w9": {
+      "before": {
+        "chars": 43284,
+        "lines": 471,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 2
+        },
+        "table_blocks": 3,
+        "table_lines": 17,
+        "numbered_order_page1": [
+          3,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          1983,
+          3,
+          4,
+          5,
+          1,
+          8
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        }
+      },
+      "after": {
+        "chars": 43283,
+        "lines": 471,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 2
+        },
+        "table_blocks": 3,
+        "table_lines": 17,
+        "numbered_order_page1": [
+          3,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          1983,
+          3,
+          4,
+          5,
+          1,
+          8
+        ],
+        "word_recall": {
+          "ref_words": 6521,
+          "matched_words": 6502,
+          "recall_%": 99.71
+        }
+      }
+    },
+    "vn_co_form": {
+      "before": {
+        "chars": 3401,
+        "lines": 49,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 1,
+          "orphan_trailing_pipe_lines": 1
+        },
+        "table_blocks": 2,
+        "table_lines": 16,
+        "numbered_order_page1": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          1,
+          8
+        ],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        }
+      },
+      "after": {
+        "chars": 3171,
+        "lines": 47,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "word_recall": {
+          "ref_words": 463,
+          "matched_words": 461,
+          "recall_%": 99.57
+        }
+      }
+    },
+    "vn_labor_contract": {
+      "before": {
+        "chars": 8641,
+        "lines": 118,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        }
+      },
+      "after": {
+        "chars": 8640,
+        "lines": 118,
+        "counts": {
+          "quadruple_stars": 0,
+          "wingdings_glyphs": 0,
+          "parenthesized_empty_check": 0,
+          "orphan_trailing_pipe_lines": 0
+        },
+        "table_blocks": 0,
+        "table_lines": 0,
+        "numbered_order_page1": [],
+        "word_recall": {
+          "ref_words": 1315,
+          "matched_words": 1315,
+          "recall_%": 100.0
+        }
+      }
+    }
+  }
+}

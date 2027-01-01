@@ -59,7 +59,9 @@ def test_wingdings_checkbox_glyphs_map_only_in_checkbox_positions():
         "Price is £5 or £ 12.50. ¡Hola!\n"
     )
     out = _pp(md)
-    assert "(☐)" in out
+    # FIX-2: a parenthesized Wingdings glyph in an instruction sentence is a
+    # check mark; standalone form checkboxes stay empty boxes.
+    assert "(✓)" in out
     assert "☐ Cấp C/O ☐ Cấp lại C/O" in out
     assert "| ☐ Đóng dấu (đồng ý cấp) |  | ☐ |" in out
     assert "£5" in out and "£ 12.50" in out
