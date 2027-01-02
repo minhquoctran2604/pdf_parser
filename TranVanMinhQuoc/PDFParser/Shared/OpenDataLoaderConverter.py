@@ -175,6 +175,7 @@ class OpenDataLoaderConverter:
         threads: Optional[str] = None,
         quiet: bool = True,
         table_fallback: bool = True,
+        ocr_branch_enabled: bool = True,
         convert_func: Optional[Callable[..., Any]] = None,
         require_java: bool = True,
     ) -> None:
@@ -223,6 +224,7 @@ class OpenDataLoaderConverter:
         self.threads = threads
         self.quiet = bool(quiet)
         self.table_fallback = bool(table_fallback)
+        self.ocr_branch_enabled = bool(ocr_branch_enabled)
         self._convert_func = convert_func
         self._require_java = bool(require_java)
 
@@ -447,7 +449,7 @@ class OpenDataLoaderConverter:
         try:
             from . import ocr_branch
 
-            if ocr_branch.is_active():
+            if self.ocr_branch_enabled and ocr_branch.is_active():
                 markdown, images, ocr_meta = ocr_branch.apply_ocr_branch(
                     markdown, str(pdf_path), images=images, out_dir=out_dir, stem=stem
                 )

@@ -15,21 +15,24 @@ signal               weight condition (fires when)
 ==================== ===== =====================================================
 empty_text_layer     1.00  page text layer has < 20 characters OR < 3 words
                            (scanned / empty text layer page)
-sparse_or_missing    0.80  a markdown pipe table is sparse (header fill < 0.60
-_table                      with >= 3 columns, OR data fill < 0.45 with > 4
-                            columns, OR > 25% empty columns with > 4 columns)
-                            OR PyMuPDF borderless/text table detection finds
-                            more tables on the page than the markdown has
-merged_columns       0.80  a >= 3-column markdown table has an empty header
-                           cell in a column that holds data, OR a column whose
-                           data cells are >= 50% empty (merged/split columns)
-reversed_reading     0.80  >= 3 numbered markers (``1.`` / ``1)``) on the page
-_order                      and >= 2 descents in their order (reversed order)
-unusual_fonts        0.70  >= 5% of page characters are in a symbol/dingbat/
+unusual_fonts        0.85  >= 5% of page characters are in a symbol/dingbat/
                            Type3 font or in a Private Use / replacement glyph,
                            OR >= 5% of markdown characters are PUA/replacement
-garbled_text         0.50  >= 10% of alphabetic tokens (at least 3 tokens)
+garbled_text         0.80  >= 10% of alphabetic tokens (at least 3 tokens)
                            look case-garbled (>= 3 lower/upper alternations)
+sparse_or_missing    0.80  a markdown pipe table (< 8 cols) is sparse (header
+_table                      fill < 0.60 with >= 3 cols, OR data fill < 0.45
+                            with > 4 cols, OR > 25% empty cols with > 4 cols)
+                            OR PyMuPDF ruled table detection finds more tables
+                            than markdown OR >= 2 lines contain interleaved
+                            numbered form fields
+merged_columns       0.80  a 3..7-column markdown table has an empty header
+                           cell in a column holding significant data, OR >= 2
+                           packed multi-row cells (many numbers collapsed into
+                           one cell)
+reversed_reading     0.80  >= 3 numbered markers (``1.`` / ``1)``) on the page
+_order                      and >= 2 true descents (excluding list restarts
+                            back to ``1.`` after an ascending run)
 false_headings       0.60  >= 1 markdown heading (``#`` .. ``######``) is a
                            false heading (numeric row, long sentence, TOC dot
                            leader, page header/footer, code/math fragment)
@@ -49,6 +52,7 @@ Model weights are never bundled and no external API is called.
 """
 from __future__ import annotations
 
+from collections import Counter
 import base64
 import difflib
 import io
@@ -82,28 +86,17 @@ OCR_THRESHOLD = 0.75
 
 SIGNAL_WEIGHTS: Dict[str, float] = {
     "empty_text_layer": 1.0,
+    "unusual_fonts": 0.85,
+    "garbled_text": 0.8,
     "sparse_or_missing_table": 0.8,
     "merged_columns": 0.8,
     "reversed_reading_order": 0.8,
-    "unusual_fonts": 0.7,
-    "garbled_text": 0.5,
     "false_headings": 0.6,
 }
 
 # Conditions used by the scorer.  Kept here so the report and the code agree.
 SIGNAL_CONDITIONS: Dict[str, str] = {
     "empty_text_layer": "text_chars < 20 OR text_words < 3",
-    "sparse_or_missing_table": (
-        "markdown table: header_fill < 0.60 (cols>=3) OR data_fill < 0.45 "
-        "(cols>4) OR empty_cols > 25% (cols>4); OR pdf_text_tables > md_tables"
-    ),
-    "merged_columns": (
-        "md table cols>=3 and (empty header cell in a column with data OR "
-        "data cells >= 50% empty in a column)"
-    ),
-    "reversed_reading_order": (
-        ">=3 numbered markers on page and >=2 descents in their sequence"
-    ),
     "unusual_fonts": (
         "symbol/dingbat/type3 or PUA/replacement glyph chars >= 5% of page "
         "chars (PDF spans) OR PUA/replacement >= 5% of markdown chars"
@@ -111,25 +104,49 @@ SIGNAL_CONDITIONS: Dict[str, str] = {
     "garbled_text": (
         ">=3 alphabetic tokens and >=10% of tokens have >=3 case alternations"
     ),
+    "sparse_or_missing_table": (
+        "markdown table (3..7 cols): header_fill < 0.60 OR data_fill < 0.45 "
+        "(cols>4) OR empty_cols > 25% (cols>4); OR ruled pdf_tables > md_tables; "
+        "OR >=2 interleaved numbered form lines"
+    ),
+    "merged_columns": (
+        "md table 3..7 cols and (empty header cell with significant data OR "
+        ">=2 packed multi-row cells)"
+    ),
+    "reversed_reading_order": (
+        ">=3 numbered markers on page and >=2 true descents (excluding list restarts)"
+    ),
     "false_headings": (
         ">=1 markdown heading is false (numeric row, long sentence, TOC dots, "
         "page header/footer, code/math fragment) and false >= 34% of headings"
     ),
 }
 OCR_TRIGGER_RULE = "sum(fired weights) capped at 1.0 >= 0.75"
+WIDE_TABLE_SKIP_COLS = 8
 
 OCR_PROMPT = (
-    "Extract all information from the main body of the document image and "
-    "represent it in markdown format, ignoring headers and footers. Tables "
-    "should be expressed in OTSL format, formulas in the document should be "
-    "represented using LATEX format, and the parsing should be organized "
-    "according to the reading order."
+    "Extract all information from the document image and represent it in "
+    "markdown format, preserving header blocks, metadata fields, and "
+    "signature blocks (ignore only standalone running page numbers). "
+    "Tables should be expressed in OTSL format, formulas in the document "
+    "should be represented using LATEX format, and the parsing should be "
+    "organized according to the reading order."
+)
+
+TABLE_OCR_PROMPT = (
+    "Extract this table image accurately in OTSL format (or Markdown table), "
+    "preserving every row, column, number, and LaTeX formula/superscript. "
+    "Do not omit any rows or columns."
 )
 
 OCR_UNMATCHED_MARKER = "[OCR-UNMATCHED]"
-VN_MERGE_THRESHOLD = 0.85
+VN_MERGE_THRESHOLD = 0.78
+VN_PROSE_MERGE_THRESHOLD = 0.80
 VN_MIN_DIACRITICS = 5
 VN_MIN_STOPWORDS = 2
+
+_INTERLEAVED_FORM_RE = re.compile(r"(?:^|\s)\d{1,2}\.\s+[A-ZÀ-Ỹ]")
+_DOT_LEADER_STRIP_RE = re.compile(r"(?:\.{2,}|…+|_+)")
 
 _PAGE_MARKER_SPLIT_RE = re.compile(r"(<!--\s*PAGE\s+\d+\s*-->)")
 _PAGE_MARKER_FULL_RE = re.compile(r"^<!--\s*PAGE\s+(\d+)\s*-->$")
@@ -268,20 +285,30 @@ class LlamaServerClient:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                raw = response.read().decode("utf-8")
-        except (socket.timeout, TimeoutError) as exc:
-            raise OcrTimeout(f"OCR request timed out after {self.timeout}s") from exc
-        except urllib.error.HTTPError as exc:
-            raise OcrError(f"OCR server HTTP error {exc.code}") from exc
-        except urllib.error.URLError as exc:
-            reason = getattr(exc, "reason", None)
-            if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in str(reason).lower():
+        raw = ""
+        for attempt in (0, 1):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    raw = response.read().decode("utf-8")
+                break
+            except (socket.timeout, TimeoutError) as exc:
                 raise OcrTimeout(f"OCR request timed out after {self.timeout}s") from exc
-            raise OcrError(f"OCR server unavailable: {reason}") from exc
-        except OSError as exc:
-            raise OcrError(f"OCR client error: {exc}") from exc
+            except urllib.error.HTTPError as exc:
+                if exc.code in (500, 502, 503) and attempt == 0:
+                    logger.warning(
+                        "OCR server HTTP %d on attempt 1; retrying once after 0.5s.",
+                        exc.code,
+                    )
+                    time.sleep(0.5)
+                    continue
+                raise OcrError(f"OCR server HTTP error {exc.code}") from exc
+            except urllib.error.URLError as exc:
+                reason = getattr(exc, "reason", None)
+                if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in str(reason).lower():
+                    raise OcrTimeout(f"OCR request timed out after {self.timeout}s") from exc
+                raise OcrError(f"OCR server unavailable: {reason}") from exc
+            except OSError as exc:
+                raise OcrError(f"OCR client error: {exc}") from exc
         try:
             data = json.loads(raw)
             content = data["choices"][0]["message"]["content"]
@@ -430,18 +457,30 @@ def _md_tables(page_md: str) -> List[List[List[str]]]:
     return tables
 
 
+def _effective_table_header_and_data(
+    rows: List[List[str]],
+) -> Tuple[int, List[str], List[List[str]]]:
+    """Return ``(width, header, data)``, skipping a single-cell banner row."""
+    width = max(len(r) for r in rows)
+    padded = [r + [""] * (width - len(r)) for r in rows]
+    if (
+        len(padded) >= 3
+        and sum(1 for c in padded[0] if c) == 1
+        and sum(1 for c in padded[1] if c) >= 2
+    ):
+        return width, padded[1], padded[2:]
+    return width, padded[0], padded[1:]
+
+
 def _table_sparse_or_missing_rows(rows: List[List[str]]) -> Optional[str]:
     if not rows:
         return None
-    width = max(len(r) for r in rows)
-    if width < 3:
+    width, header, data = _effective_table_header_and_data(rows)
+    if width < 3 or width >= WIDE_TABLE_SKIP_COLS:
         return None
-    padded = [r + [""] * (width - len(r)) for r in rows]
-    header = padded[0]
     header_fill = sum(1 for c in header if c) / float(width)
     if header_fill < 0.60:
         return f"header_fill={header_fill:.2f}<0.60 (cols={width})"
-    data = padded[1:]
     if width > 4 and data:
         fill = sum(1 for r in data for c in r if c) / float(width * len(data))
         if fill < 0.45:
@@ -457,46 +496,93 @@ def _table_sparse_or_missing_rows(rows: List[List[str]]) -> Optional[str]:
 def _table_merged_columns_reason(rows: List[List[str]]) -> Optional[str]:
     if not rows:
         return None
-    width = max(len(r) for r in rows)
-    if width < 3:
+    width, header, data = _effective_table_header_and_data(rows)
+    if width < 3 or width >= WIDE_TABLE_SKIP_COLS or not data:
         return None
-    padded = [r + [""] * (width - len(r)) for r in rows]
-    header, data = padded[0], padded[1:]
-    if not data:
-        return None
+    packed = 0
+    for r in data:
+        for c in r:
+            if len(c) > 30 and len(re.findall(r"\b\d+(?:\.\d+)?\b", c)) >= 4:
+                packed += 1
+    if packed >= 2:
+        return f"packed_multi_row_cells(count={packed})"
     for col in range(width):
         col_data = [r[col] for r in data]
         filled = sum(1 for c in col_data if c)
         if not header[col] and filled > 0:
-            return f"empty_header_with_data(col={col}, filled={filled})"
-        if filled > 0 and filled <= 0.5 * len(data):
-            return f"mostly_empty_column(col={col}, fill={filled}/{len(data)})"
+            ratio = filled / float(len(data))
+            if ratio >= 0.35 or col < width - 1:
+                return f"empty_header_with_data(col={col}, filled={filled}/{len(data)})"
     return None
 
 
 def _pdf_text_table_count(page) -> int:
     try:
-        found = page.find_tables(strategy="text")
+        found = page.find_tables(strategy="lines")
     except Exception:
         return 0
     tables = getattr(found, "tables", None) or []
+    page_rect = getattr(page, "rect", None)
+    page_height = float(getattr(page_rect, "height", 0.0) or 0.0)
     count = 0
     for table in tables:
         try:
             rows = table.extract() or []
         except Exception:
             continue
-        nonempty = [r for r in rows if any(str(c or "").strip() for c in (r or []))]
-        if len(nonempty) >= 2 and max((len(r or []) for r in nonempty), default=0) >= 2:
-            count += 1
+        ne_rows = [
+            [str(c or "").strip() for c in (r or [])]
+            for r in rows
+            if any(str(c or "").strip() for c in (r or []))
+        ]
+        if len(ne_rows) < 3:
+            continue
+        total_cols = max((len(r) for r in ne_rows), default=0)
+        if total_cols < 2:
+            continue
+        # Count genuinely active data columns (ignore sparse borders and 1-char
+        # form marker/currency columns such as "$", "-", "a", "b").
+        active_cols = 0
+        for col in range(total_cols):
+            vals = [r[col] for r in ne_rows if col < len(r) and r[col]]
+            if len(vals) < 0.5 * len(ne_rows):
+                continue
+            meaningful = sum(
+                1 for v in vals if len(v) >= 2 or any(ch.isdigit() for ch in v)
+            )
+            if meaningful >= 0.5 * len(vals):
+                active_cols += 1
+        if active_cols < 2 or (active_cols / float(total_cols)) < 0.50:
+            continue
+        bbox = getattr(table, "bbox", None)
+        if total_cols == 2 and page_height > 0.0 and bbox is not None and len(bbox) == 4:
+            bbox_h = float(bbox[3]) - float(bbox[1])
+            if (bbox_h / page_height) > 0.72:
+                continue
+        count += 1
     return count
+
+
+def _interleaved_form_line_count(page_md: str) -> int:
+    return sum(
+        1 for ln in (page_md or "").splitlines()
+        if len(_INTERLEAVED_FORM_RE.findall(ln)) >= 2
+    )
 
 
 def _numbered_order_reversed(page_md: str) -> Optional[str]:
     numbers = [int(m.group(1)) for m in _NUMBERED_RE.finditer(page_md or "")]
     if len(numbers) < 3:
         return None
-    descents = sum(1 for a, b in zip(numbers, numbers[1:]) if b < a)
+    descents = 0
+    for idx in range(1, len(numbers)):
+        a, b = numbers[idx - 1], numbers[idx]
+        if b < a:
+            # Treat a jump back to "1." immediately after an ascending list
+            # (e.g. 1, 2, 3, 1, 2, 3) as a fresh list restart, not reversed order.
+            if b == 1 and idx >= 2 and numbers[idx - 1] > numbers[idx - 2]:
+                continue
+            descents += 1
     if descents >= 2:
         return f"numbered={numbers[:12]} descents={descents}"
     return None
@@ -621,6 +707,12 @@ def evaluate_page_signals(page_md: str, page=None) -> Dict[str, Any]:
         sparse_reason = sparse_reason or (
             f"pdf_text_tables={pdf_tables} > md_tables={len(tables)}"
         )
+    if len(tables) == 0:
+        interleaved = _interleaved_form_line_count(page_md or "")
+        if interleaved >= 2:
+            sparse_reason = sparse_reason or (
+                f"interleaved_form_columns(lines={interleaved})"
+            )
     signals.append({
         "name": "sparse_or_missing_table",
         "weight": SIGNAL_WEIGHTS["sparse_or_missing_table"],
@@ -701,6 +793,15 @@ def _norm_vn(text: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
+def _norm_vn_for_match(text: str) -> str:
+    value = _norm_vn(text)
+    if re.search(r"[^\W\d_]", value, flags=re.UNICODE):
+        value = _DOT_LEADER_STRIP_RE.sub(" ", value)
+        value = re.sub(r"\s*:\s*$", "", value)
+        value = re.sub(r"\s+", " ", value).strip()
+    return value
+
+
 def is_vietnamese_text(text: str) -> bool:
     diacritics = len(_VN_DIACRITIC_RE.findall((text or "").lower()))
     if diacritics >= VN_MIN_DIACRITICS:
@@ -721,6 +822,16 @@ def _pdf_page_candidates(page) -> List[str]:
             seen.add(text)
             candidates.append(text)
 
+    def add_line_parts(raw_line: str) -> None:
+        add(raw_line)
+        for part in re.split(r"\s{2,}", raw_line):
+            add(part)
+        # Split multi-field form lines by dot leaders and numbered field starts.
+        for chunk in re.split(r"(?:\.{3,}|…+)", raw_line):
+            add(chunk)
+        for seg in re.split(r"(?=(?:^|\s)\d{1,2}\.\s+[A-ZÀ-Ỹ])", raw_line):
+            add(seg)
+
     try:
         found = page.find_tables()
         for table in getattr(found, "tables", None) or []:
@@ -728,28 +839,30 @@ def _pdf_page_candidates(page) -> List[str]:
                 for cell in row or []:
                     if cell:
                         for line in str(cell).splitlines():
-                            add(line)
+                            add_line_parts(line)
     except Exception:
         pass
     try:
         for line in (page.get_text("text") or "").splitlines():
-            add(line)
-            for part in re.split(r"\s{2,}", line):
-                add(part)
+            add_line_parts(line)
     except Exception:
         pass
     return candidates
 
 
-def _best_pdf_match(ocr_text: str, candidates: Sequence[str]) -> Tuple[Optional[str], float]:
-    key = _norm_vn(ocr_text)
+def _best_pdf_match(
+    ocr_text: str,
+    candidates: Sequence[str],
+    threshold: float = VN_MERGE_THRESHOLD,
+) -> Tuple[Optional[str], float]:
+    key = _norm_vn_for_match(ocr_text)
     if len(key) < 2:
         return None, 0.0
     best: Optional[str] = None
     best_ratio = 0.0
     key_has_alpha = bool(re.search(r"[^\W\d_]", key, flags=re.UNICODE))
     for candidate in candidates:
-        cand_key = _norm_vn(candidate)
+        cand_key = _norm_vn_for_match(candidate)
         if not cand_key:
             continue
         if cand_key == key:
@@ -759,12 +872,124 @@ def _best_pdf_match(ocr_text: str, candidates: Sequence[str]) -> Tuple[Optional[
         cand_has_alpha = bool(re.search(r"[^\W\d_]", cand_key, flags=re.UNICODE))
         if not (key_has_alpha and cand_has_alpha):
             continue
+        len_ratio = len(cand_key) / float(len(key))
+        if len_ratio < 0.6 or len_ratio > 1.65:
+            continue
+        # Avoid replacing a longer multi-word OCR cell with a truncated PDF fragment.
+        if len(key.split()) >= 3 and len_ratio < 0.82:
+            if (len(cand_key.split()) / float(len(key.split()))) < 0.80:
+                continue
         ratio = difflib.SequenceMatcher(None, key, cand_key).ratio()
         if ratio > best_ratio:
             best, best_ratio = candidate, ratio
-    if best is not None and best_ratio >= VN_MERGE_THRESHOLD:
+    if best is not None and best_ratio >= threshold:
         return best, best_ratio
     return None, best_ratio
+
+
+_VN_WORD_TOKEN_RE = re.compile(r"[^\W\d_]+", flags=re.UNICODE)
+
+
+def _build_vn_page_lexicon(pdf_text: str) -> Tuple[Dict[str, set], Dict[Tuple[str, str], Tuple[str, str]]]:
+    """Build folded-word and folded-bigram maps from the page's digital text."""
+    word_map: Dict[str, set] = {}
+    bigram_map: Dict[Tuple[str, str], Tuple[str, str]] = {}
+    for line in (pdf_text or "").splitlines():
+        tokens = _VN_WORD_TOKEN_RE.findall(line)
+        folded = [_norm_vn(t) for t in tokens]
+        for tok, f in zip(tokens, folded):
+            if f:
+                word_map.setdefault(f, set()).add(tok)
+        for i in range(len(tokens) - 1):
+            key = (folded[i], folded[i + 1])
+            if key[0] and key[1]:
+                bigram_map.setdefault(key, (tokens[i], tokens[i + 1]))
+    return word_map, bigram_map
+
+
+def _restore_vn_cell_from_pdf_text(
+    cell: str,
+    word_map: Dict[str, set],
+    bigram_map: Dict[Tuple[str, str], Tuple[str, str]],
+) -> Optional[str]:
+    """Restore Vietnamese diacritics word-by-word using page text + bigrams.
+
+    Accepts the restored cell only if >= 80% of its alphabetic words are
+    verified/restored against the page's own digital text layer.
+    """
+    matches = list(_VN_WORD_TOKEN_RE.finditer(cell or ""))
+    if len(matches) < 2 or not word_map:
+        return None
+    vocab = list(word_map.keys())
+    folded = [_norm_vn(m.group(0)) for m in matches]
+    resolved: List[Optional[str]] = [None] * len(matches)
+
+    # Pass 1: exact bigram matches (context-disambiguated diacritics).
+    for i in range(len(matches) - 1):
+        pair = (folded[i], folded[i + 1])
+        if pair in bigram_map:
+            t1, t2 = bigram_map[pair]
+            if resolved[i] is None:
+                resolved[i] = t1
+            if resolved[i + 1] is None:
+                resolved[i + 1] = t2
+
+    # Pass 2: unique single-word folded matches.
+    for i, f in enumerate(folded):
+        if resolved[i] is not None:
+            continue
+        forms = word_map.get(f)
+        if forms and len(forms) == 1:
+            resolved[i] = next(iter(forms))
+
+    # Pass 3: small OCR glyph typo (e.g. dùyc->được) ONLY when adjacent word
+    # confirms a bigram in the page text layer.
+    for i, f in enumerate(folded):
+        if resolved[i] is not None or len(f) < 3:
+            continue
+        best_tok: Optional[str] = None
+        best_ratio = 0.0
+        for cand_f in vocab:
+            if abs(len(cand_f) - len(f)) > 2:
+                continue
+            confirmed = False
+            if i > 0 and (folded[i - 1], cand_f) in bigram_map:
+                confirmed = True
+            elif i + 1 < len(folded) and (cand_f, folded[i + 1]) in bigram_map:
+                confirmed = True
+            if not confirmed:
+                continue
+            ratio = difflib.SequenceMatcher(None, f, cand_f).ratio()
+            if ratio >= 0.72 and ratio > best_ratio:
+                best_ratio = ratio
+                if i > 0 and (folded[i - 1], cand_f) in bigram_map:
+                    best_tok = bigram_map[(folded[i - 1], cand_f)][1]
+                else:
+                    best_tok = bigram_map[(cand_f, folded[i + 1])][0]
+        if best_tok is not None:
+            resolved[i] = best_tok
+
+    matched_count = sum(1 for r in resolved if r is not None)
+    if (matched_count / float(len(matches))) < 0.80:
+        return None
+
+    parts: List[str] = []
+    pos = 0
+    for m, rep in zip(matches, resolved):
+        parts.append(cell[pos:m.start()])
+        if rep is not None:
+            orig = m.group(0)
+            if orig.isupper():
+                parts.append(rep.upper())
+            elif orig[0].isupper() and rep[0].islower():
+                parts.append(rep[0].upper() + rep[1:])
+            else:
+                parts.append(rep)
+        else:
+            parts.append(m.group(0))
+        pos = m.end()
+    parts.append(cell[pos:])
+    return "".join(parts)
 
 
 def _split_row(line: str) -> List[str]:
@@ -784,19 +1009,28 @@ def _is_sep_row(line: str) -> bool:
 def merge_vietnamese_tables(
     ocr_md: str, page, pdf_text: Optional[str] = None
 ) -> Tuple[str, Dict[str, Any]]:
-    """Use OCR table structure + PDF text-layer characters when they match.
+    """Use OCR layout + PDF text-layer characters when they match.
 
     For every non-empty pipe-table cell: normalize diacritics away (NFKD,
-    combining marks removed, đ -> d, lower case) and look for a PDF text-layer
-    candidate with similarity >= ``VN_MERGE_THRESHOLD`` (0.85, 1.0 = exact).
-    Match -> use the PDF text (correct diacritics).  No match -> keep the OCR
-    text and append ``[OCR-UNMATCHED]`` to the cell.  Nothing is mixed
-    silently.  Numbers/punctuation are kept in the normalized key, so
-    ``12.5`` never matches ``125``.
+    combining marks removed, đ -> d, lower case, strip dot leaders for alpha
+    text) and look for a PDF text-layer candidate with similarity >=
+    ``VN_MERGE_THRESHOLD``. Match -> use the PDF text (correct diacritics).
+    No match -> keep the OCR text and append ``[OCR-UNMATCHED]``.  For prose
+    lines outside tables, restore exact PDF text lines when similarity >=
+    ``VN_PROSE_MERGE_THRESHOLD`` and length ratio is tight (without injecting
+    unmatched markers into prose).  Numbers/punctuation are kept exact.
     """
     candidates = _pdf_page_candidates(page) if page is not None else []
     if pdf_text and not candidates:
         candidates = [ln.strip() for ln in pdf_text.splitlines() if ln.strip()]
+    prose_candidates = [
+        re.sub(r"\s+", " ", ln).strip()
+        for ln in (pdf_text or "").splitlines()
+        if ln.strip()
+    ]
+    if not prose_candidates:
+        prose_candidates = candidates
+    word_map, bigram_map = _build_vn_page_lexicon(pdf_text or "")
     info: Dict[str, Any] = {
         "applied": True,
         "threshold": VN_MERGE_THRESHOLD,
@@ -804,6 +1038,9 @@ def merge_vietnamese_tables(
         "cells_total": 0,
         "cells_matched": 0,
         "cells_unmatched": 0,
+        "cells_phrase_restored": 0,
+        "prose_total": 0,
+        "prose_matched": 0,
         "unmatched_examples": [],
         "matched_examples": [],
     }
@@ -811,13 +1048,39 @@ def merge_vietnamese_tables(
     out: List[str] = []
     for line in lines:
         stripped = line.strip()
-        if not stripped.startswith("|") or _is_sep_row(stripped):
+        if not stripped:
+            out.append(line)
+            continue
+        if _is_sep_row(stripped):
+            out.append(line)
+            continue
+        if not stripped.startswith("|"):
+            if re.search(r"[^\W\d_]", stripped, flags=re.UNICODE) and not stripped.startswith("!["):
+                prefix_m = re.match(r"^(#{1,6}\s+|[-*+]\s+|\d+[.)]\s+)", stripped)
+                prefix = prefix_m.group(1) if prefix_m else ""
+                body = stripped[len(prefix):].strip()
+                if len(body) >= 4:
+                    info["prose_total"] += 1
+                    match, _ = _best_pdf_match(
+                        body, prose_candidates, threshold=VN_PROSE_MERGE_THRESHOLD
+                    )
+                    if match is not None:
+                        b_len = max(1, len(_norm_vn_for_match(body)))
+                        m_len = len(_norm_vn_for_match(match))
+                        if 0.70 <= (m_len / float(b_len)) <= 1.35:
+                            info["prose_matched"] += 1
+                            out.append(f"{prefix}{match}")
+                            continue
             out.append(line)
             continue
         cells = _split_row(stripped)
         new_cells: List[str] = []
         for cell in cells:
             if not cell or OCR_UNMATCHED_MARKER in cell:
+                new_cells.append(cell)
+                continue
+            # Skip non-alphanumeric symbol/placeholder cells (e.g. "...", "☐", "-").
+            if not re.search(r"[A-Za-z0-9À-ỹ]", cell):
                 new_cells.append(cell)
                 continue
             info["cells_total"] += 1
@@ -829,6 +1092,16 @@ def merge_vietnamese_tables(
                         {"ocr": cell, "pdf": match, "ratio": round(ratio, 3)}
                     )
                 new_cells.append(match.replace("|", "\\|"))
+                continue
+            restored = _restore_vn_cell_from_pdf_text(cell, word_map, bigram_map)
+            if restored is not None:
+                info["cells_matched"] += 1
+                info["cells_phrase_restored"] += 1
+                if len(info["matched_examples"]) < 3:
+                    info["matched_examples"].append(
+                        {"ocr": cell, "pdf": restored, "ratio": "phrase"}
+                    )
+                new_cells.append(restored.replace("|", "\\|"))
             else:
                 info["cells_unmatched"] += 1
                 if len(info["unmatched_examples"]) < 5:
@@ -839,6 +1112,115 @@ def merge_vietnamese_tables(
         out.append("| " + " | ".join(new_cells) + " |")
     info["ok"] = info["cells_unmatched"] == 0
     return "\n".join(out), info
+
+
+# ------------------------------------------------------------------ post-OCR quality gate
+_LATEX_SUP_NUM_RE = re.compile(r"\{?(\d+)\}?\s*\^\s*\{?(\d+)\}?")
+
+
+def _fold_latex_sup_nums(text: str) -> str:
+    # Normalize LaTeX numeric superscripts (e.g. "{10}^{20}" -> "1020") on a
+    # temporary copy so quality-gate scoring matches flattened PDF text layers.
+    # Actual markdown output keeps its LaTeX intact.
+    return _LATEX_SUP_NUM_RE.sub(r"\1\2", text or "")
+
+
+def _word_tokens(text: str) -> List[str]:
+    return re.findall(r"[A-Za-z0-9À-ỹ]+", _fold_latex_sup_nums(text).lower())
+
+
+def _numeric_tokens(text: str) -> List[str]:
+    return re.findall(r"\d+(?:[.,]\d+)*", _fold_latex_sup_nums(text))
+
+
+def _token_recall(ref_tokens: Sequence[str], cand_tokens: Sequence[str]) -> float:
+    if not ref_tokens:
+        return 1.0
+    ref_c = Counter(ref_tokens)
+    cand_c = Counter(cand_tokens)
+    hit = sum((ref_c & cand_c).values())
+    return round(hit / float(len(ref_tokens)), 4)
+
+
+def _max_table_cols(markdown: str) -> int:
+    tables = _md_tables(markdown or "")
+    return max((max(len(r) for r in rows) for rows in tables if rows), default=0)
+
+
+def evaluate_ocr_quality_gate(
+    rule_body: str,
+    ocr_body: str,
+    pdf_text: str,
+    *,
+    empty_text_layer: bool,
+    vn_info: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Compare OCR output against the digital PDF text layer and rule parse.
+
+    Returns ``{"passed": bool, "reason": str, ...}``.  On scanned / empty
+    text-layer pages there is no digital reference, so the gate passes.
+    """
+    ref_words = _word_tokens(pdf_text)
+    if empty_text_layer or len(ref_words) < 5:
+        return {
+            "passed": True,
+            "reason": "no_text_layer_reference",
+            "ref_words": len(ref_words),
+        }
+
+    ref_nums = _numeric_tokens(pdf_text)
+    rule_w = _token_recall(ref_words, _word_tokens(rule_body))
+    ocr_w = _token_recall(ref_words, _word_tokens(ocr_body))
+    rule_n = _token_recall(ref_nums, _numeric_tokens(rule_body))
+    ocr_n = _token_recall(ref_nums, _numeric_tokens(ocr_body))
+    rule_cols = _max_table_cols(rule_body)
+    ocr_cols = _max_table_cols(ocr_body)
+
+    metrics: Dict[str, Any] = {
+        "ref_words": len(ref_words),
+        "ref_nums": len(ref_nums),
+        "rule_word_recall": rule_w,
+        "ocr_word_recall": ocr_w,
+        "rule_num_recall": rule_n,
+        "ocr_num_recall": ocr_n,
+        "rule_max_cols": rule_cols,
+        "ocr_max_cols": ocr_cols,
+    }
+
+    if len(ref_nums) >= 5 and ocr_n < rule_n - 0.05:
+        return {
+            "passed": False,
+            "reason": f"numeric_recall_drop:{ocr_n:.2f}<{rule_n:.2f}",
+            **metrics,
+        }
+    if ocr_w < rule_w - 0.08:
+        return {
+            "passed": False,
+            "reason": f"word_recall_drop:{ocr_w:.2f}<{rule_w:.2f}",
+            **metrics,
+        }
+    if vn_info and vn_info.get("applied"):
+        cells_total = int(vn_info.get("cells_total", 0))
+        cells_unmatched = int(vn_info.get("cells_unmatched", 0))
+        if cells_total >= 4 and (cells_unmatched / float(cells_total)) > 0.30:
+            return {
+                "passed": False,
+                "reason": f"vn_unmatched_ratio:{cells_unmatched}/{cells_total}",
+                **metrics,
+            }
+    if rule_cols >= 3 and ocr_cols == 0:
+        return {
+            "passed": False,
+            "reason": f"table_lost:{rule_cols}->0",
+            **metrics,
+        }
+    if rule_cols >= 6 and ocr_cols < int(rule_cols * 0.6):
+        return {
+            "passed": False,
+            "reason": f"table_col_collapse:{ocr_cols}<{rule_cols}",
+            **metrics,
+        }
+    return {"passed": True, "reason": "ok", **metrics}
 
 
 # ------------------------------------------------------------------ page splitting
@@ -910,6 +1292,116 @@ def _render_page_png(page, dpi: int) -> bytes:
     return pixmap.tobytes("png")
 
 
+def _md_table_spans(page_md: str) -> List[Tuple[int, int]]:
+    """Return ``(start, end_exclusive)`` line spans matching ``_md_tables``."""
+    lines = (page_md or "").splitlines()
+    spans: List[Tuple[int, int]] = []
+    i = 0
+    while i < len(lines):
+        if not lines[i].strip().startswith("|"):
+            i += 1
+            continue
+        start = i
+        while i < len(lines) and lines[i].strip().startswith("|"):
+            i += 1
+        group = [ln.strip() for ln in lines[start:i]]
+        has_row = False
+        for line in group:
+            if re.fullmatch(r"\|?[\s:|-]+\|?", line) and "-" in line:
+                continue
+            body = line.strip("|")
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", body)]
+            if any(cells):
+                has_row = True
+                break
+        if has_row:
+            spans.append((start, i))
+    return spans
+
+
+def _replace_md_table_spans(page_md: str, replacements: Dict[int, str]) -> str:
+    """Replace only selected pipe-table line spans, leaving surrounding text untouched."""
+    lines = (page_md or "").splitlines()
+    spans = _md_table_spans(page_md)
+    if not spans or not replacements:
+        return page_md
+    out: List[str] = []
+    cursor = 0
+    for idx, (start, end) in enumerate(spans):
+        out.extend(lines[cursor:start])
+        if idx in replacements:
+            out.extend(replacements[idx].strip().splitlines())
+        else:
+            out.extend(lines[start:end])
+        cursor = end
+    out.extend(lines[cursor:])
+    return "\n".join(out)
+
+
+def _match_table_crop_bboxes(
+    page,
+    md_tables: Sequence[Any],
+    table_regions: Sequence[Dict[str, Any]],
+) -> Optional[Dict[int, Tuple[float, float, float, float]]]:
+    """Return ``{table_idx: bbox}`` only when ruled PDF tables map 1-to-1 to markdown tables."""
+    if not md_tables or not table_regions:
+        return None
+    page_rect = getattr(page, "rect", None)
+    page_height = float(getattr(page_rect, "height", 0.0) or 0.0)
+    if page_height <= 0.0:
+        return None
+    try:
+        found = page.find_tables(strategy="lines")
+    except Exception:
+        return None
+    raw_tables = getattr(found, "tables", None) or []
+    ruled: List[Tuple[float, float, float, float]] = []
+    for table in raw_tables:
+        bbox = getattr(table, "bbox", None)
+        if bbox is None or len(bbox) != 4:
+            continue
+        try:
+            rows = table.extract() or []
+        except Exception:
+            continue
+        ne = [r for r in rows if any(str(c or "").strip() for c in (r or []))]
+        if len(ne) < 2:
+            continue
+        height = float(bbox[3]) - float(bbox[1])
+        if height <= 0 or (height / page_height) >= 0.65:
+            continue
+        ruled.append((float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])))
+    if len(ruled) != len(md_tables):
+        return None
+    ruled.sort(key=lambda b: (b[1], b[0]))
+    mapping: Dict[int, Tuple[float, float, float, float]] = {}
+    for reg in table_regions:
+        idx = int(reg.get("index", -1))
+        if 0 <= idx < len(ruled):
+            mapping[idx] = ruled[idx]
+    return mapping or None
+
+
+def _render_bbox_png(
+    page,
+    bbox: Tuple[float, float, float, float],
+    dpi: int,
+    pad: float = 14.0,
+) -> bytes:
+    import pymupdf
+
+    r = page.rect
+    clip = pymupdf.Rect(
+        max(r.x0, bbox[0] - pad),
+        max(r.y0, bbox[1] - pad),
+        min(r.x1, bbox[2] + pad),
+        min(r.y1, bbox[3] + pad),
+    )
+    matrix = pymupdf.Matrix(dpi / 72.0, dpi / 72.0)
+    pixmap = page.get_pixmap(matrix=matrix, clip=clip, alpha=False)
+    return pixmap.tobytes("png")
+
+
 # ------------------------------------------------------------------ main entry
 def apply_ocr_branch(
     markdown: str,
@@ -935,8 +1427,6 @@ def apply_ocr_branch(
         logger.warning("Unknown OCR mode %r; using 'off'.", resolved_mode)
         resolved_mode = "off"
     if resolved_mode == "off":
-        return markdown, images, None
-    if not markdown:
         return markdown, images, None
 
     try:
@@ -1008,26 +1498,94 @@ def apply_ocr_branch(
                 page_meta.append(entry)
                 continue
 
-            # OCR this page; any error/timeout/too-slow/empty result falls back.
+            # Decide region-level table crop OCR vs full-page OCR.
+            pdf_text = page.get_text("text") or ""
+            empty_text_layer = "empty_text_layer" in evaluation["fired"]
+            fired_set = set(evaluation["fired"])
+            page_level_reasons = {
+                "empty_text_layer",
+                "unusual_fonts",
+                "garbled_text",
+                "reversed_reading_order",
+            }
+            sparse_reason_val = next(
+                (s["value"].get("reason") for s in evaluation["signals"] if s["name"] == "sparse_or_missing_table"),
+                None,
+            ) or ""
+            has_missing_or_form = (
+                "pdf_text_tables=" in sparse_reason_val
+                or "interleaved_form_columns" in sparse_reason_val
+            )
+            crop_map: Optional[Dict[int, Tuple[float, float, float, float]]] = None
+            if (
+                resolved_mode == "auto"
+                and not (fired_set & page_level_reasons)
+                and not has_missing_or_form
+                and evaluation["table_regions"]
+            ):
+                crop_map = _match_table_crop_bboxes(
+                    page, _md_tables(rule_body), evaluation["table_regions"]
+                )
+
+            # OCR cropped table(s) or full page; any error/timeout/too-slow/empty result falls back.
             started = time.monotonic()
             fallback_reason: Optional[str] = None
-            raw_output = ""
-            try:
-                png = _render_page_png(page, render_dpi)
-                raw_output = client.ocr_image(png) or ""
-            except (OcrTimeout, TimeoutError, socket.timeout) as exc:
-                fallback_reason = f"timeout:{exc}"
-            except OcrConfigError as exc:
-                fallback_reason = f"config_error:{exc}"
-            except Exception as exc:
-                fallback_reason = f"client_error:{type(exc).__name__}:{exc}"
-            elapsed = round(time.monotonic() - started, 4)
-            entry["ocr_seconds"] = elapsed
-            if fallback_reason is None and elapsed > budget:
-                fallback_reason = f"too_slow:{elapsed}s>{budget}s"
-            normalized = normalize_ocr_output(raw_output) if fallback_reason is None else ""
-            if fallback_reason is None and not normalized.strip():
-                fallback_reason = "empty_output"
+            normalized = ""
+            vn_info: Optional[Dict[str, Any]] = None
+            if crop_map:
+                entry["region"] = "table"
+                entry["crop_bboxes"] = {str(k): [round(v, 1) for v in b] for k, b in crop_map.items()}
+                replacements: Dict[int, str] = {}
+                try:
+                    for tbl_idx, bbox in crop_map.items():
+                        png = _render_bbox_png(page, bbox, render_dpi)
+                        raw_tbl = client.ocr_image(png, prompt=TABLE_OCR_PROMPT) or ""
+                        norm_tbl = normalize_ocr_output(raw_tbl)
+                        if not norm_tbl.strip():
+                            fallback_reason = "empty_output"
+                            break
+                        if is_vietnamese_text(pdf_text) or is_vietnamese_text(norm_tbl):
+                            norm_tbl, tbl_vn = merge_vietnamese_tables(norm_tbl, page, pdf_text)
+                            if vn_info is None:
+                                vn_info = tbl_vn
+                            else:
+                                vn_info["cells_total"] += tbl_vn.get("cells_total", 0)
+                                vn_info["cells_matched"] += tbl_vn.get("cells_matched", 0)
+                                vn_info["cells_unmatched"] += tbl_vn.get("cells_unmatched", 0)
+                                vn_info["ok"] = vn_info["cells_unmatched"] == 0
+                        replacements[tbl_idx] = norm_tbl
+                except (OcrTimeout, TimeoutError, socket.timeout) as exc:
+                    fallback_reason = f"timeout:{exc}"
+                except OcrConfigError as exc:
+                    fallback_reason = f"config_error:{exc}"
+                except Exception as exc:
+                    fallback_reason = f"client_error:{type(exc).__name__}:{exc}"
+                elapsed = round(time.monotonic() - started, 4)
+                entry["ocr_seconds"] = elapsed
+                if fallback_reason is None and elapsed > budget:
+                    fallback_reason = f"too_slow:{elapsed}s>{budget}s"
+                if fallback_reason is None:
+                    normalized = _replace_md_table_spans(rule_body, replacements)
+            else:
+                raw_output = ""
+                try:
+                    png = _render_page_png(page, render_dpi)
+                    raw_output = client.ocr_image(png) or ""
+                except (OcrTimeout, TimeoutError, socket.timeout) as exc:
+                    fallback_reason = f"timeout:{exc}"
+                except OcrConfigError as exc:
+                    fallback_reason = f"config_error:{exc}"
+                except Exception as exc:
+                    fallback_reason = f"client_error:{type(exc).__name__}:{exc}"
+                elapsed = round(time.monotonic() - started, 4)
+                entry["ocr_seconds"] = elapsed
+                if fallback_reason is None and elapsed > budget:
+                    fallback_reason = f"too_slow:{elapsed}s>{budget}s"
+                normalized = normalize_ocr_output(raw_output) if fallback_reason is None else ""
+                if fallback_reason is None and not normalized.strip():
+                    fallback_reason = "empty_output"
+                if fallback_reason is None and (is_vietnamese_text(pdf_text) or is_vietnamese_text(normalized)):
+                    normalized, vn_info = merge_vietnamese_tables(normalized, page, pdf_text)
 
             if fallback_reason is not None:
                 entry["action"] = "rule_fallback"
@@ -1036,12 +1594,22 @@ def apply_ocr_branch(
                 page_meta.append(entry)
                 continue
 
-            pdf_text = page.get_text("text") or ""
-            vn_info: Optional[Dict[str, Any]] = None
-            if is_vietnamese_text(pdf_text) or is_vietnamese_text(normalized):
-                normalized, vn_info = merge_vietnamese_tables(normalized, page, pdf_text)
             if vn_info is not None:
                 entry["vietnamese_merge"] = vn_info
+            gate = evaluate_ocr_quality_gate(
+                rule_body,
+                normalized,
+                pdf_text,
+                empty_text_layer=empty_text_layer,
+                vn_info=vn_info,
+            )
+            entry["quality_gate"] = gate
+            if resolved_mode == "auto" and not gate["passed"]:
+                entry["action"] = "rule_fallback"
+                entry["fallback_reason"] = f"quality_gate:{gate['reason']}"
+                entry["why_not"] = f"OCR rejected by quality gate: {gate['reason']}"
+                page_meta.append(entry)
+                continue
             lost_refs = _lost_image_refs(rule_body, normalized)
             if lost_refs:
                 normalized = normalized.rstrip("\n") + "\n\n" + "\n".join(dict.fromkeys(lost_refs))

@@ -178,15 +178,22 @@ def test_sparse_markdown_table_and_borderless_missing_table_trigger():
     ev = ocr_branch.evaluate_page_signals(sparse_md, page)
     assert "sparse_or_missing_table" in ev["fired"]
     assert ev["table_regions"]
-    # Borderless table found by PyMuPDF text strategy but absent from markdown.
+    # Ruled table found by PyMuPDF lines strategy but absent from markdown.
     page_with_table = FakePage(
         text="This page has enough text characters and words for the text signal.",
-        dict_tables=[[["Col A", "Col B"], ["1", "2"], ["3", "4"]]],
+        tables=[[["Col A", "Col B"], ["1", "2"], ["3", "4"]]],
     )
     clean_md = "<!-- PAGE 1 -->\n\nThis page has enough text characters and words.\n"
     ev2 = ocr_branch.evaluate_page_signals(clean_md, page_with_table)
     assert "sparse_or_missing_table" in ev2["fired"]
     assert ev2["signals"][1]["value"]["pdf_text_tables"] == 1
+    # Borderless text-strategy-only tables should not false-trigger on prose pages.
+    page_prose_only = FakePage(
+        text="This page has enough text characters and words for the text signal.",
+        dict_tables=[[["Col A", "Col B"], ["1", "2"], ["3", "4"]]],
+    )
+    ev3 = ocr_branch.evaluate_page_signals(clean_md, page_prose_only)
+    assert "sparse_or_missing_table" not in ev3["fired"]
 
 
 def test_merged_columns_signal_fires_and_triggers_alone():
@@ -493,3 +500,413 @@ def test_environment_timeout_and_dpi_are_read(monkeypatch):
     assert ocr_branch.get_timeout() == 12.5
     assert ocr_branch.get_max_seconds() == 9.0
     assert ocr_branch.get_dpi() == 200
+
+
+# ------------------------------------------------------------------ smart routing & quality gate
+def test_empty_markdown_scanned_pdf_triggers_ocr(tmp_path):
+    pdf = tmp_path / "empty_scan.pdf"
+    _make_pdf(pdf, [[]])
+    client = FakeClient(output="Scanned invoice total 100")
+    out, _, meta = ocr_branch.apply_ocr_branch("", str(pdf), client=client, mode="auto")
+    assert client.calls == 1
+    assert "Scanned invoice total 100" in out
+    assert meta is not None
+    assert meta["pages_ocr"] == [1]
+    assert "empty_text_layer" in meta["pages"][0]["reasons"]
+    assert meta["pages"][0]["quality_gate"]["passed"] is True
+
+
+def test_text_layer_corruption_signals_trigger_alone():
+    spans_bad = [
+        {"text": "\ue001\ue002\ue003\ue004\ue005\ue006", "font": "Wingdings"},
+        {"text": "normal body text here", "font": "Helvetica"},
+    ]
+    page_font = FakePage(
+        text="normal body text here \ue001\ue002\ue003\ue004\ue005\ue006",
+        spans=spans_bad,
+    )
+    ev_font = ocr_branch.evaluate_page_signals("normal body text here", page_font)
+    assert ev_font["fired"] == ["unusual_fonts"]
+    assert ev_font["score"] == pytest.approx(0.85)
+    assert ev_font["triggered"] is True
+
+    page_garbled = FakePage(
+        text="rOYaL BaNK xYzQ aBcDe tEsT atm",
+        spans=[{"text": "rOYaL BaNK xYzQ aBcDe tEsT atm", "font": "Helvetica"}],
+    )
+    ev_garbled = ocr_branch.evaluate_page_signals("rOYaL BaNK xYzQ aBcDe tEsT atm", page_garbled)
+    assert ev_garbled["fired"] == ["garbled_text"]
+    assert ev_garbled["score"] == pytest.approx(0.80)
+    assert ev_garbled["triggered"] is True
+
+
+def test_no_false_positives_for_banner_sparse_cols_wide_tables_and_list_resets():
+    page = FakePage(
+        text="This page has enough text characters and words for the text signal."
+    )
+    banner_and_sparse = (
+        "| TRANSACTIONS |  |  |  |  |\n"
+        "|---|---|---|---|---|\n"
+        "| Date | Description | Debits | Credits | Balance |\n"
+        "| 07/01 | Deposit |  | 100 | 100 |\n"
+        "| 07/02 | Fee | 10 |  | 90 |\n"
+        "| 07/03 | Deposit |  | 200 | 290 |\n"
+        "| 07/04 | Check | 50 |  | 240 |\n"
+    )
+    ev1 = ocr_branch.evaluate_page_signals(banner_and_sparse, page)
+    assert ev1["triggered"] is False
+
+    wide_table = (
+        "| C1 |  | C3 |  | C5 |  | C7 |  | C9 |\n"
+        "|---|---|---|---|---|---|---|---|---|\n"
+        "| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n"
+    )
+    ev2 = ocr_branch.evaluate_page_signals(wide_table, page)
+    assert ev2["triggered"] is False
+
+    list_resets = (
+        "1. First item in list A\n"
+        "2. Second item in list A\n"
+        "3. Third item in list A\n"
+        "1. First item in list B\n"
+        "2. Second item in list B\n"
+        "3. Third item in list B\n"
+        "1. First item in list C\n"
+        "2. Second item in list C\n"
+    )
+    ev3 = ocr_branch.evaluate_page_signals(list_resets, page)
+    assert "reversed_reading_order" not in ev3["fired"]
+
+
+def test_packed_cells_and_interleaved_form_lines_trigger():
+    page = FakePage(
+        text="This page has enough text characters and words for the text signal."
+    )
+    packed_md = (
+        "| Model | EN-DE | EN-FR | Cost |\n"
+        "|---|---|---|---|\n"
+        "| Deep-Att GNMT ConvS2S MoE | 24.6 25.16 26.03 27.10 extra numbers | 39.2 39.92 40.46 40.56 | 1.0 2.3 1.4 9.6 1.5 2.0 1.2 |\n"
+        "| Transformer Base Big Large | 27.3 28.4 29.1 30.2 extra numbers | 38.1 41.8 42.1 43.0 | 3.3 2.3 1.9 4.5 5.1 |\n"
+    )
+    ev1 = ocr_branch.evaluate_page_signals(packed_md, page)
+    assert "merged_columns" in ev1["fired"]
+    assert ev1["triggered"] is True
+
+    interleaved_md = (
+        "13. Số Invoice: ...... 14. Nước nhập khẩu: ...... 15. Số vận đơn: ......\n"
+        "17. Ghi chú của Tổ chức cấp C/O: ...... 18. Doanh nghiệp cam đoan: ......\n"
+    )
+    ev2 = ocr_branch.evaluate_page_signals(interleaved_md, page)
+    assert "sparse_or_missing_table" in ev2["fired"]
+    assert ev2["triggered"] is True
+
+
+def test_quality_gate_rejects_word_numeric_vn_and_col_collapse(tmp_path):
+    pdf_text = (
+        "Patient Yash M. Patel Age 21 PID 555 Dr. Hiren Shah "
+        "Values 12.5 5.2 57.5 87.75 27.2 32.8 13.6 9000 60 31"
+    )
+    rule_ok = (
+        "Patient Yash M. Patel Age 21 PID 555 Dr. Hiren Shah "
+        "| A | B |\n|---|---|\n| 12.5 5.2 57.5 | 87.75 27.2 32.8 13.6 9000 60 31 |"
+    )
+    ocr_dropped_header = "21 555 | A | B |\n|---|---|\n| 12.5 5.2 57.5 | 87.75 27.2 32.8 13.6 9000 60 31 |"
+    g1 = ocr_branch.evaluate_ocr_quality_gate(
+        rule_ok, ocr_dropped_header, pdf_text, empty_text_layer=False
+    )
+    assert g1["passed"] is False
+    assert g1["reason"].startswith("word_recall_drop:")
+
+    ocr_dropped_nums = (
+        "Patient Yash M. Patel Age 21 PID 555 Dr. Hiren Shah "
+        "Values 12.5 5.2 57.5"
+    )
+    g2 = ocr_branch.evaluate_ocr_quality_gate(
+        rule_ok, ocr_dropped_nums, pdf_text, empty_text_layer=False
+    )
+    assert g2["passed"] is False
+    assert g2["reason"].startswith("numeric_recall_drop:")
+
+    g3 = ocr_branch.evaluate_ocr_quality_gate(
+        rule_ok,
+        rule_ok,
+        pdf_text,
+        empty_text_layer=False,
+        vn_info={"applied": True, "cells_total": 10, "cells_unmatched": 5},
+    )
+    assert g3["passed"] is False
+    assert g3["reason"] == "vn_unmatched_ratio:5/10"
+
+    wide_rule = "| c1 | c2 | c3 | c4 | c5 | c6 |\n|---|---|---|---|---|---|\n| a | b | c | d | e | f |"
+    narrow_ocr = "| c1 | c2 |\n|---|---|\n| a b c | d e f |"
+    g4 = ocr_branch.evaluate_ocr_quality_gate(
+        wide_rule, narrow_ocr, "a b c d e f", empty_text_layer=False
+    )
+    assert g4["passed"] is False
+    assert g4["reason"] == "table_col_collapse:2<6"
+
+    # In auto mode, failed quality gate falls back cleanly to rule_body.
+    pdf = tmp_path / "gate.pdf"
+    _make_pdf(pdf, [[
+        "Patient Yash M. Patel Age 21 PID 555 Dr. Hiren Shah",
+        "Values 12.5 5.2 57.5 87.75 27.2 32.8 13.6 9000 60 31",
+    ]])
+    rule_md = (
+        "<!-- PAGE 1 -->\n\n"
+        "Patient Yash M. Patel Age 21 PID 555 Dr. Hiren Shah\n\n"
+        "| A | B |  |\n|---|---|---|\n| 12.5 5.2 57.5 | 87.75 27.2 |  |\n| 32.8 13.6 | 9000 60 | 31 |\n"
+    )
+    client = FakeClient(output="| A | B |\n|---|---|\n| 12.5 | 5.2 |")
+    out, _, meta = ocr_branch.apply_ocr_branch(rule_md, str(pdf), client=client, mode="auto")
+    assert client.calls == 1
+    assert out == rule_md
+    assert meta["pages"][0]["action"] == "rule_fallback"
+    assert meta["pages"][0]["fallback_reason"].startswith("quality_gate:")
+    assert meta["pages_fallback"] == [1]
+
+
+def test_vn_merge_strips_dot_leaders_and_reconciles_prose():
+    page = FakePage(
+        text=(
+            "13. Số Invoice: ……………….. 14. Nước nhập khẩu: ………………..\n"
+            "Doanh nghiệp chúng tôi xin cam đoan lô hàng khai báo chính xác."
+        )
+    )
+    ocr_md = (
+        "| 13. Só Invoice: ... | 14. Nuróc nhàp khãu: |\n"
+        "|---|---|\n"
+        "| 13. Số Invoice | 14. Nước nhập khẩu |\n\n"
+        "Doanh nghièp chúng tōi xin cam doan lô hàng khai báo chính xác.\n"
+    )
+    merged, info = ocr_branch.merge_vietnamese_tables(ocr_md, page, page.text)
+    assert "13. Số Invoice" in merged
+    assert "14. Nước nhập khẩu" in merged
+    assert "Doanh nghiệp chúng tôi xin cam đoan lô hàng khai báo chính xác." in merged
+    assert info["prose_matched"] >= 1
+    assert info["cells_unmatched"] == 0
+
+
+def test_parser_runs_postprocess_before_ocr_branch(tmp_path, monkeypatch):
+    from pdf_parser.TranVanMinhQuoc.PDFParser.HasTextLayer import pdf_parser as pp
+    from pdf_parser.TranVanMinhQuoc.PDFParser.Shared import ExtractionResult
+
+    monkeypatch.setenv(ocr_branch.ENV_MODE, "auto")
+    order = []
+
+    pdf = tmp_path / "order.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+
+    class FakeODL:
+        def convert(self, path):
+            return ExtractionResult(markdown="raw", images={}, page_count=1, metadata={})
+
+    def fake_post(md, json_data=None, pdf_path=None):
+        order.append("postprocess")
+        return "postprocessed"
+
+    def fake_ocr(md, pdf_path, images=None):
+        order.append(("ocr", md))
+        return md, images or {}, {"mode": "auto", "pages_ocr": [], "pages": []}
+
+    monkeypatch.setattr(pp.utils, "postprocess_opendataloader_markdown", fake_post)
+    monkeypatch.setattr(pp._ocr_branch, "apply_ocr_branch", fake_ocr)
+
+    parser = pp.PDFParser(
+        opendataloader_converter=FakeODL(),
+        engine="opendataloader",
+        caption_images=False,
+    )
+    parser.parse(str(pdf))
+    assert order == ["postprocess", ("ocr", "postprocessed")]
+
+
+# ------------------------------------------------------------------ v3 refinements
+def test_pdf_text_table_count_filters_sparse_borders_and_marker_cols():
+    # W-9 style single dominant column with sparse border columns -> rejected.
+    sparse_border = FakePage(
+        text="Enough text here to keep empty text layer false for testing.",
+        tables=[[
+            ["Form W-9 Request", "", "", "", ""],
+            ["Dept of Treasury", "", "to the", "", "IRS"],
+            ["Before you begin", "", "", "", ""],
+            ["Name of entity", "", "", "", ""],
+        ]],
+    )
+    assert ocr_branch._pdf_text_table_count(sparse_border) == 0
+
+    # 1-char marker column ("$", "-", "a", "b") should not count as active data.
+    marker_cols = FakePage(
+        text="Enough text here to keep empty text layer false for testing.",
+        tables=[[
+            ["", "", "a", "$", "-"],
+            ["", "", "b", "$", "-"],
+            ["", "", "c", "$", "-"],
+        ]],
+    )
+    assert ocr_branch._pdf_text_table_count(marker_cols) == 0
+
+    # Genuine 3-column data table -> accepted.
+    real_table = FakePage(
+        text="Enough text here to keep empty text layer false for testing.",
+        tables=[[
+            ["Date", "Description", "Amount"],
+            ["01/01", "Deposit", "100.00"],
+            ["01/02", "Fee", "5.00"],
+        ]],
+    )
+    assert ocr_branch._pdf_text_table_count(real_table) == 1
+
+
+def test_quality_gate_rejects_table_lost_for_medium_tables():
+    rule_md = (
+        "TOC line\n\n"
+        "| Sec | Title | Page | Note |\n"
+        "|---|---|---|---|\n"
+        "| 1.1 | Intro | 5 | ok |\n"
+    )
+    ocr_plain = "TOC line 1.1 Intro 5 ok"
+    gate = ocr_branch.evaluate_ocr_quality_gate(
+        rule_md, ocr_plain, "TOC line 1.1 Intro 5 ok", empty_text_layer=False
+    )
+    assert gate["passed"] is False
+    assert gate["reason"] == "table_lost:4->0"
+
+
+def test_region_level_table_crop_ocr_preserves_surrounding_prose(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    pdf = tmp_path / "crop.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=600, height=800)
+    page.insert_text((40, 40), "Clean intro paragraph before the table that stays untouched.")
+    # Draw a compact 3x3 ruled grid table (y=120..240 -> 15% of page height).
+    for y in (120, 160, 200, 240):
+        page.draw_line((40, y), (460, y))
+    for x in (40, 180, 320, 460):
+        page.draw_line((x, 120), (x, 240))
+    page.insert_text((50, 145), "Model")
+    page.insert_text((190, 145), "ScoreA")
+    page.insert_text((330, 145), "ScoreB")
+    page.insert_text((50, 185), "Alpha")
+    page.insert_text((190, 185), "10.1 10.2 10.3 10.4")
+    page.insert_text((330, 185), "20.1 20.2 20.3 20.4")
+    page.insert_text((50, 225), "Beta")
+    page.insert_text((190, 225), "30.1 30.2 30.3 30.4")
+    page.insert_text((330, 225), "40.1 40.2 40.3 40.4")
+    page.insert_text((40, 320), "Clean footer paragraph after the table that stays untouched.")
+    doc.save(str(pdf))
+    doc.close()
+
+    rule_md = (
+        "<!-- PAGE 1 -->\n\n"
+        "Clean intro paragraph before the table that stays untouched.\n\n"
+        "| Model | ScoreA | ScoreB |\n"
+        "|---|---|---|\n"
+        "| Alpha | 10.1 10.2 10.3 10.4 extra packed values | 20.1 20.2 20.3 20.4 extra packed values |\n"
+        "| Beta | 30.1 30.2 30.3 30.4 | 40.1 40.2 40.3 40.4 |\n\n"
+        "Clean footer paragraph after the table that stays untouched.\n"
+    )
+    ocr_table = (
+        "| Model | ScoreA | ScoreB |\n"
+        "|---|---|---|\n"
+        "| Alpha | 10.1 10.2 10.3 10.4 | 20.1 20.2 20.3 20.4 |\n"
+        "| Beta | 30.1 30.2 30.3 30.4 | 40.1 40.2 40.3 40.4 |\n"
+    )
+    client = FakeClient(output=ocr_table)
+    out, _, meta = ocr_branch.apply_ocr_branch(rule_md, str(pdf), client=client, mode="auto")
+    assert client.calls == 1
+    pmeta = meta["pages"][0]
+    assert pmeta["action"] == "ocr"
+    assert pmeta["region"] == "table"
+    assert "crop_bboxes" in pmeta
+    assert "Clean intro paragraph before the table that stays untouched." in out
+    assert "Clean footer paragraph after the table that stays untouched." in out
+
+
+def test_vn_merge_skips_symbols_avoids_truncation_and_restores_phrases():
+    page_text = (
+        "14. Nước nhập\n"
+        "18. Doanh nghiệp chúng tôi xin cam đoan lô hàng nói trên được khai báo\n"
+        "chính xác, đúng sự thực và phù hợp với quy định xuất xứ.\n"
+    )
+    page = FakePage(text=page_text)
+    ocr_md = (
+        "| ... | ☐ | 14. Nuróc nhàp khãu: |\n"
+        "|---|---|---|\n"
+        "| 18. Doanh nghièp chúng tōi xin cam doan lô hàng nói trēn dùyc khai báo chính xác, dúng sù thùc và phù hòp vói quy dình xuát xú. | - | Khác hẳn |\n"
+    )
+    merged, info = ocr_branch.merge_vietnamese_tables(ocr_md, page, page_text)
+    assert f"... {ocr_branch.OCR_UNMATCHED_MARKER}" not in merged
+    assert f"☐ {ocr_branch.OCR_UNMATCHED_MARKER}" not in merged
+    assert f"- {ocr_branch.OCR_UNMATCHED_MARKER}" not in merged
+    # Truncated "14. Nước nhập" must NOT replace full 4-word "14. Nuróc nhàp khãu:".
+    assert "| 14. Nước nhập |" not in merged
+    # Phrase-level restoration restores the merged Vietnamese sentence across lines.
+    assert "Doanh nghiệp chúng tôi xin cam đoan lô hàng nói trên được khai báo chính xác" in merged
+    assert info["cells_phrase_restored"] >= 1
+    # Unrelated cell still flagged unmatched.
+    assert f"Khác hẳn {ocr_branch.OCR_UNMATCHED_MARKER}" in merged
+
+
+def test_llama_client_retries_once_on_http_500(monkeypatch):
+    import urllib.error
+
+    calls = {"n": 0}
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(request, timeout=None):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise urllib.error.HTTPError(
+                request.full_url, 500, "Internal Error", None, None
+            )
+        return _Resp(
+            json.dumps({"choices": [{"message": {"content": "recovered"}}]}).encode()
+        )
+
+    monkeypatch.setattr(ocr_branch.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(ocr_branch.time, "sleep", lambda s: None)
+    client = ocr_branch.LlamaServerClient(url="http://127.0.0.1:8080", timeout=5.0)
+    assert client.ocr_image(b"img") == "recovered"
+    assert calls["n"] == 2
+
+
+def test_quality_gate_normalizes_latex_exponents_for_numeric_recall():
+    pdf_text = "Model BLEU Cost 1.0 1020 2.3 1019 1.4 1021 3.3 1018"
+    rule_md = (
+        "| Model | BLEU | Cost |\n"
+        "|---|---|---|\n"
+        "| A B | 1.0 2.3 1.4 3.3 | 1020 1019 1021 1018 |\n"
+    )
+    ocr_latex_ok = (
+        "| Model | BLEU | Cost |\n"
+        "|---|---|---|\n"
+        "| A | 1.0 | \\( {10}^{20} \\) |\n"
+        "| B | 2.3 | \\( 10^{19} \\) |\n"
+        "| C | 1.4 | \\( 10^21 \\) |\n"
+        "| D | 3.3 | \\( {10}^{18} \\) |\n"
+    )
+    g_ok = ocr_branch.evaluate_ocr_quality_gate(
+        rule_md, ocr_latex_ok, pdf_text, empty_text_layer=False
+    )
+    assert g_ok["passed"] is True
+    assert g_ok["ocr_num_recall"] == pytest.approx(1.0)
+
+    ocr_latex_wrong = (
+        "| Model | BLEU | Cost |\n"
+        "|---|---|---|\n"
+        "| A | 1.0 | \\( {10}^{18} \\) |\n"
+        "| B | 2.3 | \\( 10^{17} \\) |\n"
+        "| C | 1.4 | \\( 10^16 \\) |\n"
+        "| D | 3.3 | \\( {10}^{15} \\) |\n"
+    )
+    g_bad = ocr_branch.evaluate_ocr_quality_gate(
+        rule_md, ocr_latex_wrong, pdf_text, empty_text_layer=False
+    )
+    assert g_bad["passed"] is False
+    assert g_bad["reason"].startswith("numeric_recall_drop:")

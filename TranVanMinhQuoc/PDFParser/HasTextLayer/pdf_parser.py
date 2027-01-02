@@ -77,12 +77,16 @@ class PDFParser:
         self._engine = resolved
         self._config = cfg
 
+        postprocess_markdown = cfg.get("postprocess_markdown", postprocess_markdown)
+
         self._marker = marker_converter
         self._odl = opendataloader_converter
         if self._engine == "marker" and self._marker is None:
             self._marker = MarkerConverter()
         if self._engine == "opendataloader" and self._odl is None:
             odl_opts = dict(cfg.get("opendataloader") or {})
+            if postprocess_markdown:
+                odl_opts.setdefault("ocr_branch_enabled", False)
             self._odl = OpenDataLoaderConverter(**odl_opts)
 
         # The caption model loads lazily, only when an image needs a caption.
@@ -94,7 +98,6 @@ class PDFParser:
         if max_image_pixels is None:
             max_image_pixels = cfg.get("max_image_pixels", self.DEFAULT_MAX_IMAGE_PIXELS)
         caption_images = cfg.get("caption_images", caption_images)
-        postprocess_markdown = cfg.get("postprocess_markdown", postprocess_markdown)
 
         self._caption_images = bool(caption_images)
         self._postprocess_markdown = bool(postprocess_markdown)
@@ -349,7 +352,7 @@ class PDFParser:
             working_md = utils.postprocess_opendataloader_markdown(
                 working_md, json_data=json_data, pdf_path=pdf_path
             )
-        if self._engine == "marker" and _ocr_branch.is_active():
+        if _ocr_branch.is_active() and not extra_meta.get("ocr_branch"):
             try:
                 working_md, images, ocr_meta = _ocr_branch.apply_ocr_branch(
                     working_md, pdf_path, images=images
@@ -399,14 +402,23 @@ class PDFParser:
                 images = dict(getattr(result, "images", None) or {})
                 page_count = getattr(result, "page_count", None)
                 raw_md = result.markdown
+                result_meta = dict(getattr(result, "metadata", None) or {})
                 if self._postprocess_markdown:
                     raw_md = utils.postprocess_opendataloader_markdown(
                         raw_md, json_data=getattr(result, "json_data", None), pdf_path=path
                     )
+                if _ocr_branch.is_active() and not result_meta.get("ocr_branch"):
+                    try:
+                        raw_md, images, ocr_meta = _ocr_branch.apply_ocr_branch(
+                            raw_md, path, images=images
+                        )
+                        if ocr_meta is not None:
+                            result_meta["ocr_branch"] = ocr_meta
+                    except Exception as exc:
+                        logger.warning("OCR branch failed; keeping rule parse: %s", exc)
                 final_md = self._enrich_content(raw_md, images)
                 final_md = utils.clean_garbage_text(final_md)
                 metadata = self._metadata(page_count, images)
-                result_meta = dict(getattr(result, "metadata", None) or {})
                 if result_meta.get("ocr_branch"):
                     metadata["ocr_branch"] = result_meta["ocr_branch"]
                 outputs[path] = ParsedOutput(
