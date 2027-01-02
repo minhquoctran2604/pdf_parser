@@ -444,6 +444,17 @@ class OpenDataLoaderConverter:
             images.update(vector_images)
         except Exception as exc:
             logger.warning("Vector figure rendering failed: %s", exc)
+        try:
+            from . import ocr_branch
+
+            if ocr_branch.is_active():
+                markdown, images, ocr_meta = ocr_branch.apply_ocr_branch(
+                    markdown, str(pdf_path), images=images, out_dir=out_dir, stem=stem
+                )
+                if ocr_meta is not None:
+                    doc_meta["ocr_branch"] = ocr_meta
+        except Exception as exc:
+            logger.warning("OCR branch failed; keeping rule parse: %s", exc)
         doc_meta["output_dir"] = str(out_dir)
         logger.info(
             "OpenDataLoader: %s -> %d image(s), page_count=%s, tables_repaired=%s",

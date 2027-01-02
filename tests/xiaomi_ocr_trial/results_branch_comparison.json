@@ -1,0 +1,3146 @@
+{
+  "method": "Comparative measurement: rule parse vs selective OCR vs OCR-everything.\n\nUses ONLY existing recorded outputs and clearly labelled mocks:\n\n* normal parse = recorded rule-parse `cases/<id>/output.md` (REAL recorded output)\n* recorded Xiaomi-OCR-0 trial outputs in `tests/xiaomi_ocr_trial/outputs/`\n  (REAL recorded OCR output from the prior CPU trial, not re-run here)\n* MOCK OCR backend for pages with no recorded OCR output: it returns the rule\n  page text unchanged.  It measures pipeline behaviour only and makes NO model\n  quality claim.\n* time values are ESTIMATES built from the prior real trial page times\n  (56.39-90.30 s/page, mean 72.275 s/page) and peak RAM 2066.5 MB\n  (real measurement from the prior trial; not re-measured here).\n\nNo Java and no llama-server/model weights are available here, so no engine or\nmodel run happens in this script.",
+  "base": "pdf_parser_current.zip commit 48eb50c (bytes/hash verified)",
+  "engine_rerun": false,
+  "model_run": false,
+  "labels": {
+    "normal_parse": "REAL recorded rule output cases/<id>/output.md",
+    "selective_ocr": "decision logic (auto) page choice; selected pages use recorded Xiaomi OCR where available, else MOCK",
+    "ocr_everything": "all pages use recorded Xiaomi OCR where available, else MOCK",
+    "mock": "MOCK returns rule page text unchanged; pipeline behaviour only, NOT model quality",
+    "time_estimate": "ESTIMATE: rule seconds from recorded meta.json + ocr_pages * 72.275s/page (prior REAL trial range 56.39-90.3s/page)",
+    "ram_estimate": "ESTIMATE: adds prior REAL trial peak RSS 2066.5 MB for the OCR server"
+  },
+  "prior_trial_real_measurements": {
+    "source": "tests/xiaomi_ocr_trial/results.json",
+    "page_seconds": [
+      64.62,
+      90.3,
+      77.79,
+      56.39
+    ],
+    "seconds_per_page_range": [
+      56.39,
+      90.3
+    ],
+    "seconds_per_page_mean": 72.275,
+    "peak_rss_mb": 2066.5,
+    "server_boot_seconds": 1.53,
+    "dpi": 150
+  },
+  "decision_logic": {
+    "threshold": 0.75,
+    "weights": {
+      "empty_text_layer": 1.0,
+      "sparse_or_missing_table": 0.8,
+      "merged_columns": 0.8,
+      "reversed_reading_order": 0.8,
+      "unusual_fonts": 0.7,
+      "garbled_text": 0.5,
+      "false_headings": 0.6
+    },
+    "conditions": {
+      "empty_text_layer": "text_chars < 20 OR text_words < 3",
+      "sparse_or_missing_table": "markdown table: header_fill < 0.60 (cols>=3) OR data_fill < 0.45 (cols>4) OR empty_cols > 25% (cols>4); OR pdf_text_tables > md_tables",
+      "merged_columns": "md table cols>=3 and (empty header cell in a column with data OR data cells >= 50% empty in a column)",
+      "reversed_reading_order": ">=3 numbered markers on page and >=2 descents in their sequence",
+      "unusual_fonts": "symbol/dingbat/type3 or PUA/replacement glyph chars >= 5% of page chars (PDF spans) OR PUA/replacement >= 5% of markdown chars",
+      "garbled_text": ">=3 alphabetic tokens and >=10% of tokens have >=3 case alternations",
+      "false_headings": ">=1 markdown heading is false (numeric row, long sentence, TOC dots, page header/footer, code/math fragment) and false >= 34% of headings"
+    },
+    "trigger_rule": "sum(fired weights) capped at 1.0 >= 0.75"
+  },
+  "cases": {
+    "lab_report_cbc": {
+      "pages": 1,
+      "recorded_ocr_pages": [
+        1
+      ],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 3290,
+                "words": 254
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 1884,
+            "tables": 1,
+            "word_recall": {
+              "ref_words": 252,
+              "matched_words": 252,
+              "recall_%": 100.0
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.58,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 1.58,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [],
+          "page_sources": {
+            "1": "RULE"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 1884,
+            "tables": 1,
+            "word_recall": {
+              "ref_words": 252,
+              "matched_words": 252,
+              "recall_%": 100.0
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.58,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 1.58,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": true
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1
+          ],
+          "page_sources": {
+            "1": "REAL_RECORDED_XIAOMI"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 1405,
+            "tables": 1,
+            "word_recall": {
+              "ref_words": 252,
+              "matched_words": 199,
+              "recall_%": 78.97
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.58,
+            "ocr_pages": 1,
+            "ocr_seconds_mean": 72.28,
+            "ocr_seconds_range": [
+              56.39,
+              90.3
+            ],
+            "total_seconds_mean": 73.86,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    },
+    "cc_stmt_rbc": {
+      "pages": 1,
+      "recorded_ocr_pages": [
+        1
+      ],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 2486,
+                "words": 383
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 3,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 2692,
+            "tables": 3,
+            "word_recall": {
+              "ref_words": 440,
+              "matched_words": 423,
+              "recall_%": 96.14
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 1.78,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [],
+          "page_sources": {
+            "1": "RULE"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 2692,
+            "tables": 3,
+            "word_recall": {
+              "ref_words": 440,
+              "matched_words": 423,
+              "recall_%": 96.14
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 1.78,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": true
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1
+          ],
+          "page_sources": {
+            "1": "REAL_RECORDED_XIAOMI"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 2656,
+            "tables": 7,
+            "word_recall": {
+              "ref_words": 440,
+              "matched_words": 397,
+              "recall_%": 90.23
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 1,
+            "ocr_seconds_mean": 72.28,
+            "ocr_seconds_range": [
+              56.39,
+              90.3
+            ],
+            "total_seconds_mean": 74.06,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    },
+    "vn_co_form": {
+      "pages": 2,
+      "recorded_ocr_pages": [
+        1,
+        2
+      ],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1933,
+                "words": 318
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "pdf_text_tables=1 > md_tables=0",
+                "md_tables": 0,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 2,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1235,
+                "words": 211
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 3172,
+            "tables": 0,
+            "word_recall": {
+              "ref_words": 463,
+              "matched_words": 461,
+              "recall_%": 99.57
+            },
+            "ocr_unmatched_markers": 0,
+            "diacritic_recall": {
+              "ref_diacritic_words": 339,
+              "matched_exact": 338,
+              "recall_%": 99.71
+            }
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 1.78,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [
+            1
+          ],
+          "page_sources": {
+            "1": "REAL_RECORDED_XIAOMI",
+            "2": "RULE"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {
+            "1": {
+              "applied": true,
+              "threshold": 0.85,
+              "candidates": 43,
+              "cells_total": 52,
+              "cells_matched": 21,
+              "cells_unmatched": 31,
+              "unmatched_examples": [
+                {
+                  "ocr": "1. Mã só thúé cùa doanh nghièp ...",
+                  "best_ratio": 0.654
+                },
+                {
+                  "ocr": "Só C/O:...",
+                  "best_ratio": 0.421
+                },
+                {
+                  "ocr": "2. Kính gùi: (Tô chúrc cáp C/O)...",
+                  "best_ratio": 0.623
+                },
+                {
+                  "ocr": "...",
+                  "best_ratio": 0.0
+                },
+                {
+                  "ocr": "Đã dǎng ký Hò sò thuong nhân tài ...",
+                  "best_ratio": 0.637
+                }
+              ],
+              "matched_examples": [
+                {
+                  "ocr": "ĐON ĐÈ NGHÌ CÁP C/O Mâu...",
+                  "pdf": "ĐƠN ĐỀ NGHỊ CẤP C/O Mẫu……",
+                  "ratio": 0.945
+                },
+                {
+                  "ocr": "3. Hình thúrc cáp (dânh (Ô) vào ô thích hòp)",
+                  "pdf": "3. Hình thức cấp (đánh (Ö) vào ô thích hợp)",
+                  "ratio": 0.989
+                },
+                {
+                  "ocr": "£ Cáp C/O",
+                  "pdf": "£ Cấp C/O",
+                  "ratio": 1.0
+                }
+              ],
+              "ok": false,
+              "page_diacritic_recall_before_%": 26.53,
+              "page_diacritic_recall_after_%": 78.06,
+              "page_markers_after": 31
+            }
+          },
+          "metrics": {
+            "chars": 3412,
+            "tables": 1,
+            "word_recall": {
+              "ref_words": 463,
+              "matched_words": 392,
+              "recall_%": 84.67
+            },
+            "ocr_unmatched_markers": 31,
+            "diacritic_recall": {
+              "ref_diacritic_words": 339,
+              "matched_exact": 314,
+              "recall_%": 92.63
+            }
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 1,
+            "ocr_seconds_mean": 72.28,
+            "ocr_seconds_range": [
+              56.39,
+              90.3
+            ],
+            "total_seconds_mean": 74.06,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": false
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1,
+            2
+          ],
+          "page_sources": {
+            "1": "REAL_RECORDED_XIAOMI",
+            "2": "REAL_RECORDED_XIAOMI"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {
+            "1": {
+              "applied": true,
+              "threshold": 0.85,
+              "candidates": 43,
+              "cells_total": 52,
+              "cells_matched": 21,
+              "cells_unmatched": 31,
+              "unmatched_examples": [
+                {
+                  "ocr": "1. Mã só thúé cùa doanh nghièp ...",
+                  "best_ratio": 0.654
+                },
+                {
+                  "ocr": "Só C/O:...",
+                  "best_ratio": 0.421
+                },
+                {
+                  "ocr": "2. Kính gùi: (Tô chúrc cáp C/O)...",
+                  "best_ratio": 0.623
+                },
+                {
+                  "ocr": "...",
+                  "best_ratio": 0.0
+                },
+                {
+                  "ocr": "Đã dǎng ký Hò sò thuong nhân tài ...",
+                  "best_ratio": 0.637
+                }
+              ],
+              "matched_examples": [
+                {
+                  "ocr": "ĐON ĐÈ NGHÌ CÁP C/O Mâu...",
+                  "pdf": "ĐƠN ĐỀ NGHỊ CẤP C/O Mẫu……",
+                  "ratio": 0.945
+                },
+                {
+                  "ocr": "3. Hình thúrc cáp (dânh (Ô) vào ô thích hòp)",
+                  "pdf": "3. Hình thức cấp (đánh (Ö) vào ô thích hợp)",
+                  "ratio": 0.989
+                },
+                {
+                  "ocr": "£ Cáp C/O",
+                  "pdf": "£ Cấp C/O",
+                  "ratio": 1.0
+                }
+              ],
+              "ok": false,
+              "page_diacritic_recall_before_%": 26.53,
+              "page_diacritic_recall_after_%": 78.06,
+              "page_markers_after": 31
+            },
+            "2": {
+              "applied": true,
+              "threshold": 0.85,
+              "candidates": 30,
+              "cells_total": 18,
+              "cells_matched": 2,
+              "cells_unmatched": 16,
+              "unmatched_examples": [
+                {
+                  "ocr": "13. Só Invoice: ...",
+                  "best_ratio": 0.691
+                },
+                {
+                  "ocr": "14. Nuróc nhàp khãu:",
+                  "best_ratio": 0.788
+                },
+                {
+                  "ocr": "15. Só vân dōn: ...",
+                  "best_ratio": 0.551
+                },
+                {
+                  "ocr": "16. Só và ngày Tò khai Hài quan xuát khãu và nhūng khai báo khác (néu có):",
+                  "best_ratio": 0.806
+                },
+                {
+                  "ocr": "...",
+                  "best_ratio": 0.0
+                }
+              ],
+              "matched_examples": [
+                {
+                  "ocr": "(tiéng Việt và tiéng Anh)",
+                  "pdf": "(tiếng Việt và tiếng Anh)",
+                  "ratio": 1.0
+                },
+                {
+                  "ocr": "(Ghi nhu huông dān tài māt sau cùa C/O)",
+                  "pdf": "(Ghi như hướng dẫn tại mặt sau của",
+                  "ratio": 0.932
+                }
+              ],
+              "ok": false,
+              "page_diacritic_recall_before_%": 35.66,
+              "page_diacritic_recall_after_%": 43.36,
+              "page_markers_after": 16
+            }
+          },
+          "metrics": {
+            "chars": 3548,
+            "tables": 2,
+            "word_recall": {
+              "ref_words": 463,
+              "matched_words": 301,
+              "recall_%": 65.01
+            },
+            "ocr_unmatched_markers": 47,
+            "diacritic_recall": {
+              "ref_diacritic_words": 339,
+              "matched_exact": 252,
+              "recall_%": 74.34
+            }
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 1.78,
+            "ocr_pages": 2,
+            "ocr_seconds_mean": 144.55,
+            "ocr_seconds_range": [
+              112.78,
+              180.6
+            ],
+            "total_seconds_mean": 146.33,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    },
+    "datasheet_esp32": {
+      "pages": 13,
+      "recorded_ocr_pages": [],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 416,
+                "words": 59
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 2,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1555,
+                "words": 237
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 3,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#2: mostly_empty_column(col=0, fill=13/42)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 3,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 539,
+                "words": 87
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 4,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1436,
+                "words": 219
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 5,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1512,
+                "words": 231
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 6,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1554,
+                "words": 239
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 7,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1001,
+                "words": 171
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 8,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1695,
+                "words": 278
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": [
+                  {
+                    "heading": "2.5.1 Power Pins ESP32’s digital pins are divided into three different power dom",
+                    "why": "long_sentence"
+                  }
+                ]
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 9,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1087,
+                "words": 189
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 2,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#1: empty_header_with_data(col=4, filled=2)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 10,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 2440,
+                "words": 427
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 11,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1354,
+                "words": 199
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 2,
+                "pdf_text_tables": 2
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 12,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1172,
+                "words": 185
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 13,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 2081,
+                "words": 345
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 19429,
+            "tables": 16,
+            "word_recall": {
+              "ref_words": 3188,
+              "matched_words": 3003,
+              "recall_%": 94.2
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 9.64,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 9.64,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [
+            2,
+            9
+          ],
+          "page_sources": {
+            "1": "RULE",
+            "2": "MOCK",
+            "3": "RULE",
+            "4": "RULE",
+            "5": "RULE",
+            "6": "RULE",
+            "7": "RULE",
+            "8": "RULE",
+            "9": "MOCK",
+            "10": "RULE",
+            "11": "RULE",
+            "12": "RULE",
+            "13": "RULE"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 19429,
+            "tables": 16,
+            "word_recall": {
+              "ref_words": 3188,
+              "matched_words": 3003,
+              "recall_%": 94.2
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 9.64,
+            "ocr_pages": 2,
+            "ocr_seconds_mean": 144.55,
+            "ocr_seconds_range": [
+              112.78,
+              180.6
+            ],
+            "total_seconds_mean": 154.19,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": true
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "page_sources": {
+            "1": "MOCK",
+            "2": "MOCK",
+            "3": "MOCK",
+            "4": "MOCK",
+            "5": "MOCK",
+            "6": "MOCK",
+            "7": "MOCK",
+            "8": "MOCK",
+            "9": "MOCK",
+            "10": "MOCK",
+            "11": "MOCK",
+            "12": "MOCK",
+            "13": "MOCK"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 19430,
+            "tables": 16,
+            "word_recall": {
+              "ref_words": 3188,
+              "matched_words": 3003,
+              "recall_%": 94.2
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 9.64,
+            "ocr_pages": 13,
+            "ocr_seconds_mean": 939.58,
+            "ocr_seconds_range": [
+              733.07,
+              1173.9
+            ],
+            "total_seconds_mean": 949.22,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    },
+    "bank_stmt_carson": {
+      "pages": 6,
+      "recorded_ocr_pages": [],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1318,
+                "words": 180
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#2: header_fill=0.20<0.60 (cols=5)",
+                "md_tables": 3,
+                "pdf_text_tables": 3
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#1: mostly_empty_column(col=4, fill=1/3)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 2,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 2044,
+                "words": 293
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: header_fill=0.20<0.60 (cols=5)",
+                "md_tables": 2,
+                "pdf_text_tables": 2
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: empty_header_with_data(col=1, filled=35)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 3,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 790,
+                "words": 99
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: header_fill=0.14<0.60 (cols=7)",
+                "md_tables": 2,
+                "pdf_text_tables": 2
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: empty_header_with_data(col=1, filled=3)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 4,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 1301,
+                "words": 199
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: header_fill=0.50<0.60 (cols=4)",
+                "md_tables": 1,
+                "pdf_text_tables": 2
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: empty_header_with_data(col=1, filled=10)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 5,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 384,
+                "words": 62
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 1,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: mostly_empty_column(col=3, fill=2/4)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 6,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 7698,
+                "words": 1308
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 15879,
+            "tables": 9,
+            "word_recall": {
+              "ref_words": 2477,
+              "matched_words": 2431,
+              "recall_%": 98.14
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 6.47,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 6.47,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "page_sources": {
+            "1": "MOCK",
+            "2": "MOCK",
+            "3": "MOCK",
+            "4": "MOCK",
+            "5": "MOCK",
+            "6": "RULE"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 15879,
+            "tables": 9,
+            "word_recall": {
+              "ref_words": 2477,
+              "matched_words": 2431,
+              "recall_%": 98.14
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 6.47,
+            "ocr_pages": 5,
+            "ocr_seconds_mean": 361.38,
+            "ocr_seconds_range": [
+              281.95,
+              451.5
+            ],
+            "total_seconds_mean": 367.85,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": true
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "page_sources": {
+            "1": "MOCK",
+            "2": "MOCK",
+            "3": "MOCK",
+            "4": "MOCK",
+            "5": "MOCK",
+            "6": "MOCK"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 15880,
+            "tables": 9,
+            "word_recall": {
+              "ref_words": 2477,
+              "matched_words": 2431,
+              "recall_%": 98.14
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 6.47,
+            "ocr_pages": 6,
+            "ocr_seconds_mean": 433.65,
+            "ocr_seconds_range": [
+              338.34,
+              541.8
+            ],
+            "total_seconds_mean": 440.12,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    },
+    "tax_form_w4": {
+      "pages": 8,
+      "recorded_ocr_pages": [],
+      "decisions": [
+        {
+          "page": 1,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 4818,
+                "words": 847
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#1: header_fill=0.50<0.60 (cols=4)",
+                "md_tables": 2,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#0: mostly_empty_column(col=3, fill=1/4)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 2,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 44,
+                "words": 7
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 3,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 7352,
+                "words": 1257
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 4,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 3804,
+                "words": 758
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 5,
+          "score": 0,
+          "triggered": false,
+          "fired": [],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 4184,
+                "words": 989
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null,
+                "md_tables": 0,
+                "pdf_text_tables": 0
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": "score=0.00 < threshold=0.75; fired=none"
+        },
+        {
+          "page": 6,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 3837,
+                "words": 887
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "pdf_text_tables=1 > md_tables=0",
+                "md_tables": 0,
+                "pdf_text_tables": 1
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 7,
+          "score": 0.8,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 6318,
+                "words": 1281
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "pdf_text_tables=2 > md_tables=1",
+                "md_tables": 1,
+                "pdf_text_tables": 2
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        },
+        {
+          "page": 8,
+          "score": 1.0,
+          "triggered": true,
+          "fired": [
+            "sparse_or_missing_table",
+            "merged_columns"
+          ],
+          "signals": [
+            {
+              "name": "empty_text_layer",
+              "fired": false,
+              "weight": 1.0,
+              "value": {
+                "chars": 5139,
+                "words": 821
+              }
+            },
+            {
+              "name": "sparse_or_missing_table",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#1: empty_cols=7>3 (cols=13)",
+                "md_tables": 20,
+                "pdf_text_tables": 3
+              }
+            },
+            {
+              "name": "merged_columns",
+              "fired": true,
+              "weight": 0.8,
+              "value": {
+                "reason": "table#16: mostly_empty_column(col=7, fill=1/2)"
+              }
+            },
+            {
+              "name": "reversed_reading_order",
+              "fired": false,
+              "weight": 0.8,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "unusual_fonts",
+              "fired": false,
+              "weight": 0.7,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "garbled_text",
+              "fired": false,
+              "weight": 0.5,
+              "value": {
+                "reason": null
+              }
+            },
+            {
+              "name": "false_headings",
+              "fired": false,
+              "weight": 0.6,
+              "value": {
+                "reason": null,
+                "headings": []
+              }
+            }
+          ],
+          "why_not": null
+        }
+      ],
+      "variants": {
+        "normal_parse": {
+          "source": "REAL recorded rule output",
+          "metrics": {
+            "chars": 36075,
+            "tables": 23,
+            "word_recall": {
+              "ref_words": 6486,
+              "matched_words": 6459,
+              "recall_%": 99.58
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 10.42,
+            "ocr_pages": 0,
+            "ocr_seconds_mean": 0.0,
+            "ocr_seconds_range": [
+              0.0,
+              0.0
+            ],
+            "total_seconds_mean": 10.42,
+            "added_peak_ram_mb": 2066.5
+          }
+        },
+        "selective_ocr_auto": {
+          "source": "auto decision logic",
+          "selected_pages": [
+            1,
+            6,
+            7,
+            8
+          ],
+          "page_sources": {
+            "1": "MOCK",
+            "2": "RULE",
+            "3": "RULE",
+            "4": "RULE",
+            "5": "RULE",
+            "6": "MOCK",
+            "7": "MOCK",
+            "8": "MOCK"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 36076,
+            "tables": 23,
+            "word_recall": {
+              "ref_words": 6486,
+              "matched_words": 6459,
+              "recall_%": 99.58
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 10.42,
+            "ocr_pages": 4,
+            "ocr_seconds_mean": 289.1,
+            "ocr_seconds_range": [
+              225.56,
+              361.2
+            ],
+            "total_seconds_mean": 299.52,
+            "added_peak_ram_mb": 2066.5
+          },
+          "identical_to_normal": false
+        },
+        "ocr_everything_always": {
+          "source": "always mode",
+          "selected_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "page_sources": {
+            "1": "MOCK",
+            "2": "MOCK",
+            "3": "MOCK",
+            "4": "MOCK",
+            "5": "MOCK",
+            "6": "MOCK",
+            "7": "MOCK",
+            "8": "MOCK"
+          },
+          "quality_source": "REAL recorded OCR where page_sources=REAL_RECORDED_XIAOMI; MOCK elsewhere",
+          "vietnamese_merge": {},
+          "metrics": {
+            "chars": 36076,
+            "tables": 23,
+            "word_recall": {
+              "ref_words": 6486,
+              "matched_words": 6459,
+              "recall_%": 99.58
+            },
+            "ocr_unmatched_markers": 0
+          },
+          "time": {
+            "label": "ESTIMATE",
+            "rule_seconds_recorded": 10.42,
+            "ocr_pages": 8,
+            "ocr_seconds_mean": 578.2,
+            "ocr_seconds_range": [
+              451.12,
+              722.4
+            ],
+            "total_seconds_mean": 588.62,
+            "added_peak_ram_mb": 2066.5
+          }
+        }
+      }
+    }
+  },
+  "off_mode_regression_check": {
+    "cases": {
+      "arxiv_attention": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "bank_stmt_carson": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "bank_stmt_cibc": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "cc_stmt_rbc": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "datasheet_esp32": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "datasheet_pico": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "invoice_en": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "lab_report_cbc": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "lease_agreement": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "resume_brockport": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "resume_yorku": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "tax_form_w4": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "tax_form_w9": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "vn_co_form": {
+        "byte_identical": true,
+        "metadata": null
+      },
+      "vn_labor_contract": {
+        "byte_identical": true,
+        "metadata": null
+      }
+    },
+    "all_byte_identical": true,
+    "note": "off mode returns the recorded markdown byte-identical and no OCR metadata"
+  }
+}

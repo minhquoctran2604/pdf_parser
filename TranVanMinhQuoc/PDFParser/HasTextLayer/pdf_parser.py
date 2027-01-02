@@ -22,12 +22,14 @@ from PIL import Image as PILImage
 
 try:  # imported as a package (pdf_parser.TranVanMinhQuoc.PDFParser.HasTextLayer.pdf_parser)
     from ..Shared import MarkerConverter, OpenDataLoaderConverter, QwenCaptioner
+    from ..Shared import ocr_branch as _ocr_branch
     from .models import ParsedOutput
     from . import utils
     from . import formula_ocr as _formula_ocr
 except ImportError:  # run as a plain module/script from HasTextLayer/ or with PDFParser/ on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from Shared import MarkerConverter, OpenDataLoaderConverter, QwenCaptioner
+    from Shared import ocr_branch as _ocr_branch
     from models import ParsedOutput
     import utils
     try:
@@ -169,14 +171,15 @@ class PDFParser:
 
     def _extract_opendataloader(
         self, pdf_path: str
-    ) -> Tuple[str, Dict[str, PILImage.Image], Optional[int], Dict[str, Any]]:
+    ) -> Tuple[str, Dict[str, PILImage.Image], Optional[int], Dict[str, Any], Dict[str, Any]]:
         logger.info("[Step 1] Extracting structure with OpenDataLoader: %s", Path(pdf_path).name)
         result = self._odl.convert(pdf_path)
         images = dict(getattr(result, "images", None) or {})
         page_count = getattr(result, "page_count", None)
         json_data = getattr(result, "json_data", None) or {}
+        extra_meta = dict(getattr(result, "metadata", None) or {})
         logger.info("Extracted %d image(s), page_count=%s.", len(images), page_count)
-        return result.markdown, images, page_count, json_data
+        return result.markdown, images, page_count, json_data, extra_meta
 
     def _captioning_active(self) -> bool:
         """True when captioning is enabled and the captioner can run."""
@@ -332,10 +335,11 @@ class PDFParser:
         gc.collect()
 
         json_data: Dict[str, Any] = {}
+        extra_meta: Dict[str, Any] = {}
         if self._engine == "marker":
             raw_md, images, page_count = self._extract_marker(pdf_path)
         else:
-            raw_md, images, page_count, json_data = self._extract_opendataloader(pdf_path)
+            raw_md, images, page_count, json_data, extra_meta = self._extract_opendataloader(pdf_path)
 
         self._empty_cuda_cache()
         gc.collect()
@@ -345,6 +349,15 @@ class PDFParser:
             working_md = utils.postprocess_opendataloader_markdown(
                 working_md, json_data=json_data, pdf_path=pdf_path
             )
+        if self._engine == "marker" and _ocr_branch.is_active():
+            try:
+                working_md, images, ocr_meta = _ocr_branch.apply_ocr_branch(
+                    working_md, pdf_path, images=images
+                )
+                if ocr_meta is not None:
+                    extra_meta["ocr_branch"] = ocr_meta
+            except Exception as exc:
+                logger.warning("OCR branch failed; keeping rule parse: %s", exc)
         if _formula_ocr is not None and _formula_ocr.is_enabled():
             working_md = _formula_ocr.annotate_formula_images(working_md, images)
         final_md = self._enrich_content(working_md, images)
@@ -354,12 +367,15 @@ class PDFParser:
             "Finished: %s (engine=%s, page_count=%s, image_count=%d)",
             Path(pdf_path).name, self._engine, page_count, len(images),
         )
+        metadata = self._metadata(page_count, images)
+        if extra_meta.get("ocr_branch"):
+            metadata["ocr_branch"] = extra_meta["ocr_branch"]
         return ParsedOutput(
             source_path=pdf_path,
             raw_markdown=raw_md,
             enriched_markdown=final_md,
             images=images,
-            metadata=self._metadata(page_count, images),
+            metadata=metadata,
         )
 
     def parse_many(self, pdf_paths: Iterable[str]) -> Dict[str, Optional[ParsedOutput]]:
@@ -389,12 +405,16 @@ class PDFParser:
                     )
                 final_md = self._enrich_content(raw_md, images)
                 final_md = utils.clean_garbage_text(final_md)
+                metadata = self._metadata(page_count, images)
+                result_meta = dict(getattr(result, "metadata", None) or {})
+                if result_meta.get("ocr_branch"):
+                    metadata["ocr_branch"] = result_meta["ocr_branch"]
                 outputs[path] = ParsedOutput(
                     source_path=path,
                     raw_markdown=result.markdown,
                     enriched_markdown=final_md,
                     images=images,
-                    metadata=self._metadata(page_count, images),
+                    metadata=metadata,
                 )
             return outputs
 
