@@ -293,12 +293,22 @@ def _pdf_table_quality_ok(rows: List[List[str]], ncols: int) -> bool:
     """Reject sparse merged-cell misdetections from PyMuPDF find_tables."""
     if not rows or ncols < 2:
         return False
-    header = list(rows[0]) + [""] * (ncols - len(rows[0]))
+    header_idx = 0
+    r0 = list(rows[0]) + [""] * (ncols - len(rows[0]))
+    r0_filled = sum(1 for c in r0 if str(c).strip())
+    # Allow a merged title/banner row above the real column header row
+    # (e.g. "TRANSACTIONS" spanning all columns, or title + account metadata).
+    if len(rows) >= 3 and ncols >= 3 and (r0_filled == 1 or (r0_filled == 2 and ncols >= 5)):
+        r1 = list(rows[1]) + [""] * (ncols - len(rows[1]))
+        r1_filled = sum(1 for c in r1 if str(c).strip())
+        if r1_filled >= max(2, int(0.6 * ncols + 0.999)):
+            header_idx = 1
+    header = list(rows[header_idx]) + [""] * (ncols - len(rows[header_idx]))
     header_filled = sum(1 for c in header if str(c).strip())
     if header_filled < max(2, int(0.6 * ncols + 0.999)):
         return False
     if ncols > 4:
-        data = rows[1:]
+        data = rows[header_idx + 1:]
         if not data:
             return False
         filled = sum(

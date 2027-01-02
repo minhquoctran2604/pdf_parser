@@ -834,15 +834,19 @@ def _drop_duplicate_blocks(markdown: str) -> str:
     return text
 
 
-_CASE_TOKEN_RE = re.compile(r"[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ0-9'’\-]*")
+_CASE_TOKEN_RE = re.compile(r"[A-Za-z0-9À-ỹ][A-Za-zÀ-ỹ0-9'’\-_]*")
 
 
 def _looks_case_garbled(token: str) -> bool:
-    if len(token) < 2 or not token.isalpha():
-        return False
-    if token.islower() or token.isupper():
-        return False
-    return not (token[0].isupper() and token[1:].islower())
+    for part in re.split(r"[-'’_]", token):
+        letters = "".join(ch for ch in part if ch.isalpha())
+        if len(letters) < 2:
+            continue
+        if letters.islower() or letters.isupper():
+            continue
+        if not (letters[0].isupper() and letters[1:].islower()):
+            return True
+    return False
 
 
 def _align_case_with_pdf(markdown: str, pdf_path) -> str:
@@ -851,8 +855,11 @@ def _align_case_with_pdf(markdown: str, pdf_path) -> str:
     Some PDFs encode mixed case with per-character fonts; OpenDataLoader then
     emits ``HeatHer SmitH`` while PyMuPDF reads ``Heather Smith``. For every
     word whose case looks garbled, the majority surface form of the same
-    case-insensitive word in the PDF text layer is used. Words that already
-    look normal, and words that match the PDF form, are left unchanged.
+    case-insensitive word in the PDF text layer is used. When a document shows
+    clear per-character case corruption (>= 3 distinct garbled alpha tokens
+    that differ from the PDF), multi-character tokens whose PDF surface form is
+    100% unanimous (e.g. postal codes ``2e6`` -> ``2E6`` or acronyms ``atm`` ->
+    ``ATM``) are also aligned.
     """
     if not pdf_path:
         return markdown
@@ -864,6 +871,8 @@ def _align_case_with_pdf(markdown: str, pdf_path) -> str:
             for page in doc:
                 for m in _CASE_TOKEN_RE.finditer(page.get_text("text") or ""):
                     tok = m.group(0)
+                    if not any(ch.isalpha() for ch in tok):
+                        continue
                     key = tok.lower()
                     bucket = counts.setdefault(key, Counter())
                     bucket[tok] += 1
@@ -872,16 +881,34 @@ def _align_case_with_pdf(markdown: str, pdf_path) -> str:
     if not counts:
         return markdown
     preferred = {k: c.most_common(1)[0][0] for k, c in counts.items()}
+    unanimous = {k: next(iter(c)) for k, c in counts.items() if len(c) == 1}
     if not preferred:
         return markdown
 
+    # Count distinct pure-alpha garbled tokens so normal documents with
+    # camelCase identifiers or hyphenated Title-Case are never touched.
+    garbled_keys = set()
+    for m in _CASE_TOKEN_RE.finditer(markdown or ""):
+        tok = m.group(0)
+        if tok.isalpha() and _looks_case_garbled(tok):
+            want = preferred.get(tok.lower())
+            if want and want != tok:
+                garbled_keys.add(tok.lower())
+                if len(garbled_keys) >= 3:
+                    break
+    doc_is_garbled = len(garbled_keys) >= 3
+
     def _replace_token(m: re.Match) -> str:
         tok = m.group(0)
-        if not _looks_case_garbled(tok):
+        if _looks_case_garbled(tok):
+            want = preferred.get(tok.lower())
+            if want and want != tok:
+                return want
             return tok
-        want = preferred.get(tok.lower())
-        if want and want != tok:
-            return want
+        if doc_is_garbled and len(tok) >= 2 and any(ch.isalpha() for ch in tok):
+            want = unanimous.get(tok.lower())
+            if want and want != tok:
+                return want
         return tok
 
     out = []
@@ -3567,6 +3594,37 @@ def _repair_sparse_markdown_tables(markdown: str) -> str:
                                 changed = True
                                 continue
                         c += 1
+                # Split a data row where every cell packs two identically-typed
+                # atomic values (number, currency, or short date) stacked on one
+                # line, e.g. "| 1.99 3.99 | $6,000.00 $1,000.00 | Aug 10/09 Sep 20/09 |".
+                if width >= 3 and len(rows) >= 3:
+                    _atom_patterns = (
+                        re.compile(r"^([+-]?\$?\d[\d,]*(?:\.\d+)?%?)\s+([+-]?\$?\d[\d,]*(?:\.\d+)?%?)$"),
+                        re.compile(r"^([A-Z][a-z]{2}\s+\d{1,2}/\d{2,4})\s+([A-Z][a-z]{2}\s+\d{1,2}/\d{2,4})$"),
+                        re.compile(r"^(\d{1,2}/\d{1,2}/\d{2,4})\s+(\d{1,2}/\d{1,2}/\d{2,4})$"),
+                    )
+
+                    def _split_pair(cell_val: str):
+                        s = cell_val.strip()
+                        if not s:
+                            return None
+                        for pat in _atom_patterns:
+                            m = pat.match(s)
+                            if m:
+                                return (m.group(1), m.group(2))
+                        return None
+
+                    expanded = [rows[0]]
+                    for r in rows[1:]:
+                        pairs = [_split_pair(c) for c in r]
+                        if all(p is not None for p in pairs):
+                            expanded.append([p[0] for p in pairs])
+                            expanded.append([p[1] for p in pairs])
+                            changed = True
+                        else:
+                            expanded.append(r)
+                    if changed:
+                        rows = expanded
                 if changed:
                     out.append("| " + " | ".join(rows[0]) + " |\n")
                     out.append("|" + "|".join(["---"] * width) + "|\n")

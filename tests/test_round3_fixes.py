@@ -229,3 +229,50 @@ def test_formula_ocr_missing_models_returns_input_unchanged(monkeypatch, tmp_pat
     img = Image.new("RGB", (20, 20), "white")
     md = "<!-- PAGE 1 -->\n\n![img](fig.png)\n"
     assert formula_ocr.annotate_formula_images(md, {"fig.png": img}) == md
+
+
+# ----------------------------------------- banner-row tables, stacked rows, case
+def test_quality_gate_accepts_banner_title_row_above_real_header():
+    banner_rows = [
+        ["TRANSACTIONS", "", "", "", ""],
+        ["Date", "Description", "Debits", "Credits", "Balance"],
+        ["07/01/2019", "Deposit", "", "$209.54", "$654.82"],
+        ["07/02/2019", "ACH Debit", "$21.70", "", "$633.12"],
+    ]
+    assert tf._pdf_table_quality_ok(banner_rows, 5) is True
+    # Sparse 12-col merged-cell misdetection (4/12 header cells) stays rejected.
+    sparse_esp32 = [
+        ["Name", "No.", "Type", "Function", "", "", "", "", "", "", "", ""],
+        ["VDDA", "1", "P", "Analog", "", "", "", "", "", "", "", ""],
+        ["LNA_IN", "2", "I/O", "RF", "", "", "", "", "", "", "", ""],
+    ]
+    assert tf._pdf_table_quality_ok(sparse_esp32, 12) is False
+
+
+def test_stacked_two_row_table_cells_are_split():
+    md = (
+        "| Rate (%) | Remaining Balance | Expiry Date |\n"
+        "|---|---|---|\n"
+        "| 1.99 3.99 | $6,000.00 $1,000.00 | Aug 10/09 Sep 20/09 |\n"
+        "| 5.90 | $4,000.00 | Mar 30/10 |\n"
+    )
+    out = utils._repair_sparse_markdown_tables(md)
+    assert "| 1.99 | $6,000.00 | Aug 10/09 |" in out
+    assert "| 3.99 | $1,000.00 | Sep 20/09 |" in out
+    assert "| 5.90 | $4,000.00 | Mar 30/10 |" in out
+
+
+def test_align_case_fixes_alphanumeric_codes_on_garbled_doc(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    pdf = tmp_path / "stmt.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=300)
+    page.insert_text((40, 60), "Dr. Heather Smith RBC Royal Bank ATM M5W 2E6 V5T 3C2")
+    doc.save(str(pdf))
+    doc.close()
+    garbled = "Dr. HeatHer SmitH rBC rOYaL BaNK atm m5W 2e6 V5t 3C2"
+    out = utils._align_case_with_pdf(garbled, str(pdf))
+    assert "Heather Smith" in out
+    assert "M5W 2E6" in out
+    assert "V5T 3C2" in out
+    assert "ATM" in out

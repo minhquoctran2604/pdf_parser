@@ -2,7 +2,7 @@
   "case": "bank_stmt_carson",
   "engine": "opendataloader",
   "page_count": 6,
-  "chars": 14198,
+  "chars": 15879,
   "image_count": 6,
   "image_refs_in_markdown": 6,
   "image_buckets": {
@@ -10,5 +10,5 @@
     "32_63": 1,
     "ge64": 4
   },
-  "seconds": 6.61
+  "seconds": 6.47
 }

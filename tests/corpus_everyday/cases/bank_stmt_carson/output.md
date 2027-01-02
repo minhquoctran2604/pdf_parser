@@ -40,182 +40,111 @@ Credits $18,041.50
 
 TRANSACTIONS
 
-## Date Description Debits Credits Balance
-
-- 06/28/2019 Previous Balance $445.28
-- 07/01/2019 Deposit = 131 $209.54 $654.82 07/01/2019 Deposit = 131 $389.77 $1,044.59 07/01/2019 Deposit = 131
-
-  - 07/01/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-  $21.70 $1,308.47
-
-  - 07/02/2019 Deposit = 131 $76.02 $1,384.49
-  - 07/03/2019 Deposit = 131 $74.00 $1,458.49 07/03/2019 DEPOSIT CORRECTION CREDIT 07/03/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE
-
-$285.58 $1,330.17
-
-$13.04 $1,471.53
-
-NBR 131
-
-$714.56 $756.97
-
-07/05/2019 Deposit = 131 $97.80 $854.77 07/05/2019 Deposit = 131 $132.90 $987.67
-
-- 07/08/2019 Deposit = 131 $141.19 $1,128.86 07/08/2019 Deposit = 131 $208.45 $1,337.31
-
-- 07/08/2019 Deposit = 131 $296.76 $1,634.07
+| TRANSACTIONS |  |  |  |  |
+|---|---|---|---|---|
+| Date | Description | Debits | Credits | Balance |
+| 06/28/2019 | Previous Balance |  |  | $445.28 |
+| 07/01/2019 | Deposit = 131 |  | $209.54 | $654.82 |
+| 07/01/2019 | Deposit = 131 |  | $389.77 | $1,044.59 |
+| 07/01/2019 | Deposit = 131 |  | $285.58 | $1,330.17 |
+| 07/01/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $21.70 |  | $1,308.47 |
+| 07/02/2019 | Deposit = 131 |  | $76.02 | $1,384.49 |
+| 07/03/2019 | Deposit = 131 |  | $74.00 | $1,458.49 |
+| 07/03/2019 | DEPOSIT CORRECTION CREDIT |  | $13.04 | $1,471.53 |
+| 07/03/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $714.56 |  | $756.97 |
+| 07/05/2019 | Deposit = 131 |  | $97.80 | $854.77 |
+| 07/05/2019 | Deposit = 131 |  | $132.90 | $987.67 |
+| 07/08/2019 | Deposit = 131 |  | $141.19 | $1,128.86 |
+| 07/08/2019 | Deposit = 131 |  | $208.45 | $1,337.31 |
+| 07/08/2019 | Deposit = 131 |  | $296.76 | $1,634.07 |
 
 <!-- PAGE 2 -->
 
-TRANSACTIONS (continued)
-
-## Date Description Debits Credits Balance
-
-- 07/09/2019 Deposit = 131 $130.28 $1,764.35
-- 07/10/2019 Deposit = 131 $238.74 $2,003.09
-- 07/11/2019 Deposit = 131 $305.73 $2,308.82
-- 07/12/2019 Deposit = 131 $86.96 $2,395.78 07/12/2019 DEPOSIT CORRECTION CREDIT $1.00 $2,396.78 07/15/2019 Deposit = 131 $406.35 $2,803.13 07/15/2019 Deposit = 131 $547.09 $3,350.22
-
-07/15/2019 Deposit = 131
-
-$536.59 $3,886.81
-
-- 07/15/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-$1,845.80 $2,041.01
-
-- 07/16/2019 Deposit = 131 $94.48 $2,135.49
-- 07/17/2019 Deposit = 131
-
-  - 07/17/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-  $950.82 $1,412.75
-
-  - 07/18/2019 Deposit = 131
-
-  07/18/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE
-
-  $108.62 $1,521.37
-
-  NBR 131
-
-  $547.09 $974.28
-
-  07/19/2019 Deposit = 131
-
-  - 07/19/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE
-
-$228.08 $2,363.57
-
-$456.09 $1,430.37
-
-$536.59 $893.78
-
-NBR 131
-
-07/22/2019 Deposit = 131 $280.22 $1,174.00 07/22/2019 Deposit = 131 $108.59 $1,282.59
-
-- 07/22/2019 Deposit = 131 $213.69 $1,496.28
-- 07/23/2019 Deposit = 131 $43.40 $1,539.68
-- 07/24/2019 Deposit = 131
-
-  - 07/24/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-  $94.48 $1,696.02
-
-  - 07/25/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-$250.82 $1,790.50
-
-$108.59 $1,587.43
-
-- 07/25/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-$1,073.01 $514.42
-
-- 07/26/2019 Deposit = 131 $162.89 $677.31 07/29/2019 Deposit = 131 $538.79 $1,216.10 07/29/2019 Deposit = 131 $515.31 $1,731.41
-
-07/29/2019 Deposit = 131
-
-$170.55 $1,901.96
-
-- 07/29/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-$213.69 $1,688.27
-
-- 07/30/2019 Deposit = 131 $21.70 $1,709.97
-- 07/31/2019 Deposit = 131 $241.75 $1,951.72
-
-07/31/2019 C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131
-
-$995.90 $955.82
-
-07/31/2019 SERVICE CHARGE $10.00 $945.82 07/31/2019 PAPER STATEMENT CHARGE $3.00 $942.82
+| TRANSACTIONS (continued) |  |  |  |  |
+|---|---|---|---|---|
+| Date | Description | Debits | Credits | Balance |
+| 07/09/2019 | Deposit = 131 |  | $130.28 | $1,764.35 |
+| 07/10/2019 | Deposit = 131 |  | $238.74 | $2,003.09 |
+| 07/11/2019 | Deposit = 131 |  | $305.73 | $2,308.82 |
+| 07/12/2019 | Deposit = 131 |  | $86.96 | $2,395.78 |
+| 07/12/2019 | DEPOSIT CORRECTION CREDIT |  | $1.00 | $2,396.78 |
+| 07/15/2019 | Deposit = 131 |  | $406.35 | $2,803.13 |
+| 07/15/2019 | Deposit = 131 |  | $547.09 | $3,350.22 |
+| 07/15/2019 | Deposit = 131 |  | $536.59 | $3,886.81 |
+| 07/15/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $1,845.80 |  | $2,041.01 |
+| 07/16/2019 | Deposit = 131 |  | $94.48 | $2,135.49 |
+| 07/17/2019 | Deposit = 131 |  | $228.08 | $2,363.57 |
+| 07/17/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $950.82 |  | $1,412.75 |
+| 07/18/2019 | Deposit = 131 |  | $108.62 | $1,521.37 |
+| 07/18/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $547.09 |  | $974.28 |
+| 07/19/2019 | Deposit = 131 |  | $456.09 | $1,430.37 |
+| 07/19/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $536.59 |  | $893.78 |
+| 07/22/2019 | Deposit = 131 |  | $280.22 | $1,174.00 |
+| 07/22/2019 | Deposit = 131 |  | $108.59 | $1,282.59 |
+| 07/22/2019 | Deposit = 131 |  | $213.69 | $1,496.28 |
+| 07/23/2019 | Deposit = 131 |  | $43.40 | $1,539.68 |
+| 07/24/2019 | Deposit = 131 |  | $250.82 | $1,790.50 |
+| 07/24/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $94.48 |  | $1,696.02 |
+| 07/25/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $108.59 |  | $1,587.43 |
+| 07/25/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $1,073.01 |  | $514.42 |
+| 07/26/2019 | Deposit = 131 |  | $162.89 | $677.31 |
+| 07/29/2019 | Deposit = 131 |  | $538.79 | $1,216.10 |
+| 07/29/2019 | Deposit = 131 |  | $515.31 | $1,731.41 |
+| 07/29/2019 | Deposit = 131 |  | $170.55 | $1,901.96 |
+| 07/29/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $213.69 |  | $1,688.27 |
+| 07/30/2019 | Deposit = 131 |  | $21.70 | $1,709.97 |
+| 07/31/2019 | Deposit = 131 |  | $241.75 | $1,951.72 |
+| 07/31/2019 | C&J CLARK RETAIL ACH DEBIT SETTLEMENT STORE NBR 131 | $995.90 |  | $955.82 |
+| 07/31/2019 | SERVICE CHARGE | $10.00 |  | $945.82 |
+| 07/31/2019 | PAPER STATEMENT CHARGE | $3.00 |  | $942.82 |
 
 CHECKS
 
-Number Date Amount 4416 07/08/19 $100.00
-
-Number Date Amount 4419 * 07/08/19 $266.00
-
-Number Date Amount 4420 07/08/19 $69.13
+| CHECKS |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|
+| Number | Date | Amount | Number | Date | Amount | Number | Date | Amount |
+| 4416 | 07/08/19 | $100.00 | 4419 * | 07/08/19 | $266.00 | 4420 | 07/08/19 | $69.13 |
 
 ![Figure page 2](input_figure_p2.png)
 
 <!-- PAGE 3 -->
 
-CHECKS (continued)
+| CHECKS (continued) |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|
+| Number Date | Amount | Number | Date | Amount | Number Date | Amount |
+| 4421 07/12/19 | $12.53 | 4423 | 07/19/19 | $114.00 | 4451 * 07/25/19 | $150.00 |
+| 4422 07/12/19 | $25.00 | 4424 | 07/16/19 | $1,046.66 |  |  |
+| * Indicates Break In Sequence |  |  |  |  |  |  |
+| Number of Checks 8 |  |  |  |  | Total Amount of Checks $1,783.32 |  |
 
-## Number Date Amount
-
-- 4421 07/12/19 $12.53
-- 4422 07/12/19 $25.00
-
-- Number Date Amount
-- 4423 07/19/19 $114.00
-- 4424 07/16/19 $1,046.66
-
-Number Date Amount 4451 * 07/25/19 $150.00
-
-* Indicates Break In Sequence Number of Checks 8 Total Amount of Checks $1,783.32
-
-DAILY BALANCE SUMMARY
-
-Date Amount 07/01/2019 $2,860.22 07/03/2019 $2,918.99 07/05/2019 $2,888.81 07/08/2019 $2,200.49
-
-- 07/10/2019 $509.97
-- 07/11/2019 $2,998.76
-- 07/12/2019 $2,886.23
-
-## Date Amount
-
-- 07/15/2019 $11,373.85
-- 07/16/2019 $10,120.07
-- 07/17/2019 $7,079.35
-- 07/18/2019 $7,108.96
-- 07/19/2019 $7,935.34
-
-- 07/22/2019 $7,318.61
-- 07/23/2019 $7,292.22
-
-- Date Amount
-- 07/24/2019 $7,285.72
-- 07/25/2019 $9,428.29
-- 07/26/2019 $8,428.29
-
-- 07/29/2019 $7,187.52
-- 07/30/2019 $6,687.52
-- 07/31/2019 $6,682.22
+| DAILY BALANCE SUMMARY |  |  |  |  |
+|---|---|---|---|---|
+| Date Amount | Date | Amount | Date | Amount |
+| 07/01/2019 $2,860.22 | 07/15/2019 | $11,373.85 | 07/24/2019 | $7,285.72 |
+| 07/03/2019 $2,918.99 | 07/16/2019 | $10,120.07 | 07/25/2019 | $9,428.29 |
+| 07/05/2019 $2,888.81 | 07/17/2019 | $7,079.35 | 07/26/2019 | $8,428.29 |
+| 07/08/2019 $2,200.49 | 07/18/2019 | $7,108.96 | 07/29/2019 | $7,187.52 |
+| 07/10/2019 $509.97 | 07/19/2019 | $7,935.34 | 07/30/2019 | $6,687.52 |
+| 07/11/2019 $2,998.76 | 07/22/2019 | $7,318.61 | 07/31/2019 | $6,682.22 |
+| 07/12/2019 $2,886.23 | 07/23/2019 | $7,292.22 |  |  |
 
 ![Figure page 3](input_figure_p3.png)
 
 <!-- PAGE 4 -->
 
-| READY RESERVE | Account Number: 3216 |
-|---|---|
-| Closing Date 07/31/2019 | Statement Date 07/31/2019 |
-| Last Closing Date 06/30/2019 | Last Statement Date 06/28/2019 |
+| READY RESERVE |  |  | Account Number: 3216 |
+|---|---|---|---|
+| Closing Date | 07/31/2019 | Statement Date | 07/31/2019 |
+| Last Closing Date | 06/30/2019 | Last Statement Date | 06/28/2019 |
+| Summary Of Account Activity |  | Payment Information |  |
+| Principal Summary: Previous Balance | 926.18 | New Balance Current Payment Due Date | 913.01 08/26/2019 |
+| Advances & Debits Payments & Credits New Balance | 0.00 13.17 913.01 | Current payment due Amount Past Due Late Charges Due | 0.00 0.00 0.54 |
+| Interest Summary: Paid This Period | 12.91 | Total Due | 26.29 |
+| Paid Year-to-date Charged This Period | 100.60 14.09 | Your Payment Will Be Debited On 08/26/2019 |  |
+| Fee Summary: Fees Financed | 0.00 | Loan Is Past Maturity |  |
+| Other Fees A&H/Credit Life Insurance | 0.00 0.00 |  |  |
+| Credit Limit Available Credit | 1,000.00 86.99 |  |  |
+| Average Daily Balance Days In Billing Cycle | 921.93 31 |  |  |
 
 Summary Of Account Activity
 
@@ -233,7 +162,7 @@ Interest Summary:
 
 Paid This Period
 
-Paid Year-To-Date
+Paid Year-to-date
 
 Charged This Period
 
